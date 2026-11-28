@@ -592,7 +592,216 @@ const DEMO = {
     { key: 'premium', name: 'Premium', months: 8, price: 9970, drugIncluded: false,
       desc: 'Prémiová péče pro náročné. Pravidelné kontroly a profesionální vedení na dálku po celé ČR.' },
     { key: 'praha', name: 'Meds-inclusive', months: 8, price: 13970, drugIncluded: true,
-      desc: 'Program s léčivem v ceně pro klienty z Prahy a okolí. Péči má stejnou jako Standard, navíc za Vás léčivo objednáme a připravíme v lékárně, kde na Vás čeká, dokud si ho osobně nevyzvednete.',
+      desc: 'Program s léčivem v ceně pro klienty z Prahy a okolí. Péči má stejnou jako Standard, navíc za Vás léčivo objednáme a připravíme v lékárně, kde na Vás čeká, dokud si ho osobně nevyzvednete.' }
+  ]
+};
+
+/* ---------- scénář ---------- */
+const bmiTarget = () => D ? Math.max(0, Math.round(D.weight - CFG.healthyBmi * Math.pow(D.height / 100, 2))) : 0;
+
+const CHAPTERS = [
+  { key: 'intro', label: 'Úvod' },
+  { key: 'vas', label: 'Vy a Váš cíl' },
+  { key: 'how', label: 'Jak to funguje' },
+  { key: 'drug', label: 'Váš preparát' },
+  { key: 'form', label: 'Jak se lék podává' },
+  { key: 'dose', label: 'Dávkování' },
+  { key: 'expect', label: 'Co čekat' },
+  { key: 'plan', label: 'Váš program' },
+  { key: 'pharmacy', label: 'Výdej léčiva' },
+  { key: 'benefits', label: 'Co je v ceně' },
+  { key: 'care', label: 'Vedení programu' },
+  { key: 'screening', label: 'Vstupní screening' },
+  { key: 'faq', label: 'Dotazy' },
+  { key: 'book', label: 'Rezervace' }
+];
+
+/* Mounjaro se titruje od 2,5 mg, Wegovy od 0,25 mg — dávku bereme podle
+   preparátu, který klientovi vychází, ne natvrdo. Dávky ověřila lékařka
+   6. 11. 2026. */
+const startDose = () => /wegovy/i.test(String(D && D.drug || '')) ? '0,25 mg' : '2,5 mg';
+/* PMOS je zenska diagnoza; kdyby ji omylem zaskrtl muz, kapitolu
+   neotevirame — cela je psana v zenskem rode.                */
+const maPmos = () => !!(D && D.pmos && D.sex !== 'M');
+const ova = () => D && D.sex === 'M' ? '' : 'a';
+/* „sám/sama" se příponou ohnout nedá, je to jiné slovo. */
+const sam = () => D && D.sex === 'M' ? 'sám' : 'sama';
+
+/* Každý beat je jedna replika. `t` je text (nebo funkce), `chips` nabídka,
+   `ask` otevřená otázka, `store` kam uložit odpověď. */
+const SCRIPT = {
+
+/* 1 · Kde se nacházíme */
+intro: [
+  { t: () => `Dobrý den, ${esc(D.name)}. Vítám Vás na vstupní konzultaci v Aeternum Clinic. Jsem Marcel AI — digitální dvojče Marcela, koordinátora programů péče. Vyškolil mě sám podle svých zkušeností a konzultací s klienty, takže Vám program vysvětlím stejně jako on. Provedu Vás úvodem do programu redukce hmotnosti s moderní medikací — s léky <b>Wegovy</b> nebo <b>Mounjaro</b>.` },
+  { t: 'A hned na začátku jedna věc: nejsem lékař. Můžu Vám vysvětlit, jak program funguje a co stojí — ale nemůžu určit dávku, posoudit, jestli je terapie pro Vás vhodná, ani nic předepsat. To dělá lékař při vyšetření.' },
+  { t: 'Nejdřív ať víte, kde zrovna jsme. Cesta k terapii má u nás <b>čtyři kroky</b>: <b>úvodní konzultace</b>, kterou máme právě teď, pak <b>krevní testy</b>, na které si musíte zajít, potom <b>vyšetření lékařem</b> — osobně, nebo online — a nakonec <b>zahájení programu péče</b>. Nahoře to máte vidět po celou dobu.' },
+  { t: 'Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Kdykoli mě můžete přerušit — pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.' },
+  { t: () => `Z Vašeho předešlého e‑screeningu už vím to podstatné: výška ${D.height} cm, váha ${D.weight} kg, BMI <span class="hl">${String(D.bmi).replace('.', ',')}</span>. Chcete se dostat na ${D.target} kg, tedy shodit zhruba ${D.lose} kg.` },
+  { chips: [{ label: 'Můžeme začít', go: 'vas' }] }
+],
+
+/* 2 · Zdvořilostní otázka a co klienta přivádí */
+vas: [
+  { t: 'Než se pustíme do vysvětlování, rád bych Vás trochu poznal — ať Vám pak neříkám obecné věci, které se Vás netýkají.' },
+  { t: 'Co děláte za práci? Stačí pár slov.' },
+  { ask: 'job', placeholder: 'Napište mi to stručně…' },
+  { t: 'Jak vypadá Váš běžný den? Vyberte, co se blíží nejvíc.' },
+  { chips: [
+      { label: 'Většinu dne sedím', store: ['rezim', 'sedavé zaměstnání'], go: 'vas2' },
+      { label: 'Jsem hodně na nohou a mám aktivní práci', store: ['rezim', 'na nohou'], go: 'vas2' },
+      { label: 'Pracuju na směny', store: ['rezim', 'směnný provoz'], go: 'vas2' },
+      { label: 'Nedá se to říct, je to různé', store: ['rezim', 'nepravidelný režim'], go: 'vas2' }
+    ] }
+],
+
+vas2: [
+  { t: () => {
+      const r = S.answers.rezim || '';
+      if (r === 'sedavé zaměstnání') return 'Díky. Sedavé zaměstnání je u nás nejčastější a není to Vaše chyba — jen to znamená, že pohyb musíme do programu vědomě dostat, protože se sám od sebe neobjeví.';
+      if (r === 'na nohou') return 'Díky. To je dobrý základ — pohybu máte přes den víc než většina lidí. Jen s tím počítejte: chození udržuje kondici, ale svaly se drží a budují prací proti odporu. K tomu se ještě dostanu.';
+      if (r === 'směnný provoz') return 'Díky. U směn je nejtěžší pravidelnost jídla a spánku, a to na váhu dopadá víc, než si lidi myslí. Budeme s tím počítat.';
+      if (r === 'nepravidelný režim') return 'Díky. Nepravidelnost je nejčastější důvod, proč diety padají — s tou si poradíme jinak než rozpisem na každý den.';
+      /* Klient to napsal po svém. Hádat z jeho věty, do které škatulky
+         patří, je horší než neutrální věta — sedavé zaměstnání plus
+         odpolední fitko se do žádné z nich nevejde. */
+      return 'Díky, tohle mi pomůže. Budu s tím počítat, až se dostaneme k režimu a pohybu.';
+    } },
+  { t: 'A co od terapie čekáte nejvíc?' },
+  { chips: [
+      { label: 'Shodit a hlavně si to udržet', store: ['expect', 'udržet výsledek'], go: 'vas3' },
+      { label: 'Zbavit se chutí a myšlenek na jídlo', store: ['expect', 'zvládnout chutě'], go: 'vas3' },
+      { label: 'Zlepšit zdraví, ne jen vzhled', store: ['expect', 'zdraví'], go: 'vas3' },
+      { label: 'Zvládnout to konečně pod dohledem', store: ['expect', 'vedení odborníkem'], go: 'vas3' }
+    ] }
+],
+
+/* Nejdřív nabídka, pak teprve vyprávění. Obráceně to působilo, jako by
+   Marcel klientovu odpověď přeslechl: nechal ho napsat vlastními slovy,
+   co ho přivádí, a hned nato mu nabídl tlačítka na skoro totéž. Takhle
+   si klient nejdřív vybere jedním klepnutím, Marcel na jeho volbu
+   odpoví konkrétně a teprve pak se ptá na to, co se do tlačítek nevejde. */
+vas3: [
+  { t: () => {
+      const e = S.answers.expect || '';
+      if (e === 'udržet výsledek') return 'To je podle mě ta správná odpověď. Shodit se dá kdejakým způsobem a většina z nich zabere — jenom do chvíle, než je člověk přestane dělat. Udržet výsledek je ta těžší půlka a program je postavený hlavně na ní.';
+      if (e === 'zvládnout chutě') return 'Tohle slyším nejčastěji a je to přesně to, s čím tahle léčiva pomáhají nejvíc. Za chvíli si řekneme, jak to dělají.';
+      if (e === 'zdraví') return 'Dobře. Čísla z krve uvidíte černé na bílém hned na začátku a pak znovu při kontrolách, takže to nezůstane u pocitu.';
+      if (e === 'vedení odborníkem') return 'Rozumím. Vedení je přesně to, co dělá rozdíl oproti tomu, když si člověk něco koupí a zůstane na to sám.';
+      return 'Rozumím, díky. Vrátím se k tomu, až si budeme říkat, co od programu čekat.';
+    } },
+  { t: 'A teď mi to řekněte po svém: co Vás k nám přivádí? Klidně stručně — lékař si to přečte před vyšetřením a naživo to pak můžete doplnit.' },
+  { ask: 'motivation', placeholder: 'Napište mi to vlastními slovy…' },
+  { t: 'Děkuju, tohle mi pomůže. Doplním to do Vaší klientské dokumentace, ať to má lékař před sebou.' },
+  /* Odkud k nám klient přišel. Ptáme se až tady, ne ve screeningu: tam by to
+     byla další kolonka ve formuláři, který má být co nejkratší, kdežto
+     v rozhovoru to projde mimochodem. Odpověď jde do karty s ostatními. */
+  { t: () => `A mimochodem, ať to vím — jak jste se o nás dozvěděl${ova()}?` },
+  { chips: [
+      { label: 'Ve vyhledávači (Google, Seznam)', store: ['source', 'vyhledávač'], go: 'vas4' },
+      { label: 'Z reklamy online nebo na sociálních sítích', store: ['source', 'reklama online nebo sociální sítě'], go: 'vas4' },
+      { label: 'Přes umělou inteligenci (ChatGPT, Gemini a spol.)', store: ['source', 'umělá inteligence'], go: 'vas4' },
+      { label: 'Od známého', store: ['source', 'doporučení od známého'], go: 'vas4' }
+    ] }
+],
+
+vas4: [
+  { t: () => {
+      const z = S.answers.source || '';
+      if (z === 'doporučení od známého') return 'To mě těší ze všeho nejvíc. Doporučení od někoho, kdo tím prošel, je pro nás ta nejlepší vizitka.';
+      if (z === 'umělá inteligence') return 'To slyším čím dál častěji a dává mi to smysl — spousta lidí se dneska zeptá nejdřív tam. Hlavní je, že jste skončil' + ova() + ' u kliniky, která si za tím stojí jménem.';
+      if (z === 'vyhledávač') return 'Dobře. Ve vyhledávači nás lidi hledají nejčastěji — hlavně že jste se dostal' + ova() + ' až sem.';
+      if (z === 'reklama online nebo sociální sítě') return 'Dobře, díky. Reklama Vás sem dostala, ale rozhodnout se budete podle toho, co si tu teď projdeme.';
+      return 'Děkuju. Pomáhá nám vědět, kde nás lidi hledají.';
+    } },
+  { chips: [{ label: 'Pokračujme', go: 'life', primary: true }] }
+],
+
+/* 2b · Jak klient teď žije.
+
+   Ptáme se tady, ne až ve formuláři po rezervaci. V rozhovoru to člověk
+   napíše líp než do políček, lékař to má před vyšetřením a je z toho
+   podklad pro plán stravy a tréninku. Formulář v klientské sekci zůstává
+   pro ty, kdo konzultací neprošli.
+
+   Klíče jsou schválně stejné jako v tom formuláři (diet, limits,
+   pastAttempts, alcohol, smoking, digestion), ať se dají přenést do
+   rezervace beze změny a klient nevyplňuje totéž podruhé.
+
+   Tři psané odpovědi a tři klepnutí. Víc sem nedáváme: konzultace má mít
+   půl hodiny, ne hodinu — zbytek dotazníku zůstal v klientské sekci. */
+life: [
+  { t: 'Ještě než se pustíme do terapie, rád bych se zeptal, jak teď žijete. Stačí stručně — ať si o Vás udělám představu a lékař se na Váš případ líp připraví. Vychází se z toho i při doporučeních a při sestavování Vašeho jídelníčku a tréninkového plánu.' },
+  { t: 'Začneme jídlem. Jak vypadá Váš běžný den — snídaně, oběd, večeře, co mezi tím a co pijete? Klidně stručně a upřímně, nehodnotím Vás.' },
+  { ask: 'diet', placeholder: 'Ráno kafe, oběd v práci, večer doma…' },
+  /* Frekvenci a druh pohybu máme z e-screeningu. Ptát se na ně podruhé by
+     vypadalo, jako bychom ten dotazník nečetli — proto se tady navazuje
+     a doptává jen na to, co v něm není. */
+  { t: () => {
+      const p = String((D && D.pohyb) || '').trim();
+      return (p ? 'Pohyb mám z dotazníku — ' + esc(p.toLowerCase()) + '. ' : '')
+        + 'Má něco, s čím se musí počítat? Záda, kolena, rameno, cokoli, co Vás u cvičení brzdí.';
+    } },
+  { ask: 'limits', placeholder: 'Nic / bolesti zad, kolena…' },
+  /* Když klient napíše, že ho nic nebrzdí, je škoda to minout mlčky — je to
+     Marcelova věta z dokumentu. U ostatních odpovědí radši nic: hádat
+     z jedné věty, jak vážné ty potíže jsou, by bylo horší než mlčet. */
+  { t: () => /^(nic|ne|nemam|nemám|nic zvláštního|žádné|zadne|žádná|zadna|v pohodě|vpohode|0|-)\b/i
+      .test(String(S.answers.limits || '').trim())
+      ? 'Tak to máte velké štěstí. Držím Vám palce, ať to tak zůstane ještě dlouho 🙂'
+      : '' },
+  { t: () => `Každopádně díky. A co už máte za sebou — co jste na hubnutí zkoušel${ova()} a jak to dopadlo? Diety, cvičení, i léky, pokud nějaké byly.` },
+  { ask: 'pastAttempts', placeholder: () => `Co jste zkoušel${ova()} a jak to dopadlo` },
+  { t: 'Výborně, tohle mi dává obrázek. Teď tři rychlé — stačí klepnout.' },
+  { t: 'Jak to máte s alkoholem?' },
+  { chips: [
+      { label: 'Nepiju', store: ['alcohol', 'nepije'], go: 'life2' },
+      { label: 'Příležitostně', store: ['alcohol', 'příležitostně'], go: 'life2' },
+      { label: 'Pár skleniček týdně', store: ['alcohol', 'pár skleniček týdně'], go: 'life2' },
+      { label: 'Skoro denně', store: ['alcohol', 'skoro denně'], go: 'life2' }
+    ] }
+],
+
+life2: [
+  { t: 'A nikotin — cigarety, vape, sáčky?' },
+  { chips: [
+      { label: 'Nic z toho', store: ['smoking', 'nekouří'], go: 'life3' },
+      { label: 'Kouřím', store: ['smoking', 'kouří'], go: 'life3' },
+      { label: 'Vape nebo sáčky', store: ['smoking', 'vape nebo nikotinové sáčky'], go: 'life3' },
+      { label: 'Už ne', store: ['smoking', 'přestal(a) kouřit'], go: 'life3' }
+    ] }
+],
+
+life3: [
+  { t: 'Poslední. Trápí Vás něco se zažíváním? Ptám se proto, že právě tohle se v prvních týdnech terapie nejčastěji ozve.' },
+  { chips: [
+      { label: 'Nic zvláštního', store: ['digestion', 'bez potíží'], go: 'lifeEnd' },
+      { label: 'Nadýmání', store: ['digestion', 'nadýmání'], go: 'lifeEnd' },
+      { label: 'Zácpa', store: ['digestion', 'zácpa'], go: 'lifeEnd' },
+      { label: 'Pálení žáhy nebo reflux', store: ['digestion', 'pálení žáhy / reflux'], go: 'lifeEnd' }
+    ] }
+],
+
+lifeEnd: [
+  { t: 'Děkuju. Tohle všechno jde do Vaší karty — lékař to uvidí před vyšetřením a nebude se Vás na to ptát znovu.' },
+  { chips: [{ label: 'Pojďme na terapii', go: 'howAsk', primary: true }] }
+],
+
+/* 3 · Jak terapie funguje — dvě tlačítka, výklad je stejný */
+howAsk: [
+  { t: 'Teď k samotné terapii. Víte, jak léky ze skupiny GLP‑1 v těle fungují?' },
+  { chips: [
+      { label: 'Vím to zhruba', store: ['glp', 'zhruba ví'], go: 'how' },
+      { label: 'Nevím, vysvětlete mi to', store: ['glp', 'neví'], go: 'how' }
+    ] }
+],
+
+how: [
+  { t: () => S.answers.glp === 'zhruba ví'
+      ? 'Projdu to tedy celé i tak — ať máme jistotu, že nám nic nechybí, a hlavně ať víte i to, co se obvykle neříká.'
+      : 'Vysvětlím Vám to od začátku a srozumitelně. Není to složité, jen se to většinou vykládá špatně.' },
+  { t: 'Vaše tělo po každém jídle vyplavuje <b>střevní hormony</b>, které mozku oznámí, že je najedeno. U části lidí ten signál funguje slabě — proto mají hlad i chvíli po jídle. Léky jako <b>Wegovy</b> (účinná látka semaglutid, působí na receptory GLP‑1) nebo <b>Mounjaro</b> (účinná látka tirzepatid, působí na GLP‑1 a současně na GIP) tyhle hormony napodobují.' },
+  { t: 'Působí třemi způsoby najednou:',
     card: () => `<div class="cards">
       <div class="card"><b>Vypínají pocit hladu v mozku</b><span>Působí na centra, která řídí chuť k jídlu. Výrazně snižují hlad, potlačují chutě na sladké a tučné a odstraňují takzvaný food noise, tedy neustálé přemýšlení o jídle.</span></div>
       <div class="card"><b>Zpomalují vyprazdňování žaludku</b><span>Jídlo v žaludku zůstává déle. Po menší porci se cítíte plní výrazně delší dobu.</span></div>
