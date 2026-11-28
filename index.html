@@ -664,9 +664,16 @@ expect: [
   { t: 'Jednou z věcí, které musím zmínit, je, že úbytek váhy je orientační a <b>přesné číslo nelze garantovat</b>. Výsledky jsou individuální. Doporučujeme tomu jít naproti i režimem, a myslím tím hlavně změnu návyků a dostatek pohybu.' },
   { t: 'A pohybem nemyslím procházku, ale hlavně <b>dostatek silového tréninku během celého týdne, alespoň každý druhý den</b>. Může to být posilovna, může to být cvičení s vlastní vahou doma, na tom nezáleží. Důležité je cvičit proti odporu: silový trénink svalovou hmotu drží a taky ji buduje. A ta je při redukci klíčová, ať už jde o to stávající udržet, nebo novou vybudovat. Svaly jsou právě ta tkáň, která aktivně pálí víc kalorií, pomáhá ke správné rekompozici postavy a předchází povislé kůži.' },
   { t: 'Zapomeňte naopak na dlouhé kardio a vyběhané hodiny. Ve dny, kdy silový trénink nemáte, je to jako doplněk fajn, ale v kalorickém deficitu, který Vám lék zajistí, je kontraproduktivní a svaly spíš ubírá, než aby pomáhalo. Ideální je <b>silově-kondiční trénink</b>: vyšší tepová frekvence a zároveň práce proti odporu.' },
-  { t: () => `Co se týče tempa úbytku: realistický odhad je <span class="hl">2 až 4 kg za měsíc</span>. První měsíc to obvykle bývá víc, pak se to zpomalí. To je normální a není to známka toho, že by něco přestalo fungovat.`,
+  /* Tempo říkáme stejné, jaké počítá screening, server i kalkulačka. Do 28. 11. 2026
+     tu stálo „realistický odhad je 2 až 4 kg za měsíc“, což bylo přestřelené
+     na obě strany: v klinických studiích vychází průměr za celou terapii kolem
+     1 kg u semaglutidu a 1,4 kg u tirzepatidu, a odhad délky přitom počítal
+     s 2,5 kg. Klient tak slyšel jedno číslo a v kalkulaci viděl druhé. */
+  { t: () => D.bmi && D.bmi < 25
+      ? `Co se týče tempa úbytku: počítáme s\u00a0<span class="hl">1 kg za měsíc</span>. Je to záměrně pomalu. Při Vaší váze je podíl tuku nízký a rychlejší úbytek by šel na úkor svalů, ne tuku.`
+      : `Co se týče tempa úbytku: počítáme s\u00a0<span class="hl">2,5 kg za měsíc</span>. Je to optimistický předpoklad při dobrém režimu, ne průměr. Nejrychlejší bývá čtvrtý až devátý měsíc, začátek i konec jsou pomalejší. To je normální a není to známka toho, že by něco přestalo fungovat.`,
     card: () => `<div class="plan">
-      <div class="kv"><span>Očekávané tempo</span><b>2–4 kg / měsíc</b></div>
+      <div class="kv"><span>Očekávané tempo</span><b>${D.bmi && D.bmi < 25 ? '1' : '2,5'} kg / měsíc</b></div>
       <div class="kv"><span>Váš cílový úbytek</span><b>≈ ${D.lose} kg</b></div>
       <div class="kv"><span>Odhadovaná délka</span><b>${D.months} ${mesice(D.months)}</b></div>
     </div>` },
@@ -678,10 +685,10 @@ expect: [
 
 /* 10 · Kalkulačka a varianty */
 plan: [
-  /* Odhad délky počítá se 2,5 kg za měsíc, zatímco o kus výš mluvíme o tempu
-     2 až 4 kg. Není to rozpor, ale je potřeba to říct — jinak si klient
-     spočítá, že mu program vychází delší, než by podle tempa musel být. */
-  { t: () => `Teď k penězům. Podle naší kalkulace a predikce nám vychází, že pro dosažení Vašeho cíle bude potřeba <b>délka programu ${D.months} ${mesice(D.months)}</b>. Počítejte radši s rezervou dvou měsíců navíc na individuální odezvu a na případnou udržovací fázi. Délku schválně počítáme spodní polovinou toho tempa; když to půjde rychleji, program prostě dřív ukončíte.` },
+  /* Odhad délky počítá se stejným tempem, jaké klientovi říkáme o kus výš:
+     2,5 kg za měsíc, pod BMI 25 jedním kilem. Dřív se ta dvě čísla lišila
+     a klient si pak spočítal, že mu program vychází delší, než by musel. */
+  { t: () => `Teď k penězům. Podle naší kalkulace a predikce nám vychází, že pro dosažení Vašeho cíle bude potřeba <b>délka programu ${D.months} ${mesice(D.months)}</b>. ${D.bmi && D.bmi < 25 ? 'Je v\u00a0tom už započítané to pomalejší tempo.' : 'Počítejte radši s\u00a0rezervou dvou měsíců navíc na individuální odezvu a\u00a0na případnou udržovací fázi.'} Když to půjde rychleji, program prostě dřív ukončíte.` },
   { t: 'Programy se liší hlavně tím, co je v nich. <b>Cena programu za měsíc je neměnná a platí po celou dobu terapie.</b>' },
   { t: () => `Pro představu: abyste se dostal${ova()} do pásma normálního BMI, tedy někam k hodnotě ${String(CFG.healthyBmi).replace('.', ',')}, je to <b>${bmiTarget()} kg</b>. Nemusí to být Váš cíl, jen ať víte, kde to pásmo začíná.` },
   /* `vars` musí být poslední beat kapitoly: `play` u něj skončí a další
