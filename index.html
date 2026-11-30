@@ -1857,7 +1857,7 @@ function protokolVeta() {
    `labIncluded` a `CONFIG.LAB_CHECK.lab` na serveru; když se mění jedno,
    mění se obojí. */
 const BEZ_TESTU = ['essential'];
-const TESTY_CENA = 1500;
+const TESTY_CENA = 1970;
 const TESTY_PO = 3;
 function bezTestu() { return BEZ_TESTU.indexOf(S.variant && S.variant.key) >= 0; }
 function testyVeta() {
@@ -1898,7 +1898,7 @@ const PLAN_FEATS = {
      ještě připlatí. */
   essential: [
     [1, bi('Lékařský dohled a e-recept každý měsíc', 'Medical supervision and an eRecept every month')],
-    [1, bi('Kontrola u lékaře každé tři měsíce (10 minut)', 'A check-up with the doctor every three months (10 minutes)')],
+    [1, bi('Kontrola u lékaře každé tři měsíce (20 minut)', 'A check-up with the doctor every three months (20 minutes)')],
     [1, bi('Průvodce terapií od našeho lékaře, výživového specialisty a trenéra',
            'A guide to the therapy from our doctor, nutrition specialist and trainer')],
     [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')],
@@ -1965,8 +1965,8 @@ const PLAN_KARTY = {
   essential: [
     SPOLECNE[0],
     [bi('Kontrola u lékaře každé tři měsíce', 'A check-up with the doctor every three months'),
-     bi('Deset minut. Projdeme, jak Vám terapie jde, váhu a dávkování na další období. Když všechno běží dobře, dá se kontrola po domluvě posunout.',
-        'Ten minutes. We go through how the therapy is going for you, your weight and the dose for the next period. If everything is going well, the check-up can be moved by arrangement.')],
+     bi('Dvacet minut. Projdeme, jak Vám terapie jde, váhu a dávkování na další období. Když všechno běží dobře, dá se kontrola po domluvě posunout.',
+        'Twenty minutes. We go through how the therapy is going for you, your weight and the dose for the next period. If everything is going well, the check-up can be moved by arrangement.')],
     [bi('Co v Essentialu není', 'What Essential does not have'),
      bi('Koordinátor péče, Aeternum Lifestyle Protocol, jídelníček ani tréninkový plán. Všechno tohle patří ke Standardu a výš a přejít na něj jde od dalšího období, bez poplatku.',
         'A care coordinator, the Aeternum Lifestyle Protocol, a meal plan or a training plan. All of that belongs to Standard and above, and you can move up from the next period, free of charge.')],
