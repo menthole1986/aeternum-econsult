@@ -998,24 +998,6 @@ intro: [
 
 /* 2 · Zdvořilostní otázka a co klienta přivádí */
 vas: [
-  /* Reakce na vybrané pití z úvodní clony. Volba se ukládala do
-     S.answers.piti, ale žádná replika na ni nereagovala, takže klient
-     klikl a nic se nestalo. Doplněno 30. 11. 2026, znění je moje,
-     ne Marcelovo; klidně ho přepiš. */
-  { t: bi(() => {
-            const p = S.answers && S.answers.piti;
-            if (p === 'Kávu') return 'Káva je připravená, aspoň tedy virtuálně. Díky, že jste si na mě udělal' + ova() + ' čas.';
-            if (p === 'Čaj') return 'Čaj je připravený, aspoň tedy virtuálně. Díky, že jste si na mě udělal' + ova() + ' čas.';
-            if (p === 'Vodu') return 'Voda je připravená, aspoň tedy virtuálně. A je to dobrá volba, pití je během terapie důležité. Díky, že jste si na mě udělal' + ova() + ' čas.';
-            return 'Dobře, tak rovnou k věci. Díky, že jste si na mě udělal' + ova() + ' čas.';
-          },
-          () => {
-            const p = S.answers && S.answers.piti;
-            if (p === 'Kávu') return 'Your coffee is ready, virtually at least. Thank you for making the time.';
-            if (p === 'Čaj') return 'Your tea is ready, virtually at least. Thank you for making the time.';
-            if (p === 'Vodu') return 'Your water is ready, virtually at least. And it is a good choice: drinking enough matters during the therapy. Thank you for making the time.';
-            return 'Right, straight to it then. Thank you for making the time.';
-          }) },
   { t: bi('Než se pustíme do vysvětlování, rád bych Vás trochu poznal, ať Vám pak neříkám obecné věci, které se Vás netýkají.',
           'Before we get into the explaining, I would like to get to know you a little, so that I do not tell you general things that have nothing to do with you.') },
   { t: bi('Co děláte za práci? Stačí pár slov.', 'What do you do for a living? A few words is enough.') },

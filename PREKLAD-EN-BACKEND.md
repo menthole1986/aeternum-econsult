@@ -225,9 +225,9 @@ a dohledat je nejde. Konkrétně:
 
 1. **Čtyři kroky.** Opraveno na tři, podle ukazatele nahoře i podle
    systémového promptu ve skriptu. Zahájení programu není krok k terapii.
-2. **Reakce na vybrané pití.** Doplněna, ale je to moje znění, ne Marcelovo.
-   Je to první replika kapitoly `vas` a reaguje na kávu, čaj, vodu i na
-   „nic, děkuju“.
+2. **Reakce na vybrané pití.** Zkusila se a Marcel ji 30. 11. 2026 zamítl,
+   takže žádná není a replika je zase pryč. Volba se dál ukládá do
+   `S.answers.piti` a jde do karty klienta, jen o ní Marcel AI nemluví.
 3. **Bulovka v úvodu.** Doplněno. Adresa stála jen v kartě programu
    s léčivem v ceně, takže ji viděl zlomek klientů; úvod teď říká, že
    klinika sídlí v Praze 8 v budově Bulovka Medical and Business Centre,
