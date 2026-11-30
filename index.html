@@ -1003,8 +1003,8 @@ intro: [
      znění a mluvila o čtyřech; srovnáno 30. 11. 2026. */
   { t: bi('Nejdřív ať víte, kde zrovna jsme. Cesta k terapii má u nás <b>tři kroky</b>: <b>úvodní konzultace</b>, kterou máme právě teď, pak <b>vstupní screening</b>, tedy krevní testy, na které si musíte zajít, a nakonec <b>vyšetření lékařem</b>, osobně nebo online. Bez výsledků těch testů nemá lékař terapii z čeho posoudit, proto to celé děláme. Pak už začíná program péče, a to není krok k terapii, to je ta terapie. Nahoře to máte vidět po celou dobu.',
           'First, so you know where we are. The path to therapy has <b>three steps</b> here: the <b>initial consultation</b>, which is what we are doing now, then the <b>initial screening</b>, the blood tests you go for yourself, and finally the <b>examination by a doctor</b>, in person or online. Without the results of those tests the doctor has nothing to judge the therapy from, and that is why we do all of this. After that the care programme starts, and that is not a step towards the therapy, that is the therapy. You can see it at the top the whole time.') },
-  { t: bi('Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Kdykoli mě můžete přerušit, pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.',
-          'Allow roughly thirty minutes so we can go through everything. You can interrupt me at any time; the question box stays at the bottom. And if you are in a hurry, tap the screen and I will skip ahead.') },
+  { t: bi('Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Když se budete hodně ptát, bude to i delší, a to je v pořádku: čas nás netlačí a nikdo za dveřmi nečeká. Kdykoli mě můžete přerušit, pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.',
+          'Allow roughly thirty minutes so we can go through everything. If you have a lot of questions it will take longer, and that is quite all right: there is no rush here and nobody is waiting at the door. You can interrupt me at any time; the question box stays at the bottom. And if you are in a hurry, tap the screen and I will skip ahead.') },
   { t: bi(() => `Z Vašeho předešlého e‑screeningu už vím to podstatné: výška ${D.height} cm, váha ${D.weight} kg, BMI <span class="hl">${String(D.bmi).replace('.', ',')}</span>. Chcete se dostat na ${D.target} kg, tedy shodit zhruba ${D.lose} kg.`,
           () => `From your earlier e-screening I already know the essentials: height ${D.height} cm, weight ${D.weight} kg, BMI <span class="hl">${decL(D.bmi)}</span>. You want to get to ${D.target} kg, so to lose roughly ${D.lose} kg.`) },
   /* Otázka, kterou si lidi stejně kladou od první věty. Nabídnout ji až
@@ -1022,16 +1022,27 @@ vas: [
           'Before we get into the explaining, I would like to get to know you a little, so that I do not tell you general things that have nothing to do with you.') },
   { t: bi('Co děláte za práci? Stačí pár slov.', 'What do you do for a living? A few words is enough.') },
   { ask: 'job', placeholder: bi('Napište mi to stručně…', 'Just briefly…') },
-  { t: bi('Jak vypadá Váš běžný den? Vyberte, co se blíží nejvíc.',
-          'What does an ordinary day look like for you? Pick whichever is closest.') },
+  { t: bi('Jak vypadá Váš běžný den? Vyberte, co se blíží nejvíc, nebo mi to klidně popište vlastními slovy.',
+          'What does an ordinary day look like for you? Pick whichever is closest, or tell me in your own words if you prefer.') },
   /* Uložené odpovědi zůstávají česky i u anglického klienta: čte je lékař
      a jde z nich do karty. Překládá se jen popisek na tlačítku. */
   { chips: [
       { label: bi('Většinu dne sedím', 'I sit for most of the day'), store: ['rezim', 'sedavé zaměstnání'], go: 'vas2' },
       { label: bi('Jsem hodně na nohou a mám aktivní práci', 'I am on my feet a lot and my work is active'), store: ['rezim', 'na nohou'], go: 'vas2' },
       { label: bi('Pracuju na směny', 'I work shifts'), store: ['rezim', 'směnný provoz'], go: 'vas2' },
-      { label: bi('Nedá se to říct, je to různé', 'Hard to say, it varies'), store: ['rezim', 'nepravidelný režim'], go: 'vas2' }
+      { label: bi('Nedá se to říct, je to různé', 'Hard to say, it varies'), store: ['rezim', 'nepravidelný režim'], go: 'vas2' },
+      /* Marcelova poznámka ze scénáře: čtyři škatulky nesednou každému a
+         sedavé zaměstnání plus odpolední fitko se do žádné z nich nevejde.
+         Reakce ve `vas2` s volnou odpovědí počítá už dávno, chybělo jen
+         tlačítko, kterým se k ní klient dostane. */
+      { label: bi('Radši to napíšu vlastními slovy', 'I would rather write it myself'), go: 'vasRezim' }
     ] }
+],
+
+vasRezim: [
+  { t: bi('Jasně, povídejte. Stačí pár vět.', 'Of course, go ahead. A few sentences is enough.') },
+  { ask: 'rezim', placeholder: bi('Jak vypadá Váš běžný den', 'What an ordinary day looks like') },
+  { chips: [{ label: bi('Pokračujme', 'Let us carry on'), go: 'vas2', primary: true }] }
 ],
 
 vas2: [
@@ -1140,24 +1151,11 @@ vas4: [
 life: [
   { t: bi('Ještě než se pustíme do terapie, rád bych se zeptal, jak teď žijete. Stačí stručně, ať si o Vás udělám představu a lékař se na Váš případ líp připraví. Vychází se z toho i při doporučeních a při sestavování Vašeho jídelníčku a tréninkového plánu.',
           'Before we get into the therapy, I would like to ask how you live at the moment. Briefly is enough; it gives me a picture of you and helps the doctor prepare for your case. It also feeds into the recommendations and into putting together your meal plan and your training plan.') },
-  { t: bi('Začneme jídlem. Jak vypadá Váš běžný den: snídaně, oběd, večeře a co mezi tím? Klidně stručně a upřímně, nehodnotím Vás.',
-          'Let us start with food. What does an ordinary day look like: breakfast, lunch, dinner and what comes in between? Briefly and honestly is fine, I am not here to judge you.') },
+  /* Pitný režim se tady neřeší. Ptá se na něj až vstupní dotazník po platbě
+     a podruhé ho do konzultace Marcel 30. 11. 2026 nechtěl. */
+  { t: bi('Začneme jídlem. Jak vypadá Váš běžný den: snídaně, oběd, večeře, co mezi tím a co pijete? Klidně stručně a upřímně, nehodnotím Vás.',
+          'Let us start with food. What does an ordinary day look like: breakfast, lunch, dinner, what comes in between and what you drink? Briefly and honestly is fine, I am not here to judge you.') },
   { ask: 'diet', placeholder: bi('Ráno kafe, oběd v práci, večer doma…', 'Coffee in the morning, lunch at work, dinner at home…') },
-  /* Pitný režim. V e-screeningu se na něj neptáme vůbec, až ve vstupním
-     dotazníku po platbě — tam je ale na rozhodování pozdě. Na terapii hraje
-     roli: menší porce znamenají i míň tekutin z jídla a dehydratace stojí
-     za velkou částí potíží prvních týdnů. Proto se ptáme tady a klepnutím. */
-  { t: bi('A kolik toho za den vypijete? Myslím čistou vodu, ne kafe a slazené nápoje. Na terapii je pitný režim důležitější než dřív, tak ať vím, odkud startujeme.',
-          'And how much do you drink in a day? I mean plain water, not coffee and sweet drinks. Fluids matter more during the therapy than before, so I would like to know where we start from.') },
-  { chips: [
-      { label: bi('Míň než litr', 'Less than a litre'), store: ['water', 'míň než litr'], go: 'lifeB' },
-      { label: bi('Zhruba litr', 'About a litre'), store: ['water', 'zhruba litr'], go: 'lifeB' },
-      { label: bi('Litr a půl až dva', 'A litre and a half to two'), store: ['water', 'litr a půl až dva litry'], go: 'lifeB' },
-      { label: bi('Víc než dva litry', 'More than two litres'), store: ['water', 'víc než dva litry'], go: 'lifeB' }
-    ] }
-],
-
-lifeB: [
   /* Frekvenci a druh pohybu máme z e-screeningu. Ptát se na ně podruhé by
      vypadalo, jako bychom ten dotazník nečetli — proto se tady navazuje
      a doptává jen na to, co v něm není.
@@ -2019,8 +2017,10 @@ const FAQ = {
             'It depends on your starting weight, the dose and how your body responds, so I will not promise you a specific figure. As a rule a healthy rate is a gradual one, and the first weeks tend to be about getting used to it rather than about weight. The doctor will give you a closer estimate once they see the blood tests and your body composition.'),
   diff: bi('Oba léky působí na stejném principu, Mounjaro ale cílí ještě na druhý receptor navíc, takže u části lidí bývá účinek silnější. Neznamená to, že je automaticky lepší. Co bude vhodné pro Vás, rozhodne lékař podle vyšetření a Vašich výsledků.',
            'Both medicines work on the same principle, but Mounjaro targets a second receptor as well, so in some people the effect is stronger. That does not make it automatically better. What is suitable for you is decided by the doctor on the basis of the examination and your results.'),
-  needle: bi('Podává se podkožní injekcí jednou týdně, perem s velmi tenkou jehlou, do břicha, stehna nebo paže. Jehla je kratší a tenčí než při odběru krve a většina lidí popisuje, že to prakticky necítí. Pero je navržené tak, aby to zvládl kdokoli: jehlu ani nevidíte, přiložíte a zmáčknete. Aplikaci si uděláte doma a při zahájení programu Vám ji ukážeme a projdeme s Vámi, dokud si nebudete jistí.',
-             'It is given as an injection under the skin once a week, with a pen that has a very fine needle, into the abdomen, the thigh or the upper arm. The needle is shorter and finer than the one used for a blood draw, and most people say they barely feel it. The pen is designed so that anyone can manage it: you do not even see the needle, you place it and press. You do the injection at home, and when the programme starts we show you and go through it with you until you feel sure.'),
+  /* Marcelovo znění ze scénáře, srovnané do věty. Podstatné je přirovnání
+     k jehle z odběru: tu klient zná a bojí se právě jí. */
+  needle: bi('Bát se toho nemusíte, aplikace je prakticky bezbolestná. Podává se podkožně jednou týdně, perem s velmi tenkou jehlou, do břicha, stehna nebo paže. Není to ta velká jehla, kterou znáte z odběru krve: tahle je kratší i tenčí a většina lidí popisuje, že to prakticky necítí. Pero je navržené tak, aby to zvládl kdokoli: jehlu ani nevidíte, přiložíte a zmáčknete. Aplikaci si uděláte doma a při zahájení programu Vám ji ukážeme a projdeme s Vámi, dokud si nebudete jistí.',
+             'You need not be afraid of it; the injection is as good as painless. It is given under the skin once a week, with a pen that has a very fine needle, into the abdomen, the thigh or the upper arm. It is not the big needle you know from a blood draw: this one is shorter and finer, and most people say they barely feel it. The pen is designed so that anyone can manage it: you do not even see the needle, you place it and press. You do the injection at home, and when the programme starts we show you and go through it with you until you feel sure.'),
   miss: bi('Nic dramatického se neděje. Záleží na tom, kolik dní uplynulo: do tří dnů se dávka aplikuje rovnou, při delším odstupu je lepší počkat na nový pravidelný termín. V žádném případě se nedávkuje dvojitě. Kdyby to nastalo, napište nám a poradíme Vám.',
            'Nothing dramatic happens. It depends on how many days have passed: within three days you give the dose straight away; after a longer gap it is better to wait for the next regular day. Under no circumstances do you take a double dose. If it happens, write to us and we will advise you.'),
   cravings: bi(() => `To je přesně ta situace, o které chceme vědět. Když se chutě vrátí nebo se váha zastaví na víc než 28 dní, dáte nám vědět a lékař rozhodne o úpravě dávkování na další měsíc. Dávku si prosím nikdy nezvyšujte ${sam()}, o každé změně rozhoduje lékař.`,
@@ -2201,7 +2201,7 @@ function renderProgress(key) {
    Kam se jde po výběru, se proto nepíše natvrdo — a protože se nabídka
    překresluje i po návratu z jiného zařízení, musí to přežít uložení. */
 const VARS_SKIP = {
-  price: bi('Zatím nevím, pokračujme dál', 'I am not sure yet, let us carry on'),
+  price: bi('Zatím se rozhoduju, pokračujme dál', 'I am still deciding, let us carry on'),
   book: bi('Program doladíme s lékařem', 'We will settle the programme with the doctor')
 };
 
@@ -2648,7 +2648,7 @@ function payCard(r, lidsky) {
 }
 
 /* ---------- běh scénáře ---------- */
-const CHAPTER_OF = { intro: 'intro', vas: 'vas', vas2: 'vas', vas3: 'vas', vas4: 'vas', howAsk: 'how', how: 'how', drug: 'drug', pmos: 'drug',
+const CHAPTER_OF = { intro: 'intro', vas: 'vas', vasRezim: 'vas', vas2: 'vas', vas3: 'vas', vas4: 'vas', howAsk: 'how', how: 'how', drug: 'drug', pmos: 'drug',
   form: 'form', dose: 'dose', expect: 'expect', plan: 'plan', price: 'plan', benefits: 'benefits',
   care: 'care', pharmacy: 'pharmacy', screening: 'screening', faq: 'faq', included: 'book', consent: 'book',
   book: 'book', bookLater: 'book', bookForm: 'book', bookLab: 'book',
