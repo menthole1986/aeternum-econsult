@@ -663,10 +663,10 @@ const UI = {
   vybratZaplatit: bi('Vybrat termín a zaplatit', 'Choose an appointment and pay'),
 
   /* chybove a stavove obrazovky */
-  dataChyba: bi('Nepodařilo se načíst Vaše údaje ze screeningu.', 'Your details from the screening could not be loaded.'),
+  dataChyba: bi('Nepodařilo se načíst Vaše údaje z e-screeningu.', 'Your details from the e-screening could not be loaded.'),
   dataChybaNote: bi(p => `Zkuste prosím otevřít odkaz z e‑mailu znovu, nebo nám zavolejte na ${p}.`,
                     p => `Please try opening the link from the e-mail again, or call us on ${p}.`),
-  dataNenalezeno: bi('Screening s tímto odkazem jsme nenašli.', 'We could not find a screening for this link.'),
+  dataNenalezeno: bi('E-screening s tímto odkazem jsme nenašli.', 'We could not find an e-screening for this link.'),
   neodpovedel: bi('Na tohle Vám radši odpoví lékař, poznamenám si to.',
                   'I would rather have a doctor answer that one; I am making a note of it.')
   /* --- konec UI --- */
@@ -1258,8 +1258,8 @@ pmos: [
           'Before we go on, I want to stop at one thing you gave in the questionnaire that changes the whole explanation: <b>PCOS</b>, polycystic ovary syndrome.') },
   { t: bi('Tohle chci, abyste slyšela jako první: pokud u Vás dřív hubnutí nefungovalo, <b>nebyla to slabá vůle.</b> U PMOS stojí za váhou nejčastěji <b>inzulinová rezistence</b>: tělo musí na stejnou práci vyplavit víc inzulinu, a vysoký inzulin brání tělu sahat do zásob. Proto u PMOS běžné diety selhávají výrazně častěji než u ostatních, i když se jich člověk drží do písmene.',
           'This is what I want you to hear first: if losing weight has not worked for you before, <b>that was not weak willpower.</b> With PCOS the weight is most often driven by <b>insulin resistance</b>: the body has to release more insulin for the same work, and high insulin keeps it from drawing on its reserves. That is why ordinary diets fail considerably more often with PCOS than with anyone else, even when they are followed to the letter.') },
-  { t: bi(() => `A právě tady má terapie u PMOS smysl navíc: nejde jen o kila, ale o to <b>srovnat práci těla s inzulinem</b>. Proto Vám ze screeningu vyšel <span class="hl">${esc(D.drug)}</span>: ze dvou preparátů působí na inzulinovou rezistenci nejsilněji, protože míří na dva receptory místo jednoho.`,
-          () => `And this is exactly where the therapy makes added sense with PCOS: it is not only about the kilos, but about <b>settling how the body works with insulin</b>. That is why the screening came out as <span class="hl">${esc(D.drug)}</span> for you: of the two medicines it acts most strongly on insulin resistance, because it targets two receptors instead of one.`) },
+  { t: bi(() => `A právě tady má terapie u PMOS smysl navíc: nejde jen o kila, ale o to <b>srovnat práci těla s inzulinem</b>. Proto Vám z e-screeningu vyšel <span class="hl">${esc(D.drug)}</span>: ze dvou preparátů působí na inzulinovou rezistenci nejsilněji, protože míří na dva receptory místo jednoho.`,
+          () => `And this is exactly where the therapy makes added sense with PCOS: it is not only about the kilos, but about <b>settling how the body works with insulin</b>. That is why the e-screening came out as <span class="hl">${esc(D.drug)}</span> for you: of the two medicines it acts most strongly on insulin resistance, because it targets two receptors instead of one.`) },
   { t: bi('Co Vám k tomu můžu a nemůžu říct:', 'What I can and cannot tell you about it:'),
     card: bi(() => `<div class="cards">
       <div class="card"><b>Váha a inzulin</b><span>To je to, na co terapie míří přímo a co u PMOS zabírá obvykle lépe než u kohokoli jiného.</span></div>
@@ -1572,11 +1572,11 @@ screening: [
       <div class="kv"><span>Medical examination</span><b>${czk(lekar)}</b></div>
       <div class="kv"><span>Total, one-off</span><b>${czk(CFG.screeningPrice)}</b></div>
     </div>`; }) },
-  { t: bi('Důležité: <b>screening není součástí léčby</b> a hradí se před zahájením terapie, dneska na konci tohoto rozhovoru. Je to vstupenka k posouzení, ne první platba za program.',
-          'One important point: the <b>screening is not part of the treatment</b> and is paid before the therapy starts, today at the end of this conversation. It is the entry to an assessment, not the first payment for the programme.'),
+  { t: bi('Důležité: <b>vstupní screening není součástí léčby</b> a hradí se před zahájením terapie, dneska na konci tohoto rozhovoru. Je to vstupenka k posouzení, ne první platba za program.',
+          'One important point: the <b>initial screening is not part of the treatment</b> and is paid before the therapy starts, today at the end of this conversation. It is the entry to an assessment, not the first payment for the programme.'),
     dal: bi('Dobře, rozumím, můžeme dál', 'Right, I understand, we can go on') },
-  { t: bi('Jak to proběhne: po úhradě screeningu Vám e‑mailem přijde <b>žádanka na odběr krve</b>. Laboratoř ji vystavuje dvěma způsoby: buď má objednační kód a pak nic netisknete, na recepci kód jen nahlásíte. Nebo Vám přijde žádanka k vytištění. V tom e‑mailu to budete mít napsané. Zajdete s ní na kterékoli odběrové pracoviště Synlabu a prokážete se občanským průkazem.',
-          'How it goes: once the screening is paid, a <b>lab request form for the blood draw</b> arrives by e-mail. The laboratory issues it in two ways: either it carries a booking code, in which case you print nothing and simply give the code at reception, or the form comes for you to print. The e-mail will say which. You take it to any Synlab collection point and show your ID.') },
+  { t: bi('Jak to proběhne: po úhradě vstupního screeningu Vám e‑mailem přijde <b>žádanka na odběr krve</b>. Laboratoř ji vystavuje dvěma způsoby: buď má objednační kód a pak nic netisknete, na recepci kód jen nahlásíte. Nebo Vám přijde žádanka k vytištění. V tom e‑mailu to budete mít napsané. Zajdete s ní na kterékoli odběrové pracoviště Synlabu a prokážete se občanským průkazem.',
+          'How it goes: once the initial screening is paid, a <b>lab request form for the blood draw</b> arrives by e-mail. The laboratory issues it in two ways: either it carries a booking code, in which case you print nothing and simply give the code at reception, or the form comes for you to print. The e-mail will say which. You take it to any Synlab collection point and show your ID.') },
   { t: bi('Výsledky posílá laboratoř rovnou nám, takže se o ně nemusíte starat. Lékař je bude mít při vyšetření k dispozici společně s Vaším vstupním dotazníkem.',
           'The laboratory sends the results straight to us, so you do not have to chase them. The doctor will have them at the examination, together with your initial questionnaire.') },
   { t: bi('A nejsou jen sítem. <b>Podle nich se určuje, jakou dávkou začnete</b> a jak rychle se dá zvyšovat. Bez nich by to byl odhad.',
@@ -1679,16 +1679,16 @@ book: [
         <div class="kv"><span>Examination by the doctor</span><b>${czk(lekar)}</b></div>
         <div class="kv"><span>Total, one-off</span><b>${czk(CFG.screeningPrice)}</b></div>
       </div></div>`; }) },
-  { t: bi('Obojí je v té částce, odběr i vyšetření. Platí se jednou a úhradou se Vám zároveň drží termín. Nic dalšího se za screening nedoplácí.',
-          'Both are in that amount, the blood draw and the examination. It is paid once, and the payment also holds your appointment. Nothing further is paid for the screening.') },
+  { t: bi('Obojí je v té částce, odběr i vyšetření. Platí se jednou a úhradou se Vám zároveň drží termín. Nic dalšího se za vstupní screening nedoplácí.',
+          'Both are in that amount, the blood draw and the examination. It is paid once, and the payment also holds your appointment. Nothing further is paid for the initial screening.') },
   /* Co klientovi přijde a proč si to má přečíst. Patří to sem, ne až do
      potvrzení: informovaný souhlas je nejdelší dokument, který od nás dostane,
      a když se o něm doví až e-mailem, otevře ho málokdo. Program se jmenuje
      tím, co si klient vybral — v návrhu smlouvy pak najde tutéž cenu. */
-  { t: bi(() => 'Hned po naší konzultaci Vám přijde e-mail a v něm tři věci: platební údaje ke screeningu, ' +
+  { t: bi(() => 'Hned po naší konzultaci Vám přijde e-mail a v něm tři věci: platební údaje ke vstupnímu screeningu, ' +
       '<b>informovaný souhlas s léčbou</b> a <b>návrh smlouvy o zdravotní péči</b>' +
       (S.variant ? ' na program <b>' + esc(S.variant.name) + '</b> za <b>' + fmt(S.variant.price) + ' Kč</b> měsíčně, jak jsme se domluvili' : '') + '.',
-    () => 'Right after our consultation an e-mail arrives with three things: the payment details for the screening, ' +
+    () => 'Right after our consultation an e-mail arrives with three things: the payment details for the initial screening, ' +
       'the <b>informed consent to treatment</b> and a <b>draft contract of healthcare</b>' +
       (S.variant ? ' for the <b>' + esc(S.variant.name) + '</b> programme at <b>' + czk(S.variant.price) + '</b> a month, as we agreed' : '') + '.') },
   { t: bi(() => 'Informovaný souhlas si prosím přečtěte <b>ještě před lékařským vyšetřením</b>. Je v něm i to, ' +
@@ -1720,8 +1720,8 @@ bookLater: [
      screening a pak se dozví, že na terapii není vhodný. Nemá ho proč mít —
      kdyby v odpovědích něco bylo, scénář ho zastaví o patnáct kapitol dřív
      a k rezervaci se vůbec nedostane. Říkáme to tedy nahlas. */
-  { t: bi(() => `A jestli Vás brzdí obava, že nakonec nebudete vhodn${D && D.sex === 'M' ? 'ým adeptem' : 'ou adeptkou'}: z Vašeho vstupního screeningu nic takového nevyplývá. Spíš naopak. Kdyby v odpovědích byla překážka, zastavil bych Vás hned na začátku a o termínu bychom se tu vůbec nebavili.`,
-          'And if what is holding you back is the worry that you will turn out not to be suitable: nothing in your initial screening points that way. Rather the opposite. If there were an obstacle in your answers, I would have stopped you right at the start and we would not be talking about an appointment at all.') },
+  { t: bi(() => `A jestli Vás brzdí obava, že nakonec nebudete vhodn${D && D.sex === 'M' ? 'ým adeptem' : 'ou adeptkou'}: z Vašeho e-screeningu nic takového nevyplývá. Spíš naopak. Kdyby v odpovědích byla překážka, zastavil bych Vás hned na začátku a o termínu bychom se tu vůbec nebavili.`,
+          'And if what is holding you back is the worry that you will turn out not to be suitable: nothing in your e-screening points that way. Rather the opposite. If there were an obstacle in your answers, I would have stopped you right at the start and we would not be talking about an appointment at all.') },
   { t: bi('Vstupní screening to jen potvrdí v číslech. A není to razítko navíc: <b>z krevních výsledků lékař určuje, jakou dávkou začnete</b> a jak rychle se dá zvyšovat. Bez nich by to byl odhad, a to u léku na předpis dělat nechceme.',
           'The initial screening only confirms it in numbers. And it is not an extra rubber stamp: <b>the doctor uses the blood results to determine which dose you start on</b> and how quickly it can be raised. Without them it would be guesswork, and we do not want to do that with a prescription medicine.') },
   { chips: [
@@ -1771,8 +1771,8 @@ blocked: [
           () => `${esc(D.name)}, here I have to be honest with you and stop.`), cls: 'stop' },
   /* Důvod skládá server. Anglicky ho posílá v `blockReasonEn`; dokud
      nedorazí, zůstane obecná formulace, nikdy české slovo v anglické větě. */
-  { t: bi(() => `Z Vašich odpovědí ve screeningu vyplývá ${esc(D.blockReason || 'okolnost, která může být pro tuto terapii překážkou')}. To není něco, co bych mohl posoudit já ani co by se dalo obejít zaplacením screeningu.`,
-          () => `Your answers in the screening point to ${esc(srv('blockReason') || 'a circumstance that may be an obstacle to this therapy')}. That is not something I can assess, nor something that paying for the screening would get around.`), cls: 'stop' },
+  { t: bi(() => `Z Vašich odpovědí v e-screeningu vyplývá ${esc(D.blockReason || 'okolnost, která může být pro tuto terapii překážkou')}. To není něco, co bych mohl posoudit já ani co by se dalo obejít zaplacením vstupního screeningu.`,
+          () => `Your answers in the e-screening point to ${esc(srv('blockReason') || 'a circumstance that may be an obstacle to this therapy')}. That is not something I can assess, nor something that paying for the initial screening would get around.`), cls: 'stop' },
   { t: bi('Nejlepší další krok je probrat to s Vaším ošetřujícím lékařem, který Vás zná. Pokud Vám terapii doporučí, ozvěte se nám a vrátíme se k tomu společně.',
           'The best next step is to talk it through with your own doctor, who knows you. If they recommend the therapy, get in touch with us and we will come back to it together.'), cls: 'stop' },
   { t: bi(() => `Kdybyste se chtěl${ova()} na cokoli zeptat, napište na ${esc(CFG.email)} nebo zavolejte na ${esc(CFG.phone)}.`,
@@ -1832,7 +1832,7 @@ const SPOLECNE = [
       'No notice period and no cancellation fee. It can be shortened or extended.')]
 ];
 /* Průběžné krevní testy jsou v ceně všech programů. */
-const KREVNI_TESTY = [bi('Pravidelné krevní testy a screening', 'Regular blood tests and screening'),
+const KREVNI_TESTY = [bi('Pravidelné kontrolní krevní testy', 'Regular check-up blood tests'),
   bi('Sledování metabolických parametrů a reakce organismu po celou dobu programu.',
      'Metabolic parameters and how the body responds are monitored for the whole programme.')];
 /* Co program obsahuje a co ne, jednou větou na řádek. Totéž zrcadlí
@@ -1843,7 +1843,7 @@ const PLAN_FEATS = {
   standard: [
     [1, bi('Lékařský dohled a e-recept každý měsíc', 'Medical supervision and an eRecept every month')],
     [1, bi('Kontrola u lékaře každé tři měsíce (40 minut)', 'A check-up with the doctor every three months (40 minutes)')],
-    [1, bi('Pravidelné krevní testy a screening', 'Regular blood tests and screening')],
+    [1, bi('Pravidelné kontrolní krevní testy', 'Regular check-up blood tests')],
     [1, bi('Podpora odborného koordinátora', 'Support from a specialist care coordinator')],
     [1, bi('Aeternum Lifestyle Protocol', 'Aeternum Lifestyle Protocol')],
     [1, bi('Tréninkový plán od fitness trenéra', 'A training plan from our fitness trainer')],
@@ -1906,8 +1906,8 @@ const PLAN_KARTY = {
   ], SPOLECNE.slice(1)),
   premium: [
     [bi('Všechno ze Standardu', 'Everything in Standard'),
-     bi('Lékařský dohled, screening, koordinátor péče, Lifestyle Protocol, jídelníček i tréninkový plán.',
-        'Medical supervision, screening, a care coordinator, the Lifestyle Protocol, the meal plan and the training plan.')],
+     bi('Lékařský dohled, kontrolní krevní testy, koordinátor péče, Lifestyle Protocol, jídelníček i tréninkový plán.',
+        'Medical supervision, check-up blood tests, a care coordinator, the Lifestyle Protocol, the meal plan and the training plan.')],
     [bi('Kontrola u lékaře každý měsíc', 'A check-up with the doctor every month'),
      bi('Dvacet minut, úprava dávkování a e-recept na další období.',
         'Twenty minutes, a dose adjustment and an eRecept for the next period.')],
@@ -2025,8 +2025,8 @@ const FAQ = {
   /* Nejčastější námitka těsně před placením. Odpovídá se na ni na rovinu:
      screening se nevrací, protože proběhl — ale k lékaři se klient dostane
      vždycky a terapie se někdy jen odkládá, nezamítá. */
-  refund: bi(() => `Řeknu to na rovinu, ať nevznikne nedorozumění. Pokud Vám lékař po vyšetření terapii nedoporučí, platba za screening se nevrací. Ta služba proběhla, laboratoř i lékař svou práci odvedli a Vy odcházíte s informací o svém zdraví, kterou jste předtím neměl${ova()}. Co se nestane je, že byste zaplatil${ova()} a nikdo se Vám nevěnoval: k lékaři se po uhrazení screeningu dostanete vždycky. A ještě jedna věc z praxe: někdy terapii nezamítneme, jen doporučíme odložit o pár měsíců, dokud nebudou doplňující výsledky z endokrinologie, kardiologie nebo genetiky. Jakmile je máme a je všechno v pořádku, terapii zahajujeme.`,
-    'I will say it plainly, so there is no misunderstanding. If the doctor does not recommend the therapy after the examination, the payment for the screening is not refunded. The service took place, the laboratory and the doctor did their work, and you leave with information about your health that you did not have before. What will not happen is that you pay and nobody attends to you: once the screening is paid, you always get to see the doctor. And one more thing from practice: sometimes we do not reject the therapy, we only recommend postponing it by a few months, until there are additional results from endocrinology, cardiology or genetics. Once we have them and everything is in order, we start the therapy.'),
+  refund: bi(() => `Řeknu to na rovinu, ať nevznikne nedorozumění. Pokud Vám lékař po vyšetření terapii nedoporučí, platba za vstupní screening se nevrací. Ta služba proběhla, laboratoř i lékař svou práci odvedli a Vy odcházíte s informací o svém zdraví, kterou jste předtím neměl${ova()}. Co se nestane je, že byste zaplatil${ova()} a nikdo se Vám nevěnoval: k lékaři se po uhrazení vstupního screeningu dostanete vždycky. A ještě jedna věc z praxe: někdy terapii nezamítneme, jen doporučíme odložit o pár měsíců, dokud nebudou doplňující výsledky z endokrinologie, kardiologie nebo genetiky. Jakmile je máme a je všechno v pořádku, terapii zahajujeme.`,
+    'I will say it plainly, so there is no misunderstanding. If the doctor does not recommend the therapy after the examination, the payment for the initial screening is not refunded. The service took place, the laboratory and the doctor did their work, and you leave with information about your health that you did not have before. What will not happen is that you pay and nobody attends to you: once the initial screening is paid, you always get to see the doctor. And one more thing from practice: sometimes we do not reject the therapy, we only recommend postponing it by a few months, until there are additional results from endocrinology, cardiology or genetics. Once we have them and everything is in order, we start the therapy.'),
   /* Marcelovo znění z 26. 11. 2026. Předchozí odpověď byla věcně správná, ale
      studená, a přitom je to ta nejdůležitější odpověď v celé konzultaci: ptají
      se na ni lidé, kteří mají z AI předem obavu. Prázdný řádek dělá odstavec,
