@@ -794,7 +794,10 @@ async function prekreslitJazyk() {
    se nic neztrati. Terminy se jen prepisi na miste, protoze jejich
    vykresleni s sebou nese i repliku, ktera uz v prepisu je. */
 async function prekreslitWidget() {
-  const znovu = [['#cons', renderConsents], ['#labform', renderLabForm]];
+  /* Formulář pro laboratoř si drží, jestli je to oprava. Bez toho by se po
+     přepnutí jazyka vrátilo tlačítko vedoucí přes souhlasy a kapitola
+     s termíny by naskočila podruhé. */
+  const znovu = [['#cons', renderConsents], ['#labform', function () { renderLabForm(labOprava); }]];
   for (const [sel, fn] of znovu) {
     const el = $(sel);
     if (el) { const row = el.closest('.row'); if (row) row.remove(); fn(); return; }
@@ -2388,7 +2391,14 @@ function rcKontrola(raw, dob) {
 
 /* Údaje pro laboratoř a na doklad. Jméno a míry máme ze screeningu, adresu
    ne — ta se nikde dřív neptá, viz lfUlice. */
-function renderLabForm() {
+let labOprava = false;
+function renderLabForm(oprava) {
+  labOprava = !!oprava;
+  /* U opravy se ten dřívější formulář z přepisu odstraní. Zůstat nesmí: nese
+     stará čísla, pořád poslouchá psaní a id by v dokumentu bylo dvakrát. */
+  if (oprava) document.querySelectorAll('#labform').forEach(function (x) {
+    const row = x.closest('.row'); if (row) row.remove();
+  });
   const row = bubble('<div class="cons" id="labform">' +
     '<label class="lf"><span>' + esc(U('lfDatum')) + '</span><input type="date" id="lf-dob" value="' + esc(S.labDob || '') + '"></label>' +
     /* Realisticky vypadající číslo v nápovědě čtou lidé jako vyplněné pole a
@@ -2421,7 +2431,14 @@ function renderLabForm() {
       : (S.labRc.length >= 9 && chyba === 'dob') ? U('lfRcDatum') : '';
     const hotovo = datumOk && !chyba && S.labConsent &&
       S.labUlice && S.labMesto && /^\d{5}$/.test(S.labPsc || '');
-    setChips(hotovo ? [{ label: UI.naTermin, go: 'consent', primary: true }] : []);
+    /* Když se formulář ukazuje jako oprava, souhlasy i výklad o termínech
+       klient už viděl. Vrací se proto rovnou k seznamu termínů, jinak by
+       celá kapitola naskočila podruhé. */
+    setChips(hotovo
+      ? [oprava
+          ? { label: UI.naTermin, primary: true, akce: async function () { SLOTS.all = []; await renderSlots(); } }
+          : { label: UI.naTermin, go: 'consent', primary: true }]
+      : []);
   };
   box.addEventListener('input', prepocet);
   box.addEventListener('change', prepocet);
@@ -2634,7 +2651,7 @@ async function pickSlot(isoUtc) {
       ? 'Before I hold the appointment I need the details for the laboratory. Please check them here.'
       : 'Než termín zaberu, potřebuju údaje pro laboratoř. Zkontrolujte je prosím tady.');
     if (labChyba !== 'bad_address') { S.labRc = ''; save(); }
-    renderLabForm();
+    renderLabForm(true);
     return;
   }
 
@@ -2682,7 +2699,7 @@ async function pickSlot(isoUtc) {
        Chybné rodné číslo zahazujeme, ať se neodešle potřetí. */
     if (chyba === 'rc_invalid' || chyba === 'rc_dob' || chyba === 'bad_address') {
       if (chyba !== 'bad_address') { S.labRc = ''; save(); }
-      renderLabForm();
+      renderLabForm(true);
       return;
     }
     SLOTS.all = [];
@@ -2933,6 +2950,9 @@ document.addEventListener('click', async e => {
   /* Odpověď zazněla, klient na ni reagoval a nikam se neposouvá — vrátíme
      mu nabídku kapitoly, u které stál. */
   if (c.flow) { backToFlow(); return; }
+  /* Tlačítko s vlastní akcí. Používá to oprava údajů pro laboratoř: odtud se
+     nevrací do scénáře, jen se znovu vypíšou termíny. */
+  if (c.akce) { await c.akce(); return; }
   /* Vetsina prechodu je pevna, par z nich se ohyba podle klienta (PMOS).
      Proto `go` smi byt i funkce, ktera vrati jmeno kapitole.          */
   if (c.go) play(typeof c.go === 'function' ? c.go() : c.go);
