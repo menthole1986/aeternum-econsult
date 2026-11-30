@@ -2620,6 +2620,24 @@ async function pickSlot(isoUtc) {
     return;
   }
 
+  /* Údaje pro laboratoř se kontrolují ještě před odesláním. Klient, který se
+     ke konzultaci vrátí později, naskočí rovnou na výběr termínu a formulář
+     se mu už nevykreslí, takže by se beze změny poslaly ty staré. Když mezi
+     tím neprošly, server je odmítne znovu a klient se zacyklí. */
+  const labChyba = !/^\d{4}-\d{2}-\d{2}$/.test(S.labDob || '') ? 'rc_dob'
+    : rcKontrola(S.labRc, S.labDob) === 'dob' ? 'rc_dob'
+    : rcKontrola(S.labRc, S.labDob) ? 'rc_invalid'
+    : (!S.labUlice || !S.labMesto || !/^\d{5}$/.test(S.labPsc || '')) ? 'bad_address'
+    : '';
+  if (labChyba) {
+    await marcelSays(EN()
+      ? 'Before I hold the appointment I need the details for the laboratory. Please check them here.'
+      : 'Než termín zaberu, potřebuju údaje pro laboratoř. Zkontrolujte je prosím tady.');
+    if (labChyba !== 'bad_address') { S.labRc = ''; save(); }
+    renderLabForm();
+    return;
+  }
+
   const t = typing();
   let r = null, chyba = '';
   try {
@@ -2644,12 +2662,12 @@ async function pickSlot(isoUtc) {
                     'That appointment has just been taken from under my nose. Please choose another one.' ],
       slot_past:  [ 'Na tenhle termín už je pozdě. Vyberte si prosím jiný.',
                     'That appointment is too soon for us now. Please choose another one.' ],
-      rc_invalid: [ 'To rodné číslo neplatí. Vraťte se prosím o krok zpět a zkontrolujte číslice.',
-                    'That personal identification number is not valid. Please go back a step and check the digits.' ],
-      rc_dob:     [ 'Rodné číslo nesedí s datem narození. Vraťte se prosím o krok zpět a zkontrolujte obojí.',
-                    'The personal identification number does not match the date of birth. Please go back a step and check both.' ],
-      bad_address:[ 'Potřebuju ještě Vaši adresu, bez ní laboratoř žádanku nevystaví. Vraťte se prosím o krok zpět a doplňte ji.',
-                    'I still need your address; without it the laboratory will not issue the request. Please go back a step and add it.' ],
+      rc_invalid: [ 'To rodné číslo neplatí. Opravte ho prosím tady a vyberte termín znovu.',
+                    'That personal identification number is not valid. Please correct it here and choose an appointment again.' ],
+      rc_dob:     [ 'Rodné číslo nesedí s datem narození. Zkontrolujte prosím obojí a vyberte termín znovu.',
+                    'The personal identification number does not match the date of birth. Please check both and choose an appointment again.' ],
+      bad_address:[ 'Potřebuju ještě Vaši adresu, bez ní laboratoř žádanku nevystaví. Doplňte ji prosím tady a vyberte termín znovu.',
+                    'I still need your address; without it the laboratory will not issue the request. Please add it here and choose an appointment again.' ],
       contra_block: [ 'Tohle za mě rozhodnout nemůžu, podle Vašich odpovědí to musí posoudit lékař. Zavolejte nám prosím na ' + CFG.phone + '.',
                       'This is not mine to decide; by your answers the doctor has to assess it. Please call us on ' + CFG.phone + '.' ]
     };
@@ -2657,6 +2675,16 @@ async function pickSlot(isoUtc) {
     bubble(h ? esc(EN() ? h[1] : h[0])
       : (EN() ? 'I was not able to hold the appointment. Please try once more, or call us on ' + esc(CFG.phone) + '.'
               : 'Termín se mi nepodařilo zabrat. Zkuste to prosím ještě jednou, nebo nám zavolejte na ' + esc(CFG.phone) + '.'));
+    /* Chyba v údajích pro laboratoř se nedá spravit výběrem jiného termínu.
+       Formulář se proto ukáže znovu rovnou tady: posílat klienta „o krok zpět“
+       nemá smysl, zpátky se v konzultaci jít nedá a při návratu ke
+       konzultaci se uložené údaje použijí znovu, takže se tím zacyklil.
+       Chybné rodné číslo zahazujeme, ať se neodešle potřetí. */
+    if (chyba === 'rc_invalid' || chyba === 'rc_dob' || chyba === 'bad_address') {
+      if (chyba !== 'bad_address') { S.labRc = ''; save(); }
+      renderLabForm();
+      return;
+    }
     SLOTS.all = [];
     await renderSlots();
     return;
