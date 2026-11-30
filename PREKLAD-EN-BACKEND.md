@@ -228,15 +228,18 @@ a dohledat je nejde. Konkrétně:
 2. **Reakce na vybrané pití.** Doplněna, ale je to moje znění, ne Marcelovo.
    Je to první replika kapitoly `vas` a reaguje na kávu, čaj, vodu i na
    „nic, děkuju“.
-3. **Bulovka v úvodu.** Pořád nezazní. Nevím, co o ní má zaznít, a vymýšlet
-   si to nebudu, protože je to tvrzení o klinice.
-4. **Nový titul koordinátora.** Karty programů mají „odborného koordinátora“,
-   úvod říká „koordinátora programů péče“. Nevím, které z toho je to nové,
-   tak jsem nechal obojí být.
+3. **Bulovka v úvodu.** Doplněno. Adresa stála jen v kartě programu
+   s léčivem v ceně, takže ji viděl zlomek klientů; úvod teď říká, že
+   klinika sídlí v Praze 8 v budově Bulovka Medical and Business Centre,
+   a hned k tomu, že péči vedeme po celé republice.
+4. **Nový titul koordinátora.** Doplněno. Znění je z commit message
+   `5c7ba83`: „odborný koordinátor na redukci hmotnosti a zdravý životní
+   styl“. Úvod ho teď říká místo „koordinátora programů péče“.
 5. **Dlouhé pomlčky.** Vyřešeno, ve scénáři jich je nula. Třináct replik
    se přepsalo na čárku, dvojtečku nebo otazník.
 
-Jakmile zbývající dvě repliky přepíšeš, pošli mi je a doplním k nim
+Zbývá jediná věc, která potřebuje tvoji ruku: reakce na vybrané pití je
+moje formulace, ne tvoje. Až ji přepíšeš, pošli mi ji a doplním k ní
 anglické znění.
 Dvojice drží u sebe v `bi('česky', 'anglicky')`, takže nejde změnit jedno
 bez druhého.

@@ -969,8 +969,13 @@ const SCRIPT = {
 
 /* 1 · Kde se nacházíme */
 intro: [
-  { t: bi(() => `Dobrý den, ${esc(D.name)}. Vítám Vás na vstupní konzultaci v Aeternum Clinic. Jsem Marcel AI, digitální dvojče Marcela, koordinátora programů péče. Vyškolil mě sám podle svých zkušeností a konzultací s klienty, takže Vám program vysvětlím stejně jako on. Provedu Vás úvodem do programu redukce hmotnosti s moderní medikací, s léky <b>Wegovy</b> nebo <b>Mounjaro</b>.`,
-          () => `Hello ${esc(D.name)}. Welcome to your initial consultation at Aeternum Clinic. I am Marcel AI, the digital twin of Marcel, who coordinates our care programmes. He trained me himself on his own experience and on his consultations with clients, so I will explain the programme the same way he does. I will take you through an introduction to weight reduction with modern medication, with <b>Wegovy</b> or <b>Mounjaro</b>.`) },
+  { t: bi(() => `Dobrý den, ${esc(D.name)}. Vítám Vás na vstupní konzultaci v Aeternum Clinic. Jsem Marcel AI, digitální dvojče Marcela, odborného koordinátora na redukci hmotnosti a zdravý životní styl. Vyškolil mě sám podle svých zkušeností a konzultací s klienty, takže Vám program vysvětlím stejně jako on. Provedu Vás úvodem do programu redukce hmotnosti s moderní medikací, s léky <b>Wegovy</b> nebo <b>Mounjaro</b>.`,
+          () => `Hello ${esc(D.name)}. Welcome to your initial consultation at Aeternum Clinic. I am Marcel AI, the digital twin of Marcel, our specialist coordinator for weight reduction and a healthy lifestyle. He trained me himself on his own experience and on his consultations with clients, so I will explain the programme the same way he does. I will take you through an introduction to weight reduction with modern medication, with <b>Wegovy</b> or <b>Mounjaro</b>.`) },
+  /* Kde klinika sídlí. Adresa stála jen v kartě programu s léčivem v ceně,
+     takže ji viděl zlomek klientů. Zadání z commitu 5c7ba83, které se do
+     souboru nikdy nedostalo; doplněno 30. 11. 2026. */
+  { t: bi('Jen ať víte, kde nás najdete: klinika sídlí v Praze 8, v budově <b>Bulovka Medical and Business Centre</b>. Péči ale vedeme po celé republice, osobně i na dálku.',
+          'Just so you know where to find us: the clinic is in Prague 8, in the <b>Bulovka Medical and Business Centre</b>. We run the care anywhere in Czechia, though, in person or remotely.') },
   { t: bi('A hned na začátku jedna věc: nejsem lékař. Můžu Vám vysvětlit, jak program funguje a co stojí, ale nemůžu určit dávku, posoudit, jestli je terapie pro Vás vhodná, ani nic předepsat. To dělá lékař při vyšetření.',
           'And one thing right at the start: I am not a doctor. I can explain how the programme works and what it costs, but I cannot set a dose, judge whether the therapy is suitable for you, or prescribe anything. That is the doctor at the examination.') },
   /* Tři kroky, ne čtyři. Ukazatel nahoře má tři a stejně to říká i systémový
