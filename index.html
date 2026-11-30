@@ -1151,10 +1151,11 @@ vas4: [
 life: [
   { t: bi('Ještě než se pustíme do terapie, rád bych se zeptal, jak teď žijete. Stačí stručně, ať si o Vás udělám představu a lékař se na Váš případ líp připraví. Vychází se z toho i při doporučeních a při sestavování Vašeho jídelníčku a tréninkového plánu.',
           'Before we get into the therapy, I would like to ask how you live at the moment. Briefly is enough; it gives me a picture of you and helps the doctor prepare for your case. It also feeds into the recommendations and into putting together your meal plan and your training plan.') },
-  /* Pitný režim se tady neřeší. Ptá se na něj až vstupní dotazník po platbě
-     a podruhé ho do konzultace Marcel 30. 11. 2026 nechtěl. */
-  { t: bi('Začneme jídlem. Jak vypadá Váš běžný den: snídaně, oběd, večeře, co mezi tím a co pijete? Klidně stručně a upřímně, nehodnotím Vás.',
-          'Let us start with food. What does an ordinary day look like: breakfast, lunch, dinner, what comes in between and what you drink? Briefly and honestly is fine, I am not here to judge you.') },
+  /* Pitný režim se tady neřeší. Od 30. 11. 2026 se na něj ptá e-screening
+     a odpověď má Marcel v podkladech, takže se na ni neptá podruhé. Proto
+     z téhle věty zmizelo „a co pijete“. */
+  { t: bi('Začneme jídlem. Jak vypadá Váš běžný den: snídaně, oběd, večeře a co mezi tím? Klidně stručně a upřímně, nehodnotím Vás.',
+          'Let us start with food. What does an ordinary day look like: breakfast, lunch, dinner and what comes in between? Briefly and honestly is fine, I am not here to judge you.') },
   { ask: 'diet', placeholder: bi('Ráno kafe, oběd v práci, večer doma…', 'Coffee in the morning, lunch at work, dinner at home…') },
   /* Frekvenci a druh pohybu máme z e-screeningu. Ptát se na ně podruhé by
      vypadalo, jako bychom ten dotazník nečetli — proto se tady navazuje
