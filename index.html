@@ -864,6 +864,9 @@ const blank = () => ({ sid: newSid(), id: URLP.get('id') || '', lang: LANG, chap
   /* Údaje pro laboratoř. Drží se stejně jako forma — konzultace platí 72 hodin
      a klient se do ní vrací, takže se nesmí ztratit obnovením stránky. */
   labDob: '', labRc: '', labConsent: false, labUlice: '', labMesto: '', labPsc: '',
+  /* Zaznělo už uvedení k výběru termínu? Drží se ve stavu, aby se neopakovalo
+     ani po návratu ke konzultaci na jiném zařízení. */
+  slotUvod: false,
   consent: false, consents: {}, variant: null, asked: {},
   /* Kam vede výběr programu. Nabídka se ukazuje dvakrát a pokaždé pokračuje
      jinam, takže to musí přežít i návrat na jiném zařízení. */
@@ -2555,7 +2558,12 @@ async function renderSlots(expand) {
     return;
   }
 
-  if (!expand) {
+  /* Uvedení k termínům zazní jednou za konzultaci. Seznam se překresluje
+     pokaždé, když se termín nepodaří zabrat nebo když se klient vrátí, a do
+     30. 11. 2026 se s ním vypisovalo i tohle: v přepisu pak stál šestkrát
+     za sebou tentýž odstavec o odběru krve. */
+  if (!expand && !S.slotUvod) {
+    S.slotUvod = true; save();
     await marcelSays(EN()
       ? 'Here are the free appointments. I deliberately do not start tomorrow: you have to go ' +
         'to a collection point in person for the <b>blood draw</b> and the results usually take ' +
