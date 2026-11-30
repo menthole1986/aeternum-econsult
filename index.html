@@ -918,6 +918,8 @@ const DEMO = {
   drugWhy: 'máte vyšší BMI a zároveň jste uvedla, že se potřebujete zbavit chutí mezi jídly',
   blocked: false, blockReason: '',
   variants: [
+    { key: 'essential', name: 'Essential', months: 8, price: 3970, drugIncluded: false,
+      desc: 'Minimalistická volba pro klienty po celé ČR: lékařský dohled, e-recept každý měsíc a kontrola u lékaře jednou za tři měsíce. Bez koordinátora péče, bez tréninkového plánu a jídelníčku a bez kontrolních krevních testů v ceně.' },
     { key: 'standard', name: 'Standard', months: 8, price: 5970, drugIncluded: false,
       desc: 'Ideální volba pro klienty, kteří chtějí mít jistotu, pravidelné kontroly a profesionální vedení po celé ČR.', rec: true },
     { key: 'premium', name: 'Premium', months: 8, price: 9970, drugIncluded: false,
@@ -1828,27 +1830,34 @@ blocked: [
 /* Lifestyle Protocol mají všechny tři programy, takže se tu nic nepodmiňuje. Rozdíl
    je v tom, že v Premiu k němu patří konzultace s výživovým specialistou
    a trenérem každý měsíc; ve Standardu je plán, ne schůzky. */
+/* Essential je od 30. 11. 2026 jediný program bez Lifestyle Protocolu, takže
+   věta „je součástí každého z našich programů" u něj přestala platit. Kdo si
+   ho vybral, se o protokolu dozví, ale rovnou i to, že k němu patří vyšší
+   program; tvářit se, že ho má v ceně, by znamenalo slíbit mu jídelníček,
+   který nedostane. */
 function protokolVeta() {
   const k = S.variant && S.variant.key;
   if (EN()) {
-    const en = 'If you want it, we will put together a tailored meal plan with an exact calorie count, recommendations from our nutrition specialist and a training plan from our fitness trainer, all of it in the <b>Aeternum Lifestyle Protocol</b>, which is part of every one of our programmes.';
+    const co = 'a tailored meal plan with an exact calorie count, recommendations from our nutrition specialist and a training plan from our fitness trainer';
+    if (k === 'essential') return 'All of that, that is ' + co + ', is in the <b>Aeternum Lifestyle Protocol</b>, which belongs to Standard and above. Essential does not include it; you can move up from the next period.';
+    const en = 'If you want it, we will put together ' + co + ', all of it in the <b>Aeternum Lifestyle Protocol</b>, which is part of every one of our programmes.';
     if (k === 'premium') return en + ' With Premium it also includes a consultation with the nutrition specialist and with the trainer every month.';
     return en;
   }
   const co = 'jídelníček na míru s přesným počtem kalorií, doporučení od výživového specialisty a tréninkový plán od fitness trenéra';
+  if (k === 'essential') return 'Tohle všechno, tedy ' + co + ', je v <b>Aeternum Lifestyle Protocolu</b>, který patří ke Standardu a výš. V Essentialu ho nemáte; přejít na vyšší program jde od dalšího období.';
   const zaklad = 'V případě zájmu Vám připravíme ' + co + ', a to v <b>Aeternum Lifestyle Protocolu</b>, který je součástí každého z našich programů.';
   if (k === 'premium') return zaklad + ' V Premiu k němu navíc patří konzultace s výživovým specialistou a s trenérem každý měsíc.';
   return zaklad;
 }
 
 /* Programy, které průběžné krevní testy v ceně nemají. Od 17. 11. 2026 žádný
-   takový není — Marcel příplatek zrušil a testy jsou v ceně všech programů
-   včetně Lightu. Seznam i věty pod ním schválně zůstávají: kdyby se příplatek
-   někdy vrátil, stačí sem dopsat klíč programu a všechna místa, kde se o tom
-   mluví, se zapnou sama. Zrcadlí `labIncluded` a `CONFIG.LAB_CHECK.lab`
-   na serveru; když se mění jedno, mění se obojí. */
-const BEZ_TESTU = [];
-const TESTY_CENA = 2490;
+   takový nebyl a seznam zůstával prázdný; 30. 11. 2026 se jím vrátil Essential
+   a všechna místa, kde se o příplatku mluví, se zapnula sama. Zrcadlí
+   `labIncluded` a `CONFIG.LAB_CHECK.lab` na serveru; když se mění jedno,
+   mění se obojí. */
+const BEZ_TESTU = ['essential'];
+const TESTY_CENA = 1500;
 const TESTY_PO = 3;
 function bezTestu() { return BEZ_TESTU.indexOf(S.variant && S.variant.key) >= 0; }
 function testyVeta() {
@@ -1884,6 +1893,20 @@ const KREVNI_TESTY = [bi('Pravidelné kontrolní krevní testy', 'Regular check-
    obojí, jinak si ta dvě místa začnou odporovat. Křížek u medikace je tam
    schválně: klient má na první pohled vědět, že lék v ceně není. */
 const PLAN_FEATS = {
+  /* Essential se vrátil do nabídky 30. 11. 2026 jako nejlevnější vstup.
+     Dva křížky jsou schválně: klient má na první pohled vědět, za co si
+     ještě připlatí. */
+  essential: [
+    [1, bi('Lékařský dohled a e-recept každý měsíc', 'Medical supervision and an eRecept every month')],
+    [1, bi('Kontrola u lékaře každé tři měsíce (10 minut)', 'A check-up with the doctor every three months (10 minutes)')],
+    [1, bi('Průvodce terapií od našeho lékaře, výživového specialisty a trenéra',
+           'A guide to the therapy from our doctor, nutrition specialist and trainer')],
+    [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')],
+    [0, bi('Kontrolní krevní testy nejsou v ceně', 'Follow-up blood tests are not included')],
+    [0, bi('Bez koordinátora péče, jídelníčku a tréninkového plánu',
+           'No care coordinator, meal plan or training plan')],
+    [0, bi('Léčivo není součástí ceny programu', 'The medicine is not included in the programme price')]
+  ],
   standard: [
     [1, bi('Lékařský dohled a e-recept každý měsíc', 'Medical supervision and an eRecept every month')],
     [1, bi('Kontrola u lékaře každé tři měsíce (40 minut)', 'A check-up with the doctor every three months (40 minutes)')],
@@ -1936,6 +1959,19 @@ function featsHTML(v) {
 }
 
 const PLAN_KARTY = {
+  /* Essential nemá koordinátora, takže `SPOLECNE[1]` se sem nedává: slíbil by
+     člověka, kterého klient v tomhle programu nemá. Dlaždici o krevních testech
+     přidá `planCards()` sám podle BEZ_TESTU, proto tu není. */
+  essential: [
+    SPOLECNE[0],
+    [bi('Kontrola u lékaře každé tři měsíce', 'A check-up with the doctor every three months'),
+     bi('Deset minut. Projdeme, jak Vám terapie jde, váhu a dávkování na další období. Když všechno běží dobře, dá se kontrola po domluvě posunout.',
+        'Ten minutes. We go through how the therapy is going for you, your weight and the dose for the next period. If everything is going well, the check-up can be moved by arrangement.')],
+    [bi('Co v Essentialu není', 'What Essential does not have'),
+     bi('Koordinátor péče, Aeternum Lifestyle Protocol, jídelníček ani tréninkový plán. Všechno tohle patří ke Standardu a výš a přejít na něj jde od dalšího období, bez poplatku.',
+        'A care coordinator, the Aeternum Lifestyle Protocol, a meal plan or a training plan. All of that belongs to Standard and above, and you can move up from the next period, free of charge.')],
+    SPOLECNE[2]
+  ],
   standard: [SPOLECNE[0], KREVNI_TESTY].concat([
     [bi('Aeternum Lifestyle Protocol na vyžádání', 'Aeternum Lifestyle Protocol on request'),
      bi('Jídelníček, suplementace a tréninkový plán sestavený z Vašeho dotazníku a krevních testů. Je v ceně programu, ale připravíme ho, až si o něj řeknete: ne každý o něj stojí.',
@@ -2039,7 +2075,7 @@ const FAQ = {
     + 'si hradíte ' + sam() + ', v režimu samoplátce. ' + (S.variant && S.variant.drugIncluded
       ? 'U Vámi vybraného programu je léčivo v ceně, takže v lékárně už nic nedoplácíte.'
       : 'U programů na dálku navíc není v ceně ani léčivo. To si kupujete na náš e‑recept v lékárně, v režimu samoplátce. '
-        + (bezTestu() ? 'A u Lightu ani průběžné krevní testy: každé ' + TESTY_PO + '. období se k faktuře připočítá '
+        + (bezTestu() ? 'A u Essentialu ani průběžné krevní testy: každé ' + TESTY_PO + '. období se k faktuře připočítá '
           + fmt(TESTY_CENA) + ' Kč za odběr a rozbor krve. ' : '')
         + 'Říkám to radši dopředu, ať víte, co Vás to celé bude stát.'),
     () => 'No. We are a private clinic and have no contract with any Czech public health insurance company, so the medicine '
@@ -2047,7 +2083,7 @@ const FAQ = {
     + 'screening and for the programme yourself, as a self-pay patient. ' + (S.variant && S.variant.drugIncluded
       ? 'With the programme you have chosen the medicine is included, so there is nothing further to pay at the pharmacy.'
       : 'With the remote programmes the medicine is not included either. You buy it on our eRecept at the pharmacy, as a self-pay patient. '
-        + (bezTestu() ? 'And with Light the blood tests during the programme are not included either: every ' + TESTY_PO
+        + (bezTestu() ? 'And with Essential the blood tests during the programme are not included either: every ' + TESTY_PO
           + 'rd period, ' + czk(TESTY_CENA) + ' for the blood draw and analysis is added to the invoice. ' : '')
         + 'I would rather say it in advance, so you know what the whole thing will cost you.')),
   diet: bi(() => 'Žádnou dietu držet nemusíte. Lék sám sníží chuť k jídlu. To podstatné je toho využít a jíst '
