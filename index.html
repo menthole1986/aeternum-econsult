@@ -182,7 +182,12 @@ p{margin:0}
 .progl{flex:none;padding:8px var(--gut) 0;font-size:clamp(9.5px,calc(.62*var(--u)),calc(12px*var(--k)));letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:600}
 
 /* ---------- rozhovor ---------- */
-.talk{flex:1;overflow-y:auto;padding:clamp(14px,calc(1.8*var(--u)),calc(30px*var(--k))) var(--gut) 10px;scroll-behavior:smooth}
+.talk{flex:1;overflow-y:auto;padding:clamp(14px,calc(1.8*var(--u)),calc(30px*var(--k))) var(--gut) 10px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(20,20,20,.18) transparent}
+/* Posuvník rozhovoru. Bez tohohle kreslí systém svůj vlastní, tmavý a tlustý, a na světlém pozadí je z něj nejvýraznější prvek obrazovky. Schovat ho úplně nechceme: je to jediná nápověda, že nad replikou je historie. */
+.talk::-webkit-scrollbar{width:10px}
+.talk::-webkit-scrollbar-track{background:transparent}
+.talk::-webkit-scrollbar-thumb{background:rgba(20,20,20,.18);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+.talk::-webkit-scrollbar-thumb:hover{background:rgba(20,20,20,.3);border:3px solid transparent;background-clip:content-box}
 .inner{max-width:calc(820px*var(--k));margin:0 auto;display:flex;flex-direction:column;gap:clamp(12px,calc(1.2*var(--u)),calc(20px*var(--k)))}
 .row{display:flex;gap:clamp(10px,calc(.9*var(--u)),calc(16px*var(--k)));align-items:flex-end;animation:pop .32s ease both}
 @keyframes pop{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
