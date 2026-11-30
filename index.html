@@ -1890,63 +1890,47 @@ const SPOLECNE = [
 const KREVNI_TESTY = [bi('Pravidelné kontrolní krevní testy', 'Regular check-up blood tests'),
   bi('Sledování metabolických parametrů a reakce organismu po celou dobu programu.',
      'Metabolic parameters and how the body responds are monitored for the whole programme.')];
-/* Co program obsahuje a co ne, jednou větou na řádek. Totéž zrcadlí
-   `PLANS[].feats` ve výsledcích screeningu — když se mění jedno, mění se
-   obojí, jinak si ta dvě místa začnou odporovat. Křížek u medikace je tam
-   schválně: klient má na první pohled vědět, že lék v ceně není. */
 const PLAN_FEATS = {
-  /* Essential se vrátil do nabídky 30. 11. 2026 jako nejlevnější vstup.
-     Dva křížky jsou schválně: klient má na první pohled vědět, za co si
-     ještě připlatí. */
+  /* Od 30. 11. 2026 je tenhle výčet slovo za slovem tentýž jako karty na
+     www.aeternumclinic.cz a jako `PLANS[].feats` ve výsledcích screeningu.
+     Do té doby tu byl vlastní, delší seznam a klient viděl na třech místech
+     tři různé věci. Když se mění jedno, musí se změnit všechna tři. */
   essential: [
-    [1, bi('Lékařský dohled a e-recept každý měsíc', 'Medical supervision and an eRecept every month')],
-    [1, bi('Kontrola u lékaře každé tři měsíce (20 minut)', 'A check-up with the doctor every three months (20 minutes)')],
-    [1, bi('Průvodce terapií od našeho lékaře, výživového specialisty a trenéra',
-           'A guide to the therapy from our doctor, nutrition specialist and trainer')],
+    [1, bi('Lékařský dohled', 'Medical supervision')],
+    [1, bi('E-recept každý měsíc', 'An e-prescription every month')],
     [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')],
-    [0, bi('Kontrolní krevní testy nejsou v ceně', 'Follow-up blood tests are not included')],
-    [0, bi('Bez koordinátora péče, jídelníčku a tréninkového plánu',
-           'No care coordinator, meal plan or training plan')],
-    [0, bi('Léčivo není součástí ceny programu', 'The medicine is not included in the programme price')]
+    [0, bi('Léčivo není součástí ceny', 'The medicine is not included in the price')],
+    [0, bi('Kontrolní krevní testy', 'Follow-up blood tests')]
   ],
   standard: [
-    [1, bi('Lékařský dohled a e-recept každý měsíc', 'Medical supervision and an eRecept every month')],
-    [1, bi('Kontrola u lékaře každé tři měsíce (40 minut)', 'A check-up with the doctor every three months (40 minutes)')],
-    [1, bi('Pravidelné kontrolní krevní testy', 'Regular check-up blood tests')],
-    [1, bi('Podpora odborného koordinátora', 'Support from a specialist care coordinator')],
-    [1, bi('Aeternum Lifestyle Protocol na vyžádání', 'Aeternum Lifestyle Protocol on request')],
-    [1, bi('Tréninkový plán od fitness trenéra', 'A training plan from our fitness trainer')],
-    [1, bi('Jídelníček a doporučení doplňků stravy', 'A meal plan and supplement recommendations')],
-    [1, bi('Průvodce terapií od našeho lékaře, výživového specialisty a trenéra',
-           'A guide to the therapy from our doctor, nutrition specialist and trainer')],
+    [1, bi('Lékařská kontrola 1× za tři měsíce', 'A doctor check-up once every three months')],
+    [1, bi('E-recept každý měsíc', 'An e-prescription every month')],
+    [1, bi('Kontrolní krevní testy', 'Follow-up blood tests')],
+    [1, bi('Odborný koordinátor péče', 'A care coordinator')],
+    [1, bi('Aeternum Lifestyle Protocol', 'Aeternum Lifestyle Protocol')],
+    [1, bi('Tréninkový plán od fitness trenéra', 'A training plan from a fitness trainer')],
+    [1, bi('Jídelníček od výživového specialisty', 'A meal plan from a nutrition specialist')],
     [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')],
-    [0, bi('Léčivo není součástí ceny programu', 'The medicine is not included in the programme price')]
+    [0, bi('Léčivo není součástí ceny', 'The medicine is not included in the price')]
   ],
   premium: [
     [1, bi('Všechno ze Standardu', 'Everything in Standard')],
-    [1, bi('Kontrola u lékaře každý měsíc (20 minut)', 'A check-up with the doctor every month (20 minutes)')],
-    [1, bi('Konzultace s výživovým specialistou (1× měsíčně)', 'A consultation with the nutrition specialist (once a month)')],
-    [1, bi('Jídelníček na míru a přesný plán suplementace', 'A tailored meal plan and an exact supplement plan')],
-    [1, bi('Konzultace s fitness trenérem (1× měsíčně)', 'A consultation with the fitness trainer (once a month)')],
-    [1, bi('Tréninkový plán s detailním rozpisem', 'A training plan broken down in detail')],
-    [1, bi('Pokročilý Aeternum Lifestyle Protocol', 'The advanced Aeternum Lifestyle Protocol')],
-    [1, bi('Prioritní termíny bez čekání', 'Priority appointments with no waiting')],
-    [1, bi('Konzultace s psychoterapeutem (na vyžádání)', 'A consultation with a psychotherapist (on request)')],
-    [0, bi('Léčivo není součástí ceny programu', 'The medicine is not included in the programme price')]
+    [1, bi('Kontrola u lékaře každý měsíc', 'A check-up with the doctor every month')],
+    [1, bi('Konzultace s výživovým specialistou', 'A consultation with a nutrition specialist')],
+    [1, bi('Konzultace s fitness trenérem', 'A consultation with a fitness trainer')],
+    [1, bi('Konzultace s psychoterapeutem', 'A consultation with a psychotherapist')],
+    [1, bi('Aeternum Lifestyle Protocol', 'Aeternum Lifestyle Protocol')],
+    [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')],
+    [0, bi('Léčivo není součástí ceny', 'The medicine is not included in the price')]
   ],
   /* All-inclusive se 25. 11. 2026 vrátil. Jako jediný má léčivo v ceně,
      a proto se vyzvedává osobně v Praze. */
   praha: [
-    [1, bi('Léčivo je součástí ceny programu', 'The medicine is included in the programme price')],
-    [1, bi('Objednáme ho a připravíme v lékárně', 'We order it and have it ready at the pharmacy')],
+    [1, bi('Individuální program', 'An individual programme')],
     [1, bi('Osobní a online konzultace', 'Consultations in person and online')],
-    [1, bi('Kontrola u lékaře každé tři měsíce (40 minut)', 'A check-up with the doctor every three months (40 minutes)')],
-    [1, bi('Kontrolní krevní testy v ceně programu', 'Follow-up blood tests included in the programme price')],
-    [1, bi('Podpora odborného koordinátora', 'Support from a specialist care coordinator')],
-    [1, bi('Průvodce terapií od našeho lékaře, výživového specialisty a trenéra',
-           'A guide to the therapy from our doctor, nutrition specialist and trainer')],
-    [1, bi('Aeternum Lifestyle Protocol na vyžádání', 'Aeternum Lifestyle Protocol on request')],
-    [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')]
+    [1, bi('Pravidelné kontroly s lékařem', 'Regular check-ups with the doctor')],
+    [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')],
+    [1, bi('Léčivo je součástí ceny programu', 'The medicine is included in the price')]
   ]
 };
 
