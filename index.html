@@ -296,6 +296,11 @@ p{margin:0}
 /* Chyba u rodného čísla. Prázdná nic nezabírá, ať formulář neposkakuje. */
 .cons .lferr{color:#C8372A;font-size:.86em;line-height:1.4}
 .cons .lferr:empty{display:none}
+/* Vysvětlivka k „nemám rodné číslo". Drobná, aby nepřebila samotný formulář. */
+.cons .lfnote{font-size:.86em;line-height:1.45;color:var(--muted)}
+/* `display:block` výš přebíjí `hidden` z prohlížeče, takže schované pole
+   zůstalo vidět. Tohle je ta pojistka. */
+.cons label.lf[hidden],.cons .lfnote[hidden]{display:none}
 .cons input{appearance:none;flex:none;width:21px;height:21px;margin:1px 0 0;border:1.5px solid var(--line2);border-radius:6px;cursor:pointer;position:relative;transition:background .15s,border-color .15s}
 .cons input:checked{background:var(--grad-135);border-color:transparent}
 .cons input:checked::after{content:'';position:absolute;left:6.5px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
@@ -660,6 +665,11 @@ const UI = {
   lfMesto: bi('Město', 'Town or city'),
   lfPsc: bi('PSČ', 'Postcode'),
   lfPscHint: bi('pět číslic', 'five digits'),
+  /* Cizinec bez českého rodného čísla. Žádanku mu klinika vystaví v portálu
+     ručně, Synlab nic dalšího nechce. Zadání Marcela 30. 11. 2026. */
+  lfBezRc: bi('Nemám české rodné číslo', 'I do not have a Czech personal identification number'),
+  lfBezRcNote: bi('Žádanku pro Vás vystavíme ručně, ozveme se e-mailem. Nic dalšího od Vás nepotřebujeme.',
+                  'We will issue the laboratory request for you by hand and write to you by e-mail. We need nothing else from you.'),
   lfRcChyba: bi('Tohle rodné číslo neplatí. Zkontrolujte prosím číslice.',
                 'That personal identification number is not valid. Please check the digits.'),
   lfRcDatum: bi('Rodné číslo nesedí s datem narození. Zkontrolujte prosím obojí.',
@@ -863,7 +873,7 @@ const blank = () => ({ sid: newSid(), id: URLP.get('id') || '', lang: LANG, chap
   drzim: '',
   /* Údaje pro laboratoř. Drží se stejně jako forma — konzultace platí 72 hodin
      a klient se do ní vrací, takže se nesmí ztratit obnovením stránky. */
-  labDob: '', labRc: '', labConsent: false, labUlice: '', labMesto: '', labPsc: '',
+  labDob: '', labRc: '', labConsent: false, labUlice: '', labMesto: '', labPsc: '', labBezRc: false,
   /* Zaznělo už uvedení k výběru termínu? Drží se ve stavu, aby se neopakovalo
      ani po návratu ke konzultaci na jiném zařízení. */
   slotUvod: false,
@@ -2406,8 +2416,10 @@ function renderLabForm(oprava) {
     '<label class="lf"><span>' + esc(U('lfDatum')) + '</span><input type="date" id="lf-dob" value="' + esc(S.labDob || '') + '"></label>' +
     /* Realisticky vypadající číslo v nápovědě čtou lidé jako vyplněné pole a
        pak nechápou, proč to nejde dál. */
-    '<label class="lf"><span>' + esc(U('lfRc')) + '</span><input type="text" inputmode="numeric" id="lf-rc" placeholder="' + esc(U('lfRcHint')) + '" value="' + esc(S.labRc || '') + '"></label>' +
+    '<label class="lf"' + (S.labBezRc ? ' hidden' : '') + '><span>' + esc(U('lfRc')) + '</span><input type="text" inputmode="numeric" id="lf-rc" placeholder="' + esc(U('lfRcHint')) + '" value="' + esc(S.labRc || '') + '"></label>' +
     '<div class="lferr" id="lf-err" role="alert"></div>' +
+    '<label><input type="checkbox" id="lf-bezrc"' + (S.labBezRc ? ' checked' : '') + '><span>' + esc(U('lfBezRc')) + '</span></label>' +
+    '<div class="lfnote" id="lf-bezrc-note"' + (S.labBezRc ? '' : ' hidden') + '>' + esc(U('lfBezRcNote')) + '</div>' +
     '<label class="lf"><span>' + esc(U('lfUlice')) + '</span><input type="text" id="lf-ulice" autocomplete="street-address" value="' + esc(S.labUlice || '') + '"></label>' +
     '<label class="lf"><span>' + esc(U('lfMesto')) + '</span><input type="text" id="lf-mesto" autocomplete="address-level2" value="' + esc(S.labMesto || '') + '"></label>' +
     '<label class="lf"><span>' + esc(U('lfPsc')) + '</span><input type="text" inputmode="numeric" id="lf-psc" autocomplete="postal-code" placeholder="' + esc(U('lfPscHint')) + '" value="' + esc(S.labPsc || '') + '"></label>' +
@@ -2417,21 +2429,29 @@ function renderLabForm(oprava) {
   const dob = box.querySelector('#lf-dob'), rc = box.querySelector('#lf-rc'), okb = box.querySelector('#lf-ok');
   const ul = box.querySelector('#lf-ulice'), me = box.querySelector('#lf-mesto'), ps = box.querySelector('#lf-psc');
   const err = box.querySelector('#lf-err');
+  const bez = box.querySelector('#lf-bezrc'), bezNote = box.querySelector('#lf-bezrc-note');
   const prepocet = function () {
     // Lomítko ani mezery neukládáme — utřeme je rovnou při psaní.
     S.labDob = dob.value; S.labRc = rc.value.replace(/[\s\/]/g, ''); S.labConsent = okb.checked;
     S.labUlice = ul.value.trim(); S.labMesto = me.value.trim();
     S.labPsc = ps.value.replace(/\s/g, '');
+    S.labBezRc = bez.checked;
+    /* Zaškrtnuté „nemám rodné číslo" pole schová a vyprázdní. Nechat ho vidět
+       by svádělo napsat tam pas nebo nuly a to by šlo rovnou do žádanky. */
+    const radekRc = rc.closest('label');
+    if (radekRc) radekRc.hidden = S.labBezRc;
+    if (bezNote) bezNote.hidden = !S.labBezRc;
+    if (S.labBezRc && S.labRc) { S.labRc = ''; rc.value = ''; }
     save();
     /* Totéž co u souhlasů. Rodné číslo se do zálohy nedostane ani teď —
        `zaloha()` ho zahazuje a server ho maže ještě jednou. */
     pauza();
     const datumOk = /^\d{4}-\d{2}-\d{2}$/.test(S.labDob || '');
-    const chyba = S.labRc ? rcKontrola(S.labRc, datumOk ? S.labDob : '') : 'format';
+    const chyba = S.labBezRc ? '' : (S.labRc ? rcKontrola(S.labRc, datumOk ? S.labDob : '') : 'format');
     /* Hlásíme jen to, co klient dopsal celé. Vyčítat „neplatné číslo“ po páté
        číslici znamená křičet na někoho, kdo ještě píše. */
-    err.textContent = (S.labRc.length >= 9 && chyba === 'checksum') ? U('lfRcChyba')
-      : (S.labRc.length >= 9 && chyba === 'dob') ? U('lfRcDatum') : '';
+    err.textContent = (!S.labBezRc && S.labRc.length >= 9 && chyba === 'checksum') ? U('lfRcChyba')
+      : (!S.labBezRc && S.labRc.length >= 9 && chyba === 'dob') ? U('lfRcDatum') : '';
     const hotovo = datumOk && !chyba && S.labConsent &&
       S.labUlice && S.labMesto && /^\d{5}$/.test(S.labPsc || '');
     /* Když se formulář ukazuje jako oprava, souhlasy i výklad o termínech
@@ -2649,9 +2669,10 @@ async function pickSlot(isoUtc) {
      ke konzultaci vrátí později, naskočí rovnou na výběr termínu a formulář
      se mu už nevykreslí, takže by se beze změny poslaly ty staré. Když mezi
      tím neprošly, server je odmítne znovu a klient se zacyklí. */
+  const rcStav = S.labBezRc ? '' : rcKontrola(S.labRc, S.labDob);
   const labChyba = !/^\d{4}-\d{2}-\d{2}$/.test(S.labDob || '') ? 'rc_dob'
-    : rcKontrola(S.labRc, S.labDob) === 'dob' ? 'rc_dob'
-    : rcKontrola(S.labRc, S.labDob) ? 'rc_invalid'
+    : rcStav === 'dob' ? 'rc_dob'
+    : rcStav ? 'rc_invalid'
     : (!S.labUlice || !S.labMesto || !/^\d{5}$/.test(S.labPsc || '')) ? 'bad_address'
     : '';
   if (labChyba) {
@@ -2671,6 +2692,7 @@ async function pickSlot(isoUtc) {
       /* Pro žádanku a pro doklad. Míry si server bere ze screeningu, adresu
          ne — ta ve screeningu není, tak ji posíláme odsud. */
       birthDate: S.labDob || '', birthNumber: String(S.labRc || '').replace(/[\s\/]/g, ''), labConsent: S.labConsent === true,
+      noRc: S.labBezRc === true,
       street: S.labUlice || '', city: S.labMesto || '', zip: S.labPsc || '',
       /* Souhlasy klient odklikl v předchozí kapitole. Posíláme je tak, jak
          jsou — když je neodklikl, rezervaci server odmítne, a to je správně. */
