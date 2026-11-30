@@ -87,6 +87,24 @@ raději kratší věta než „because of onkologické léčby“.
 `drugWhy` a `blockReason` jsou ty dvě, na kterých záleží; zbylé dvě jsou
 kosmetika.
 
+### Hotovo 30. 11. 2026
+
+Skript všechna čtyři pole posílá.
+
+- `descEn` měl už dřív, bere se z `PLANS[].descEn`.
+- `pohybEn` překládá frekvenci podle nabídky, druh pohybu zůstává tak, jak
+  ho klient napsal.
+- `blockReasonEn` má slovník `CONTRA_EN` a vlastní tvar pro obě věty o BMI.
+  U anglického řádku se bere rovnou ze sloupce.
+- `drugWhyEn` se posílá jen u anglického řádku, protože zdůvodnění píše
+  stránka screeningu v jazyce klienta a přeložit ho skript neumí. Klient,
+  který vyplnil screening česky a konzultaci si přepnul do angličtiny,
+  uvidí větu bez zdůvodnění, přesně jak je popsáno výš.
+
+Přibylo navíc páté pole, `conditional` a `conditionalEn`: podmíněná stopka
+z e-screeningu. Kapitola o vstupním screeningu kvůli ní má jednu repliku
+navíc, která se ukáže jen tomu, koho se týká.
+
 ### Co se nepřekládá a přijít má česky
 
 - `variants[].name` — Standard, Premium, Meds-inclusive. Názvy programů
@@ -203,7 +221,23 @@ a dohledat je nejde. Konkrétně:
    Nesahal jsem na ně, protože je to tvoje formulace; anglická znění jsou
    psaná bez nich, podle dohody.
 
-Jakmile ty repliky přepíšeš, pošli mi je a doplním k nim anglické znění.
+### Stav k 30. 11. 2026
+
+1. **Čtyři kroky.** Opraveno na tři, podle ukazatele nahoře i podle
+   systémového promptu ve skriptu. Zahájení programu není krok k terapii.
+2. **Reakce na vybrané pití.** Doplněna, ale je to moje znění, ne Marcelovo.
+   Je to první replika kapitoly `vas` a reaguje na kávu, čaj, vodu i na
+   „nic, děkuju“.
+3. **Bulovka v úvodu.** Pořád nezazní. Nevím, co o ní má zaznít, a vymýšlet
+   si to nebudu, protože je to tvrzení o klinice.
+4. **Nový titul koordinátora.** Karty programů mají „odborného koordinátora“,
+   úvod říká „koordinátora programů péče“. Nevím, které z toho je to nové,
+   tak jsem nechal obojí být.
+5. **Dlouhé pomlčky.** Vyřešeno, ve scénáři jich je nula. Třináct replik
+   se přepsalo na čárku, dvojtečku nebo otazník.
+
+Jakmile zbývající dvě repliky přepíšeš, pošli mi je a doplním k nim
+anglické znění.
 Dvojice drží u sebe v `bi('česky', 'anglicky')`, takže nejde změnit jedno
 bez druhého.
 

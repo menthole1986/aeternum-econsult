@@ -969,18 +969,17 @@ const SCRIPT = {
 
 /* 1 · Kde se nacházíme */
 intro: [
-  { t: bi(() => `Dobrý den, ${esc(D.name)}. Vítám Vás na vstupní konzultaci v Aeternum Clinic. Jsem Marcel AI — digitální dvojče Marcela, koordinátora programů péče. Vyškolil mě sám podle svých zkušeností a konzultací s klienty, takže Vám program vysvětlím stejně jako on. Provedu Vás úvodem do programu redukce hmotnosti s moderní medikací — s léky <b>Wegovy</b> nebo <b>Mounjaro</b>.`,
+  { t: bi(() => `Dobrý den, ${esc(D.name)}. Vítám Vás na vstupní konzultaci v Aeternum Clinic. Jsem Marcel AI, digitální dvojče Marcela, koordinátora programů péče. Vyškolil mě sám podle svých zkušeností a konzultací s klienty, takže Vám program vysvětlím stejně jako on. Provedu Vás úvodem do programu redukce hmotnosti s moderní medikací, s léky <b>Wegovy</b> nebo <b>Mounjaro</b>.`,
           () => `Hello ${esc(D.name)}. Welcome to your initial consultation at Aeternum Clinic. I am Marcel AI, the digital twin of Marcel, who coordinates our care programmes. He trained me himself on his own experience and on his consultations with clients, so I will explain the programme the same way he does. I will take you through an introduction to weight reduction with modern medication, with <b>Wegovy</b> or <b>Mounjaro</b>.`) },
-  { t: bi('A hned na začátku jedna věc: nejsem lékař. Můžu Vám vysvětlit, jak program funguje a co stojí — ale nemůžu určit dávku, posoudit, jestli je terapie pro Vás vhodná, ani nic předepsat. To dělá lékař při vyšetření.',
+  { t: bi('A hned na začátku jedna věc: nejsem lékař. Můžu Vám vysvětlit, jak program funguje a co stojí, ale nemůžu určit dávku, posoudit, jestli je terapie pro Vás vhodná, ani nic předepsat. To dělá lékař při vyšetření.',
           'And one thing right at the start: I am not a doctor. I can explain how the programme works and what it costs, but I cannot set a dose, judge whether the therapy is suitable for you, or prescribe anything. That is the doctor at the examination.') },
-  /* POZOR: tahle replika mluví o čtyřech krocích, zatímco ukazatel nahoře má
-     tři. Je to znění z commitu 9f2c3c5, které se vrátilo po smazaném bloku;
-     Marcelova korektura na tři kroky z 26. 11. 2026 se v souboru nikdy
-     neobjevila a nejde dohledat. Obě jazyková znění proto říkají totéž, aby
-     se nerozešla, a čekají na Marcelovu větu. Viz PREKLAD-EN-BACKEND.md. */
-  { t: bi('Nejdřív ať víte, kde zrovna jsme. Cesta k terapii má u nás <b>čtyři kroky</b>: <b>úvodní konzultace</b>, kterou máme právě teď, pak <b>krevní testy</b>, na které si musíte zajít, potom <b>vyšetření lékařem</b> — osobně, nebo online — a nakonec <b>zahájení programu péče</b>. Nahoře to máte vidět po celou dobu.',
-          'First, so you know where we are. The path to therapy has <b>four steps</b> here: the <b>initial consultation</b>, which is what we are doing now, then the <b>blood tests</b>, which you go for yourself, then the <b>examination by a doctor</b>, in person or online, and finally <b>starting the care programme</b>. You can see it at the top the whole time.') },
-  { t: bi('Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Kdykoli mě můžete přerušit — pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.',
+  /* Tři kroky, ne čtyři. Ukazatel nahoře má tři a stejně to říká i systémový
+     prompt Marcela AI ve skriptu: zahájení programu není krok k terapii,
+     je to ta terapie. Replika se vrátila ze smazaného bloku ve starším
+     znění a mluvila o čtyřech; srovnáno 30. 11. 2026. */
+  { t: bi('Nejdřív ať víte, kde zrovna jsme. Cesta k terapii má u nás <b>tři kroky</b>: <b>úvodní konzultace</b>, kterou máme právě teď, pak <b>vstupní screening</b>, tedy krevní testy, na které si musíte zajít, a nakonec <b>vyšetření lékařem</b>, osobně nebo online. Pak už začíná program péče, a to není krok k terapii, to je ta terapie. Nahoře to máte vidět po celou dobu.',
+          'First, so you know where we are. The path to therapy has <b>three steps</b> here: the <b>initial consultation</b>, which is what we are doing now, then the <b>initial screening</b>, the blood tests you go for yourself, and finally the <b>examination by a doctor</b>, in person or online. After that the care programme starts, and that is not a step towards the therapy, that is the therapy. You can see it at the top the whole time.') },
+  { t: bi('Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Kdykoli mě můžete přerušit, pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.',
           'Allow roughly thirty minutes so we can go through everything. You can interrupt me at any time; the question box stays at the bottom. And if you are in a hurry, tap the screen and I will skip ahead.') },
   { t: bi(() => `Z Vašeho předešlého e‑screeningu už vím to podstatné: výška ${D.height} cm, váha ${D.weight} kg, BMI <span class="hl">${String(D.bmi).replace('.', ',')}</span>. Chcete se dostat na ${D.target} kg, tedy shodit zhruba ${D.lose} kg.`,
           () => `From your earlier e-screening I already know the essentials: height ${D.height} cm, weight ${D.weight} kg, BMI <span class="hl">${decL(D.bmi)}</span>. You want to get to ${D.target} kg, so to lose roughly ${D.lose} kg.`) },
@@ -989,7 +988,25 @@ intro: [
 
 /* 2 · Zdvořilostní otázka a co klienta přivádí */
 vas: [
-  { t: bi('Než se pustíme do vysvětlování, rád bych Vás trochu poznal — ať Vám pak neříkám obecné věci, které se Vás netýkají.',
+  /* Reakce na vybrané pití z úvodní clony. Volba se ukládala do
+     S.answers.piti, ale žádná replika na ni nereagovala, takže klient
+     klikl a nic se nestalo. Doplněno 30. 11. 2026, znění je moje,
+     ne Marcelovo; klidně ho přepiš. */
+  { t: bi(() => {
+            const p = S.answers && S.answers.piti;
+            if (p === 'Kávu') return 'Káva je připravená, aspoň tedy virtuálně. Díky, že jste si na mě udělal' + ova() + ' čas.';
+            if (p === 'Čaj') return 'Čaj je připravený, aspoň tedy virtuálně. Díky, že jste si na mě udělal' + ova() + ' čas.';
+            if (p === 'Vodu') return 'Voda je připravená, aspoň tedy virtuálně. A je to dobrá volba, pití je během terapie důležité. Díky, že jste si na mě udělal' + ova() + ' čas.';
+            return 'Dobře, tak rovnou k věci. Díky, že jste si na mě udělal' + ova() + ' čas.';
+          },
+          () => {
+            const p = S.answers && S.answers.piti;
+            if (p === 'Kávu') return 'Your coffee is ready, virtually at least. Thank you for making the time.';
+            if (p === 'Čaj') return 'Your tea is ready, virtually at least. Thank you for making the time.';
+            if (p === 'Vodu') return 'Your water is ready, virtually at least. And it is a good choice: drinking enough matters during the therapy. Thank you for making the time.';
+            return 'Right, straight to it then. Thank you for making the time.';
+          }) },
+  { t: bi('Než se pustíme do vysvětlování, rád bych Vás trochu poznal, ať Vám pak neříkám obecné věci, které se Vás netýkají.',
           'Before we get into the explaining, I would like to get to know you a little, so that I do not tell you general things that have nothing to do with you.') },
   { t: bi('Co děláte za práci? Stačí pár slov.', 'What do you do for a living? A few words is enough.') },
   { ask: 'job', placeholder: bi('Napište mi to stručně…', 'Just briefly…') },
@@ -1054,7 +1071,7 @@ vas3: [
       if (e === 'vedení odborníkem') return 'I understand. Being led through it is exactly what makes the difference compared with buying something and then being left on your own.';
       return 'I understand, thank you. I will come back to it when we talk about what to expect from the programme.';
     }) },
-  { t: bi('A teď mi to řekněte po svém: co Vás k nám přivádí? Klidně stručně — lékař si to přečte před vyšetřením a naživo to pak můžete doplnit.',
+  { t: bi('A teď mi to řekněte po svém: co Vás k nám přivádí? Klidně stručně, lékař si to přečte před vyšetřením a naživo to pak můžete doplnit.',
           'And now tell me in your own words: what brings you to us? Briefly is fine; the doctor reads it before the examination and you can add to it in person.') },
   { ask: 'motivation', placeholder: bi('Napište mi to vlastními slovy…', 'In your own words…') },
   { t: bi('Děkuju, tohle mi pomůže. Doplním to do Vaší klientské dokumentace, ať to má lékař před sebou.',
@@ -1062,7 +1079,7 @@ vas3: [
   /* Odkud k nám klient přišel. Ptáme se až tady, ne ve screeningu: tam by to
      byla další kolonka ve formuláři, který má být co nejkratší, kdežto
      v rozhovoru to projde mimochodem. Odpověď jde do karty s ostatními. */
-  { t: bi(() => `A mimochodem, ať to vím — jak jste se o nás dozvěděl${ova()}?`,
+  { t: bi(() => `A mimochodem, ať to vím, jak jste se o nás dozvěděl${ova()}?`,
           'And by the way, so that I know: how did you hear about us?') },
   { chips: [
       { label: bi('Ve vyhledávači (Google, Seznam)', 'In a search engine (Google, Seznam)'), store: ['source', 'vyhledávač'], go: 'vas4' },
@@ -1105,9 +1122,9 @@ vas4: [
    Tři psané odpovědi a tři klepnutí. Víc sem nedáváme: konzultace má mít
    půl hodiny, ne hodinu — zbytek dotazníku zůstal v klientské sekci. */
 life: [
-  { t: bi('Ještě než se pustíme do terapie, rád bych se zeptal, jak teď žijete. Stačí stručně — ať si o Vás udělám představu a lékař se na Váš případ líp připraví. Vychází se z toho i při doporučeních a při sestavování Vašeho jídelníčku a tréninkového plánu.',
+  { t: bi('Ještě než se pustíme do terapie, rád bych se zeptal, jak teď žijete. Stačí stručně, ať si o Vás udělám představu a lékař se na Váš případ líp připraví. Vychází se z toho i při doporučeních a při sestavování Vašeho jídelníčku a tréninkového plánu.',
           'Before we get into the therapy, I would like to ask how you live at the moment. Briefly is enough; it gives me a picture of you and helps the doctor prepare for your case. It also feeds into the recommendations and into putting together your meal plan and your training plan.') },
-  { t: bi('Začneme jídlem. Jak vypadá Váš běžný den — snídaně, oběd, večeře, co mezi tím a co pijete? Klidně stručně a upřímně, nehodnotím Vás.',
+  { t: bi('Začneme jídlem. Jak vypadá Váš běžný den: snídaně, oběd, večeře, co mezi tím a co pijete? Klidně stručně a upřímně, nehodnotím Vás.',
           'Let us start with food. What does an ordinary day look like: breakfast, lunch, dinner, what comes in between and what you drink? Briefly and honestly is fine, I am not here to judge you.') },
   { ask: 'diet', placeholder: bi('Ráno kafe, oběd v práci, večer doma…', 'Coffee in the morning, lunch at work, dinner at home…') },
   /* Frekvenci a druh pohybu máme z e-screeningu. Ptát se na ně podruhé by
@@ -1142,10 +1159,10 @@ life: [
       .test(String(S.answers.limits || '').trim())
       ? 'Then you are very lucky. I hope it stays that way for a good while yet \uD83D\uDE42'
       : '') },
-  { t: bi(() => `Každopádně díky. A co už máte za sebou — co jste na hubnutí zkoušel${ova()} a jak to dopadlo? Diety, cvičení, i léky, pokud nějaké byly.`,
+  { t: bi(() => `Každopádně díky. A co už máte za sebou: co jste na hubnutí zkoušel${ova()} a jak to dopadlo? Diety, cvičení, i léky, pokud nějaké byly.`,
           'Thank you either way. And what do you already have behind you? What have you tried for weight loss and how did it turn out? Diets, exercise, and medicines too, if there were any.') },
   { ask: 'pastAttempts', placeholder: bi(() => `Co jste zkoušel${ova()} a jak to dopadlo`, 'What you tried and how it turned out') },
-  { t: bi('Výborně, tohle mi dává obrázek. Teď tři rychlé — stačí klepnout.',
+  { t: bi('Výborně, tohle mi dává obrázek. Teď tři rychlé, stačí klepnout.',
           'Good, this gives me a picture. Now three quick ones; a tap is enough.') },
   { t: bi('Jak to máte s alkoholem?', 'How are you with alcohol?') },
   { chips: [
@@ -1157,7 +1174,7 @@ life: [
 ],
 
 life2: [
-  { t: bi('A nikotin — cigarety, vape, sáčky?', 'And nicotine: cigarettes, vapes, pouches?') },
+  { t: bi('A nikotin? Cigarety, vape, sáčky?', 'And nicotine: cigarettes, vapes, pouches?') },
   { chips: [
       { label: bi('Nic z toho', 'None of those'), store: ['smoking', 'nekouří'], go: 'life3' },
       { label: bi('Kouřím', 'I smoke'), store: ['smoking', 'kouří'], go: 'life3' },
@@ -1178,7 +1195,7 @@ life3: [
 ],
 
 lifeEnd: [
-  { t: bi('Děkuju. Tohle všechno jde do Vaší karty — lékař to uvidí před vyšetřením a nebude se Vás na to ptát znovu.',
+  { t: bi('Děkuju. Tohle všechno jde do Vaší karty, lékař to uvidí před vyšetřením a nebude se Vás na to ptát znovu.',
           'Thank you. All of this goes into your record; the doctor sees it before the examination and will not ask you about it again.') },
   { chips: [{ label: bi('Pojďme na terapii', 'Let us get to the therapy'), go: 'howAsk', primary: true }] }
 ],
@@ -1200,7 +1217,7 @@ how: [
     () => S.answers.glp === 'zhruba ví'
       ? 'Then I will still go through all of it, so we can be sure nothing is missing, and above all so you hear the part that usually goes unsaid.'
       : 'I will explain it from the beginning and in plain words. It is not complicated, it is just usually explained badly.') },
-  { t: bi('Vaše tělo po každém jídle vyplavuje <b>střevní hormony</b>, které mozku oznámí, že je najedeno. U části lidí ten signál funguje slabě — proto mají hlad i chvíli po jídle. Léky jako <b>Wegovy</b> (účinná látka semaglutid, působí na receptory GLP‑1) nebo <b>Mounjaro</b> (účinná látka tirzepatid, působí na GLP‑1 a současně na GIP) tyhle hormony napodobují.',
+  { t: bi('Vaše tělo po každém jídle vyplavuje <b>střevní hormony</b>, které mozku oznámí, že je najedeno. U části lidí ten signál funguje slabě, proto mají hlad i chvíli po jídle. Léky jako <b>Wegovy</b> (účinná látka semaglutid, působí na receptory GLP‑1) nebo <b>Mounjaro</b> (účinná látka tirzepatid, působí na GLP‑1 a současně na GIP) tyhle hormony napodobují.',
           'After every meal your body releases <b>gut hormones</b> that tell the brain it has eaten. In some people that signal works weakly, which is why they are hungry again shortly after a meal. Medicines such as <b>Wegovy</b> (the active substance is semaglutide, acting on GLP‑1 receptors) or <b>Mounjaro</b> (the active substance is tirzepatide, acting on GLP‑1 and GIP at the same time) imitate those hormones.') },
   { t: bi('Působí třemi způsoby najednou:', 'They work in three ways at once:'),
     card: bi(() => `<div class="cards">
@@ -1554,6 +1571,15 @@ screening: [
           'It is an assessment of whether the therapy is suitable for you. Its purpose is to rule out dangerous contraindications, the things I cannot read out of a questionnaire and that could harm you.') },
   { t: bi(() => `Je to zároveň bezpečnostní krok navazující na e‑screening: ověříme, že všechno, co jste v sekci kontraindikací uvedl${ova()}, opravdu sedí, že je tělo v pořádku a že jste pro tenhle lék vhodn${D && D.sex === 'M' ? 'ý adept' : 'á adeptka'}.`,
           'It is also the safety step that follows on from the e-screening: we verify that everything you gave in the contraindications section really holds, that the body is in order and that this medicine is suitable for you.') },
+  /* Podmíněná stopka. Klient ji zná z výsledků e-screeningu i z e-mailu,
+     ale tady stojí těsně před tím, než uvidí cenu, a to je jediné místo,
+     kde ji vážně čte. Replika se ukáže jen jemu, ostatní ji nevidí. */
+  /* Prázdný text znamená, že se replika přeskočí: oba běhy scénáře mají
+     `if (!txt && !karta) continue`. Klienta bez podmíněné stopky se to
+     tím pádem vůbec nedotkne. */
+  { t: bi(() => !D || !D.conditional ? '' : `A jedna věc, kterou Vám musím říct rovnou, ať to pro Vás není překvapení: podle Vašich odpovědí jde o ${esc(D.conditional)}. Terapii to nevylučuje, ale je to věc, u které lékař terapii poměrně často nedoporučí. Objednat se můžete, rozhodnutí je na Vás, jen počítejte s tím, že odpověď může být ne a že se vstupní screening v tom případě nevrací.`,
+            () => !D || !D.conditional ? '' : `And one thing I have to tell you straight away, so it does not come as a surprise: your answers point to ${esc(srv('conditional') || 'something the doctor needs to look at')}. It does not rule the therapy out, but it is the kind of thing the doctor fairly often advises against. You can go ahead and book, the decision is yours, just be prepared for the answer to be no and for the initial screening not to be refunded in that case.`),
+    cls: 'stop' },
   { t: bi(() => `Stojí <span class="hl">${fmt(CFG.screeningPrice)} Kč</span> jednorázově a jsou v tom dvě věci: <b>laboratorní vyšetření krve</b> a navazující <b>lékařské vyšetření</b>.`,
           () => `It costs <span class="hl">${czk(CFG.screeningPrice)}</span> as a one-off and covers two things: the <b>laboratory blood tests</b> and the <b>medical examination</b> that follows.`),
     /* Laboratorní část je zbytek po lékařské, ne vlastní číslo. Dřív tu byly
