@@ -929,7 +929,10 @@ const DEMO = {
   lose: 16, months: 6, drug: 'Mounjaro',
   // ?demo=1&pmos=1 otevre i kapitolu o PMOS, jinak se v demu neukaze.
   pmos: URLP.get('pmos') === '1',
-  examMinutes: 45,
+  /* Vyšetření trvá 40 minut, viz CONFIG.KINDS.exam.minutes ve skriptu.
+     Do 30. 11. 2026 tu stálo 45 a ukázka tím pádem slibovala o pět minut víc
+     než ostrá konzultace. */
+  examMinutes: 40,
   drugPacks: [{ dose: '2,5 mg', retail: 5890, plus: 4790 },
               { dose: '5 mg', retail: 6890, plus: 6090 }],
   drugWhy: 'máte vyšší BMI a zároveň jste uvedla, že se potřebujete zbavit chutí mezi jídly',
@@ -1724,13 +1727,13 @@ book: [
     card: bi(() => `<div class="plan">
       <div class="kv"><span>Žádanka na odběr krve</span><b>e‑mailem po konzultaci</b></div>
       <div class="kv"><span>Odběr a rozbor v laboratoři Synlab</span><b>v ceně</b></div>
-      <div class="kv"><span>Lékařské vyšetření</span><b>${D.examMinutes || 45} minut</b></div>
+      <div class="kv"><span>Lékařské vyšetření</span><b>${D.examMinutes || 40} minut</b></div>
       <div class="kv"><span>Vyhodnocení výsledků lékařem</span><b>v ceně</b></div>
       <div class="kv"><span>Doklad o platbě</span><b>e‑mailem</b></div>
     </div>`, () => `<div class="plan">
       <div class="kv"><span>Lab request form for the blood draw</span><b>by e-mail after the consultation</b></div>
       <div class="kv"><span>Blood draw and analysis at Synlab</span><b>included</b></div>
-      <div class="kv"><span>Medical examination</span><b>${U('minut', D.examMinutes || 45)}</b></div>
+      <div class="kv"><span>Medical examination</span><b>${U('minut', D.examMinutes || 40)}</b></div>
       <div class="kv"><span>Results assessed by the doctor</span><b>included</b></div>
       <div class="kv"><span>Payment receipt</span><b>by e-mail</b></div>
     </div>`) },
@@ -2475,7 +2478,7 @@ const slotTime = d => d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0
    proto je to funkce a ne řetězec na místě. */
 const slotForm = () => SLOTS.form === 'online' ? U('formaOnline') : U('formaOsobne');
 const slotTileHTML = d => '<span><span class="sd">' + slotDay(d) + ' ' + slotDate(d) +
-  '</span><span class="sw">' + esc(slotForm()) + ' · ' + esc(U('minut', (D && D.examMinutes) || 45)) +
+  '</span><span class="sw">' + esc(slotForm()) + ' · ' + esc(U('minut', (D && D.examMinutes) || 40)) +
   '</span></span><span class="st">' + slotTime(d) + '</span>';
 const slotMoreHTML = () => '<span class="sd">' + esc(U('slotVic')) + '</span>' +
   '<span class="sw">' + esc(U('slotVicNote')) + '</span>';
