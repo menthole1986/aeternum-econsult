@@ -1017,10 +1017,10 @@ vas: [
 vas2: [
   { t: bi(() => {
       const r = S.answers.rezim || '';
-      if (r === 'sedavé zaměstnání') return 'Díky. Sedavé zaměstnání je u nás nejčastější a není to Vaše chyba — jen to znamená, že pohyb musíme do programu vědomě dostat, protože se sám od sebe neobjeví.';
-      if (r === 'na nohou') return 'Díky. To je dobrý základ — pohybu máte přes den víc než většina lidí. Jen s tím počítejte: chození udržuje kondici, ale svaly se drží a budují prací proti odporu. K tomu se ještě dostanu.';
+      if (r === 'sedavé zaměstnání') return 'Díky. Sedavé zaměstnání je u nás nejčastější a není to Vaše chyba, jen to znamená, že pohyb musíme do programu vědomě dostat, protože se sám od sebe neobjeví.';
+      if (r === 'na nohou') return 'Díky. To je dobrý základ, pohybu máte přes den víc než většina lidí. Jen s tím počítejte: chození udržuje kondici, ale svaly se drží a budují prací proti odporu. K tomu se ještě dostanu.';
       if (r === 'směnný provoz') return 'Díky. U směn je nejtěžší pravidelnost jídla a spánku, a to na váhu dopadá víc, než si lidi myslí. Budeme s tím počítat.';
-      if (r === 'nepravidelný režim') return 'Díky. Nepravidelnost je nejčastější důvod, proč diety padají — s tou si poradíme jinak než rozpisem na každý den.';
+      if (r === 'nepravidelný režim') return 'Díky. Nepravidelnost je nejčastější důvod, proč diety padají, a s tou si poradíme jinak než rozpisem na každý den.';
       /* Klient to napsal po svém. Hádat z jeho věty, do které škatulky
          patří, je horší než neutrální věta — sedavé zaměstnání plus
          odpolední fitko se do žádné z nich nevejde. */
@@ -1035,10 +1035,14 @@ vas2: [
     }) },
   { t: bi('A co od terapie čekáte nejvíc?', 'And what do you expect from the therapy most of all?') },
   { chips: [
-      { label: bi('Shodit a hlavně si to udržet', 'To lose weight and, above all, keep it off'), store: ['expect', 'udržet výsledek'], go: 'vas3' },
-      { label: bi('Zbavit se chutí a myšlenek na jídlo', 'To get rid of cravings and of thinking about food'), store: ['expect', 'zvládnout chutě'], go: 'vas3' },
-      { label: bi('Zlepšit zdraví, ne jen vzhled', 'To improve my health, not just how I look'), store: ['expect', 'zdraví'], go: 'vas3' },
-      { label: bi('Zvládnout to konečně pod dohledem', 'To finally manage it with professional supervision'), store: ['expect', 'vedení odborníkem'], go: 'vas3' }
+      /* Zaškrtnout jde jen jedna volba, nabídka je na jedno klepnutí. Proto
+         každá z nich spojuje dvě věci dohromady, ať se klient nemusí
+         rozhodovat mezi dvěma, které o sobě platí obě. Zadání Marcela
+         30. 11. 2026. Hodnoty v `store` se ukládají česky a jdou do karty. */
+      { label: bi('Zbavit se chutí a výrazně zhubnout', 'To stop the cravings and lose a lot of weight'), store: ['expect', 'chutě a výrazný úbytek'], go: 'vas3' },
+      { label: bi('Zbavit se chutí a shodit pár kil', 'To stop the cravings and lose a few kilos'), store: ['expect', 'chutě a menší úbytek'], go: 'vas3' },
+      { label: bi('Zhubnout a hlavně si to udržet', 'To lose weight and, above all, keep it off'), store: ['expect', 'úbytek a udržet výsledek'], go: 'vas3' },
+      { label: bi('Zlepšit zdraví a mít to pod dohledem', 'To improve my health with professional supervision'), store: ['expect', 'zdraví a vedení odborníkem'], go: 'vas3' }
     ] }
 ],
 
@@ -1050,17 +1054,17 @@ vas2: [
 vas3: [
   { t: bi(() => {
       const e = S.answers.expect || '';
-      if (e === 'udržet výsledek') return 'To je podle mě ta správná odpověď. Shodit se dá kdejakým způsobem a většina z nich zabere — jenom do chvíle, než je člověk přestane dělat. Udržet výsledek je ta těžší půlka a program je postavený hlavně na ní.';
-      if (e === 'zvládnout chutě') return 'Tohle slyším nejčastěji a je to přesně to, s čím tahle léčiva pomáhají nejvíc. Za chvíli si řekneme, jak to dělají.';
-      if (e === 'zdraví') return 'Dobře. Čísla z krve uvidíte černé na bílém hned na začátku a pak znovu při kontrolách, takže to nezůstane u pocitu.';
-      if (e === 'vedení odborníkem') return 'Rozumím. Vedení je přesně to, co dělá rozdíl oproti tomu, když si člověk něco koupí a zůstane na to sám.';
+      if (e === 'chutě a výrazný úbytek') return 'Chutě slyším nejčastěji a je to přesně to, s čím tahle léčiva pomáhají nejvíc. U většího úbytku k tomu patří ještě jedna věc: rozhoduje tempo, ne rychlost. Za chvíli si řekneme, jak to funguje.';
+      if (e === 'chutě a menší úbytek') return 'Chutě slyším nejčastěji a je to přesně to, s čím tahle léčiva pomáhají nejvíc. A u menšího úbytku nejde o nejsilnější preparát, ale o klid od jídla a o to, aby šel dolů tuk, ne svaly.';
+      if (e === 'úbytek a udržet výsledek') return 'To je podle mě ta správná odpověď. Shodit se dá kdejakým způsobem a většina z nich zabere, jenom do chvíle, než je člověk přestane dělat. Udržet výsledek je ta těžší půlka a program je postavený hlavně na ní.';
+      if (e === 'zdraví a vedení odborníkem') return 'Dobře. Čísla z krve uvidíte černé na bílém hned na začátku a pak znovu při kontrolách, takže to nezůstane u pocitu. A vedení je přesně to, co dělá rozdíl oproti tomu, když si člověk něco koupí a zůstane na to sám.';
       return 'Rozumím, díky. Vrátím se k tomu, až si budeme říkat, co od programu čekat.';
     }, () => {
       const e = S.answers.expect || '';
-      if (e === 'udržet výsledek') return 'In my view that is the right answer. Weight can be lost in all sorts of ways and most of them work, but only until the person stops doing them. Keeping the result is the harder half, and the programme is built mainly around that.';
-      if (e === 'zvládnout chutě') return 'That is what I hear most often, and it is exactly where these medicines help the most. We will go through how they do it in a moment.';
-      if (e === 'zdraví') return 'Good. You will see the numbers from your blood in black and white right at the start and again at the check-ups, so it will not stay at a feeling.';
-      if (e === 'vedení odborníkem') return 'I understand. Being led through it is exactly what makes the difference compared with buying something and then being left on your own.';
+      if (e === 'chutě a výrazný úbytek') return 'Cravings are what I hear most often, and they are exactly where these medicines help the most. With a bigger loss there is one more thing to it: what decides the result is the pace, not the speed. We will go through how that works in a moment.';
+      if (e === 'chutě a menší úbytek') return 'Cravings are what I hear most often, and they are exactly where these medicines help the most. And with a smaller loss it is not about the strongest medicine, it is about peace from food and about the fat going down rather than the muscle.';
+      if (e === 'úbytek a udržet výsledek') return 'In my view that is the right answer. Weight can be lost in all sorts of ways and most of them work, but only until the person stops doing them. Keeping the result is the harder half, and the programme is built mainly around that.';
+      if (e === 'zdraví a vedení odborníkem') return 'Good. You will see the numbers from your blood in black and white right at the start and again at the check-ups, so it will not stay at a feeling. And being led through it is exactly what makes the difference compared with buying something and then being left on your own.';
       return 'I understand, thank you. I will come back to it when we talk about what to expect from the programme.';
     }) },
   { t: bi('A teď mi to řekněte po svém: co Vás k nám přivádí? Klidně stručně, lékař si to přečte před vyšetřením a naživo to pak můžete doplnit.',
@@ -1085,8 +1089,8 @@ vas4: [
   { t: bi(() => {
       const z = S.answers.source || '';
       if (z === 'doporučení od známého') return 'To mě těší ze všeho nejvíc. Doporučení od někoho, kdo tím prošel, je pro nás ta nejlepší vizitka.';
-      if (z === 'umělá inteligence') return 'To slyším čím dál častěji a dává mi to smysl — spousta lidí se dneska zeptá nejdřív tam. Hlavní je, že jste skončil' + ova() + ' u kliniky, která si za tím stojí jménem.';
-      if (z === 'vyhledávač') return 'Dobře. Ve vyhledávači nás lidi hledají nejčastěji — hlavně že jste se dostal' + ova() + ' až sem.';
+      if (z === 'umělá inteligence') return 'To slyším čím dál častěji a dává mi to smysl, spousta lidí se dneska zeptá nejdřív tam. Hlavní je, že jste skončil' + ova() + ' u kliniky, která si za tím stojí jménem.';
+      if (z === 'vyhledávač') return 'Dobře. Ve vyhledávači nás lidi hledají nejčastěji, hlavně že jste se dostal' + ova() + ' až sem.';
       if (z === 'reklama online nebo sociální sítě') return 'Dobře, díky. Reklama Vás sem dostala, ale rozhodnout se budete podle toho, co si tu teď projdeme.';
       return 'Děkuju. Pomáhá nám vědět, kde nás lidi hledají.';
     }, () => {
@@ -1128,7 +1132,7 @@ life: [
      slovo. Řekne se tedy jen to, že ji máme. Viz PREKLAD-EN-BACKEND.md. */
   { t: bi(() => {
       const p = String((D && D.pohyb) || '').trim();
-      return (p ? 'Pohyb mám z dotazníku — ' + esc(p.toLowerCase()) + '. ' : '')
+      return (p ? 'Pohyb mám z dotazníku: ' + esc(p.toLowerCase()) + '. ' : '')
         + 'Má něco, s čím se musí počítat? Záda, kolena, rameno, cokoli, co Vás u cvičení brzdí.';
     }, () => {
       const p = String((D && D.pohyb) || '').trim();
@@ -1204,7 +1208,7 @@ howAsk: [
 
 how: [
   { t: bi(() => S.answers.glp === 'zhruba ví'
-      ? 'Projdu to tedy celé i tak — ať máme jistotu, že nám nic nechybí, a hlavně ať víte i to, co se obvykle neříká.'
+      ? 'Projdu to tedy celé i tak, ať máme jistotu, že nám nic nechybí, a hlavně ať víte i to, co se obvykle neříká.'
       : 'Vysvětlím Vám to od začátku a srozumitelně. Není to složité, jen se to většinou vykládá špatně.',
     () => S.answers.glp === 'zhruba ví'
       ? 'Then I will still go through all of it, so we can be sure nothing is missing, and above all so you hear the part that usually goes unsaid.'
