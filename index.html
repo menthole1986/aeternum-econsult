@@ -495,6 +495,10 @@ const CFG = {
   // Obchodní podmínky. Server posílá platnou adresu; tahle je záloha,
   // kdyby odpověď nedorazila. Prázdno = odkaz se nikde neukáže.
   termsUrl: 'https://www.aeternumclinic.cz/obchodni-podminky',
+  /* Anglické znění má vlastní adresu: jazykové přesměrování Wix neumí,
+     ze stejné cesty druhé nepustí. Platí jen jako záloha, když server
+     adresu nepošle. */
+  termsUrlEn: 'https://www.aeternumclinic.cz/terms-and-conditions',
   validHours: 72,                               // jak dlouho po zaplacení se sem dá vracet
   /* Horní hranice normálního BMI. Stejné číslo, na které počítá délku
      programu screening (clinicalTarget) i kalkulačka GLP-1 — dřív tu bylo
@@ -2779,7 +2783,8 @@ async function marcelSays(html) {
 /* Odkaz na obchodní podmínky. Server posílá platnou adresu, CFG má zálohu;
    když ani jedno není, odkaz se prostě neukáže — vést klienta na stránku,
    která neexistuje, je horší než neodkazovat nikam. */
-const podminky = () => String((D && D.termsUrl) || CFG.termsUrl || '').trim();
+const podminky = () => String((D && D.termsUrl)
+  || (LANG === 'en' ? (CFG.termsUrlEn || CFG.termsUrl) : CFG.termsUrl) || '').trim();
 const odkazPodminky = (text) => podminky()
   ? '<a href="' + esc(podminky()) + '" target="_blank" rel="noopener" style="color:inherit">' + text + ' \u203a</a>'
   : '';
