@@ -2728,6 +2728,17 @@ async function pickSlot(isoUtc) {
 
   const t = typing();
   let r = null, chyba = '';
+  /* Stejná fronta jako u načítání termínů, viz nactiSloty_. Kapitola s termíny
+     zapisuje přepis na Disk a ten zápis trvá vteřiny; zabrání termínu poslané
+     přes něj čeká ve frontě a vyčerpá svůj limit dřív, než se k němu server
+     dostane. Klient to vidí jako „termín se nepodařilo zabrat“ a na serveru po
+     tom nezůstane ani řádka v logu. Nalezeno při zkušebním průchodu 1. 12. 2026,
+     kdy se opravilo jen načítání a tohle zůstalo.
+
+     Opakovat se tohle volání schválně nezkouší: dvakrát odeslané zabrání by
+     klientovi založilo dvě rezervace vyšetření, každou s jiným variabilním
+     symbolem. */
+  await zapisHotov_();
   try {
     r = await api('hold', { kind: 'exam', slot: local, type: SLOTS.form || 'osobne',
       id: S.id, name: D.fullName || D.name, email: D.email, phone: D.phone,
