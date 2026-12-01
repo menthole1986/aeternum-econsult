@@ -2557,28 +2557,66 @@ function nextSlots(all, limit) {
 
 
 let SLOTS = { all: [], form: '', picked: null, vs: null };
+/* Rozepsaný zápis přepisu, viz persist() a zapisHotov_() níž. Deklarace stojí
+   tady schválně: na termíny se klient doptá dřív, než se v souboru dojde
+   k zápisům, a `let` před svým řádkem ještě neexistuje. */
+let zapisBezi_ = null;
+
+/* Volné termíny ze serveru. Dvě věci, na kterých to 1. 12. 2026 stálo Garciovi
+   přesně v tu chvíli, kdy byl rozhodnutý platit:
+
+   Kapitola s termíny začíná zápisem přepisu, na který se nečeká, a hned za ním
+   šel dotaz na termíny. Apps Script ale jednu webovou aplikaci obsluhuje po
+   jednom požadavku, takže dotaz čekal ve frontě za zápisem, který ukládá
+   přepis na Disk a trvá vteřiny. Na mobilu vyčerpal svůj limit dřív, než na něj
+   přišla řada, prohlížeč ho zrušil a serveru nezbylo ani co zalogovat. Proto se
+   teď napřed počká, až bude linka volná.
+
+   A když to přesto spadne, zkusí se to ještě jednou. Jeden výpadek sítě nesmí
+   klienta poslat psát e-mail. */
+async function nactiSloty_() {
+  await zapisHotov_();
+  for (let pokus = 1; pokus <= 2; pokus++) {
+    try {
+      const r = await api('slots', { kind: 'exam' });
+      return { sloty: (r && r.slots) || [], spadlo: false };
+    } catch (e) {
+      if (pokus === 2) return { sloty: [], spadlo: true };
+      await new Promise(function (hotovo) { setTimeout(hotovo, 1200); });
+    }
+  }
+}
 
 async function renderSlots(expand) {
   /* Nejdřív data, teprve pak mluvíme. Uvedení záleží na tom, co vyšlo —
      kdyby se skládalo dřív, tvrdilo by něco o termínech, které ještě nejsou
      načtené. Tečky zatím drží pozornost, načítání trvá vteřiny. */
+  let spadlo = false;
   if (!SLOTS.all.length) {
     const t = expand ? null : typing();
-    try {
-      const r = await api('slots', { kind: 'exam' });
-      SLOTS.all = (r && r.slots) || [];
-    } catch (e) { SLOTS.all = []; }
+    const r = await nactiSloty_();
+    SLOTS.all = r.sloty;
+    spadlo = r.spadlo;
     if (t) t.remove();
   }
 
   const blizke = nextSlots(SLOTS.all, expand ? 20 : 4);
 
   if (!blizke.length) {
-    await marcelSays(EN()
-      ? 'I was not able to load the free appointments just now. Please try again in a moment, ' +
-        'or write to me and I will come back to you with an appointment by e-mail.'
-      : 'Volné termíny se mi teď nepodařilo načíst. Zkuste to prosím ' +
-        'za chvíli znovu, nebo mi napište a ozvu se Vám s termínem e-mailem.');
+    /* Dva různé konce a dřív o nich klient slyšel jednu větu. Tvrdit někomu,
+       že se termíny nepodařilo načíst, když se načetly a jen žádný volný není,
+       ho pošle zkoušet to znovu donekonečna. */
+    await marcelSays(spadlo
+      ? (EN()
+        ? 'I was not able to load the free appointments just now. Please try again in a moment, ' +
+          'or write to me and I will come back to you with an appointment by e-mail.'
+        : 'Volné termíny se mi teď nepodařilo načíst. Zkuste to prosím ' +
+          'za chvíli znovu, nebo mi napište a ozvu se Vám s termínem e-mailem.')
+      : (EN()
+        ? 'There is no free appointment left in the calendar at the moment. Write to me and I will ' +
+          'find you one, including times that are not offered here.'
+        : 'V kalendáři teď není volný žádný termín. Napište mi a najdu Vám ho, ' +
+          'i mimo časy, které se tady nabízejí.'));
     return;
   }
 
@@ -3310,7 +3348,7 @@ function persist(stage, hned) {
   lastSaved = Date.now();
   ceka_ = true;
   cekaStage_ = stage;
-  if (!odesilam_) odeslat_();
+  if (!odesilam_) zapisBezi_ = odeslat_();
 }
 
 async function odeslat_() {
@@ -3322,6 +3360,16 @@ async function odeslat_() {
     } catch (e) { /* důkazní stopa se doplní při dalším milníku */ }
   }
   odesilam_ = false;
+}
+
+/* Počká, až rozepsaný zápis doběhne. Kdo se chystá na server s něčím jiným,
+   má si o to říct: Apps Script obsluhuje jednu webovou aplikaci po jednom
+   požadavku, takže požadavek poslaný přes běžící zápis čeká ve frontě za ním
+   a může vyčerpat svůj časový limit dřív, než se k němu server dostane.
+   Chyba zápisu se tu polyká schválně — řeší si ji odeslat_ a volajícího
+   nezajímá, ten jen čeká, až bude linka volná. */
+async function zapisHotov_() {
+  try { await zapisBezi_; } catch (e) {}
 }
 
 /* Mobil, tablet, nebo počítač. Rozhoduje dotyk a šířka okna, ne jméno
