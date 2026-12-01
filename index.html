@@ -477,7 +477,7 @@ const CFG = {
   bookingUrl: 'https://booking.aeternumclinic.cz',
   screeningPrice: 4970,                         // stejné číslo jako CONFIG.ENTRY_SCREENING_PRICE na serveru
   consultPrice: 570,                            // konzultace se živým koordinátorem
-  advisorPrice: 121,                            // 100 Kč + 21 % DPH, odečítá se z první platby za program
+  advisorPrice: 121,                            // 100 Kč + 21 % DPH, hradí se samostatně (zápočet zrušen 30. 11. 2026)
   /* Volitelný doplněk Aeternum GLP-1 infuze. Není součástí žádného programu
      a server ho neposílá — je to samostatná služba na klinice v Praze.
      Nabízíme ji jen klientům z Prahy a okolí do 20 km: na každou ze šesti
@@ -3493,11 +3493,14 @@ function lockedPanel(expired) {
   if (!expired) {
     bubble(EN() ? 'This consultation has not been paid for yet.' : 'Tahle konzultace ještě není zaplacená.');
     bubble(EN()
-      ? `An initial consultation with me costs <b>${czk(CFG.advisorPrice)}</b> and we deduct that amount ` +
-        `from your first payment for the programme. Once it is paid you can start with me straight away and come back here for ${CFG.validHours} hours.` +
+      /* Do 1. 12. 2026 tu stálo, že se cena konzultace odečte z první platby
+         za program. Zápočet se ten den zrušil v obchodních podmínkách,
+         v ceníku i na faktuře, jen tahle věta ho slibovala dál. */
+      ? `An initial consultation with me costs <b>${czk(CFG.advisorPrice)}</b> and is paid separately. ` +
+        `Once it is paid you can start with me straight away and come back here for ${CFG.validHours} hours.` +
         `<span class="note"><a href="${esc(konzultace)}" style="color:inherit">Book a consultation ›</a></span>`
-      : `Vstupní konzultace se mnou stojí <b>${fmt(CFG.advisorPrice)} Kč</b> a tu částku Vám odečteme ` +
-        `z první platby za program. Po zaplacení se mnou můžete začít hned a ${CFG.validHours} hodin se sem vracet.` +
+      : `Vstupní konzultace se mnou stojí <b>${fmt(CFG.advisorPrice)} Kč</b> a hradí se samostatně. ` +
+        `Po zaplacení se mnou můžete začít hned a ${CFG.validHours} hodin se sem vracet.` +
         `<span class="note"><a href="${esc(konzultace)}" style="color:inherit">Objednat konzultaci ›</a></span>`,
       { cls: 'stop' });
     return;
