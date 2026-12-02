@@ -475,7 +475,7 @@ const URLP = new URLSearchParams(location.search);
 const CFG = {
   apiUrl: 'https://script.google.com/macros/s/AKfycby5mSooRjSpT8CUoaQzhJLW60VzvJwva3e7nLnlLqDBG5FsKBdp70ykk9wO9fE5130p/exec',                                   // webová aplikace z aeternum_screening_apps_script.gs
   bookingUrl: 'https://booking.aeternumclinic.cz',
-  screeningPrice: 4970,                         // stejné číslo jako CONFIG.ENTRY_SCREENING_PRICE na serveru
+  screeningPrice: 2970,                         // od 3. 12. 2026, předtím 4 970; stejné číslo jako CONFIG.ENTRY_SCREENING_PRICE na serveru
   consultPrice: 570,                            // konzultace se živým koordinátorem
   advisorPrice: 127,                            // včetně DPH 21 %, od 2. 12. 2026 (předtím 121), hradí se samostatně (zápočet zrušen 30. 11. 2026)
   /* Volitelný doplněk Aeternum GLP-1 infuze. Není součástí žádného programu
@@ -683,8 +683,6 @@ const UI = {
 
   /* karta platby */
   vstupniScreening: bi('Vstupní screening', 'Initial screening'),
-  odberSynlab: bi('Odběr a rozbor krve v Synlabu', 'Blood draw and analysis at Synlab'),
-  vysetreniLekarem: bi('Vyšetření lékařem', 'Examination by the doctor'),
   forma: bi('Forma', 'Format'),
   celkem: bi('Celkem', 'Total'),
   celkemJednorazove: bi(c => c + ' jednorázově', c => c + ' one-off'),
@@ -944,7 +942,6 @@ function load() {
 /* ---------- ukázková data, než je napojený backend ---------- */
 const DEMO = {
   scenario: 'EK-demo', name: 'Jana', fullName: 'Jana Nováková', email: 'jana@email.cz',
-  examDoctorPart: 2500,
   sex: 'F', age: 42, height: 168, weight: 88, target: 72, bmi: 31.2,
   lose: 16, months: 6, drug: 'Mounjaro',
   // ?demo=1&pmos=1 otevre i kapitolu o PMOS, jinak se v demu neukaze.
@@ -1666,22 +1663,10 @@ screening: [
     cls: 'stop' },
   { t: bi(() => `Stojí <span class="hl">${fmt(CFG.screeningPrice)} Kč</span> jednorázově a jsou v tom dvě věci: <b>laboratorní vyšetření krve</b> a navazující <b>lékařské vyšetření</b>.`,
           () => `It costs <span class="hl">${czk(CFG.screeningPrice)}</span> as a one-off and covers two things: the <b>laboratory blood tests</b> and the <b>medical examination</b> that follows.`),
-    /* Laboratorní část je zbytek po lékařské, ne vlastní číslo. Dřív tu byly
-       obě zapsané natvrdo a po změně ceny přestaly dávat součet: 3 170
-       + 2 000 = 5 170, ale celkem svítilo 4 970. Takhle to sedí vždycky. */
-    card: bi(() => {
-      const lekar = Number(D.examDoctorPart) || 2500;
-      return `<div class="plan">
-      <div class="kv"><span>Laboratorní vyšetření krve</span><b>${fmt(CFG.screeningPrice - lekar)} Kč</b></div>
-      <div class="kv"><span>Lékařské vyšetření</span><b>${fmt(lekar)} Kč</b></div>
-      <div class="kv"><span>Celkem jednorázově</span><b>${fmt(CFG.screeningPrice)} Kč</b></div>
-    </div>`; }, () => {
-      const lekar = Number(D.examDoctorPart) || 2500;
-      return `<div class="plan">
-      <div class="kv"><span>Laboratory blood tests</span><b>${czk(CFG.screeningPrice - lekar)}</b></div>
-      <div class="kv"><span>Medical examination</span><b>${czk(lekar)}</b></div>
-      <div class="kv"><span>Total, one-off</span><b>${czk(CFG.screeningPrice)}</b></div>
-    </div>`; }) },
+    /* Rozpis na laboratorní a lékařskou část se 3. 12. 2026 zrušil. Replika
+       nad tím říká, co v ceně je, ale částky se už nerozepisují: celková cena
+       je 2 970 Kč a rozdělit ji tak, aby obě čísla zněla věrohodně, nejde.
+       Stejně to zmizelo z ceníku, z podmínek i z Marcela AI. */ },
   { t: bi('Důležité: <b>vstupní screening není součástí léčby</b> a hradí se před zahájením terapie, dneska na konci tohoto rozhovoru. Je to vstupenka k posouzení, ne první platba za program.',
           'One important point: the <b>initial screening is not part of the treatment</b> and is paid before the therapy starts, today at the end of this conversation. It is the entry to an assessment, not the first payment for the programme.'),
     dal: bi('Dobře, rozumím, můžeme dál', 'Right, I understand, we can go on') },
@@ -2838,9 +2823,6 @@ const odkazPodminky = (text) => podminky()
   ? '<a href="' + esc(podminky()) + '" target="_blank" rel="noopener" style="color:inherit">' + text + ' \u203a</a>'
   : '';
 
-// Lékařská část screeningu; laboratorní je zbytek do celkové ceny.
-const lekarskaCast = () => Number(D && D.examDoctorPart) || 2500;
-
 function payCard(r, lidsky) {
   /* Co klient podepisuje svou platbou, se říká před ní, ne pod tlačítkem.
      Pod tlačítkem to přečte až ten, kdo váhá — a to je pozdě. */
@@ -2864,8 +2846,6 @@ function payCard(r, lidsky) {
       '<div class="se">' + esc(U('vstupniScreening')) + '</div>' +
       '<div class="sn">' + esc(lidsky) + '</div>' +
     '</div><div class="sb">' +
-      '<div class="kv"><span>' + esc(U('odberSynlab')) + '</span><b>' + money(CFG.screeningPrice - lekarskaCast()) + '</b></div>' +
-      '<div class="kv"><span>' + esc(U('vysetreniLekarem')) + '</span><b>' + money(lekarskaCast()) + '</b></div>' +
       '<div class="kv"><span>' + esc(U('forma')) + '</span><b>' + esc(slotForm()) + '</b></div>' +
       '<div class="kv"><span>' + esc(U('celkem')) + '</span><b>' + esc(U('celkemJednorazove', money(CFG.screeningPrice))) + '</b></div>' +
     '</div></div>' + btn +
