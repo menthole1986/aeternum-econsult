@@ -1921,6 +1921,7 @@ const PLAN_FEATS = {
   essential: [
     [1, bi('Lékařská kontrola 1× za tři měsíce', 'A doctor check-up once every three months')],
     [1, bi('E-recept každý měsíc', 'An e-prescription every month')],
+    [1, bi('Odborný koordinátor péče', 'A care coordinator')],
     [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in')],
     [0, bi('Léčivo není součástí ceny', 'The medicine is not included in the price')],
     [0, bi('Kontrolní krevní testy nejsou v ceně', 'Follow-up blood tests are not included')]
@@ -1968,17 +1969,18 @@ function featsHTML(v) {
 }
 
 const PLAN_KARTY = {
-  /* Essential nemá koordinátora, takže `SPOLECNE[1]` se sem nedává: slíbil by
-     člověka, kterého klient v tomhle programu nemá. Dlaždici o krevních testech
+  /* Essential má koordinátora v ceně od 24. 12. 2026, proto je tu i
+     `SPOLECNE[1]`. Dlaždici o krevních testech
      přidá `planCards()` sám podle BEZ_TESTU, proto tu není. */
   essential: [
     SPOLECNE[0],
+    SPOLECNE[1],
     [bi('Kontrola u lékaře každé tři měsíce', 'A check-up with the doctor every three months'),
      bi('Dvacet minut. Projdeme, jak Vám terapie jde, váhu a dávkování na další období. Když všechno běží dobře, dá se kontrola po domluvě posunout.',
         'Twenty minutes. We go through how the therapy is going for you, your weight and the dose for the next period. If everything is going well, the check-up can be moved by arrangement.')],
     [bi('Co v Essentialu není', 'What Essential does not have'),
-     bi('Koordinátor péče, Aeternum Lifestyle Protocol, jídelníček ani tréninkový plán. Všechno tohle patří ke Standardu a výš a přejít na něj jde od dalšího období, bez poplatku.',
-        'A care coordinator, the Aeternum Lifestyle Protocol, a meal plan or a training plan. All of that belongs to Standard and above, and you can move up from the next period, free of charge.')],
+     bi('Aeternum Lifestyle Protocol, jídelníček ani tréninkový plán. Všechno tohle patří ke Standardu a výš a přejít na něj jde od dalšího období, bez poplatku.',
+        'The Aeternum Lifestyle Protocol, a meal plan or a training plan. All of that belongs to Standard and above, and you can move up from the next period, free of charge.')],
     SPOLECNE[2]
   ],
   standard: [SPOLECNE[0], KREVNI_TESTY].concat([
