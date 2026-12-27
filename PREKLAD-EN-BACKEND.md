@@ -280,6 +280,12 @@ Zapnutý je, jen když se hodnota rovná přesně `1`. **Vypíná se smazáním 
 vlastnosti.** Hlídá se na dvou místech: `holdAdvisor_` novou konzultaci
 nikomu neprodá a `econsult_` nepustí dovnitř ani toho, kdo si ji koupil dřív.
 
+**Normální stav je, že ta vlastnost ve Vlastnostech skriptu vůbec není.**
+Existuje jen tehdy, když konzultaci někdo schválně zavře, a po otevření se
+zase maže. Když ji tam nevidíš, nic se neztratilo: znamená to, že Marcel AI
+běží. Výpis „ADVISOR_OFF: vypnuto“ čti jako „vypínač je vypnutý“, tedy
+konzultace je povolená, ne naopak.
+
 Vedle toho je `ADVISOR_ONLY`: seznam ID screeningů, kterým se konzultace
 otevře, i když je pro ostatní zavřená.
 
