@@ -693,7 +693,11 @@ const UI = {
              'The payment runs through the secure Stripe gateway. Only Stripe sees your card details; we have no access to them.'),
   uhradouPodminky: bi('Úhradou potvrzujete, že jste se seznámil s obchodními podmínkami.',
                       'By paying you confirm that you have read the terms and conditions.'),
-  precistPodminky: bi('Přečíst obchodní podmínky', 'Read the terms and conditions (in Czech)'),
+  /* Dovětek „(in Czech)“ tu stál od 29. 11. 2026, kdy byly podmínky jen česky.
+     Od 1. 12. mají anglické vlastní adresu (CFG.termsUrlEn) a server ji podle
+     jazyka řádku posílá sám, takže odkaz vede na anglickou stránku a poznámka
+     o češtině na něm lhala. */
+  precistPodminky: bi('Přečíst obchodní podmínky', 'Read the terms and conditions'),
   vybratZaplatit: bi('Vybrat termín a zaplatit', 'Choose an appointment and pay'),
 
   /* chybove a stavove obrazovky */
