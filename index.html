@@ -841,7 +841,8 @@ async function api(action, data, timeoutMs = 20000) {
     const res = await fetch(CFG.apiUrl, {
       /* `lang` jde v tele kazdeho POSTu, at se server muze rozhodnout, jakym
          jazykem ma model odpovidat a jaky jazyk zapsat do radku klienta.
-         Viz aeternum-clinic/docs/preklad-en.md a PREKLAD-EN-BACKEND.md. */
+         Viz aeternum-clinic/docs/preklad-en.md
+         a aeternum-clinic/docs/preklad-en-marcel-ai.md. */
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action, sid: S.sid, lang: LANG, ...data }), signal: ctrl.signal
     });
@@ -1019,7 +1020,8 @@ const maPmos = () => !!(D && D.pmos && D.sex !== 'M');
 /* Text, který skládá server, ne stránka. Česky přijde v `D.<klíč>`, anglicky
    v `D.<klíč>En`. Dokud ho skript anglicky neposílá, vrátí se prázdno a
    replika se bez něj obejde: vynechat ho je lepší než vysázet české slovo
-   doprostřed anglické věty. Seznam těch polí je v PREKLAD-EN-BACKEND.md. */
+   doprostřed anglické věty. Seznam těch polí je
+   v aeternum-clinic/docs/preklad-en-marcel-ai.md. */
 const srv = k => String((D && (EN() ? D[k + 'En'] : D[k])) || '').trim();
 const ova = () => D && D.sex === 'M' ? '' : 'a';
 /* „sám/sama" se příponou ohnout nedá, je to jiné slovo. */
@@ -1206,7 +1208,8 @@ life: [
 
      Anglicky se hodnota z dotazníku necituje: server ji posílá česky, podle
      dohody o datech, takže by anglickému klientovi do věty spadlo české
-     slovo. Řekne se tedy jen to, že ji máme. Viz PREKLAD-EN-BACKEND.md. */
+     slovo. Řekne se tedy jen to, že ji máme.
+     Viz aeternum-clinic/docs/preklad-en-marcel-ai.md. */
   { t: bi(() => {
       const p = String((D && D.pohyb) || '').trim();
       return (p ? 'Pohyb mám z dotazníku: ' + esc(p.toLowerCase()) + '. ' : '')
@@ -2329,7 +2332,8 @@ const consentText = c => tx(c.t);
 
 /* Do stopy se uklada to zneni, ktere klient opravdu videl, tedy v jazyce,
    ve kterem konzultace bezela. Prelozit souhlas zpetne by znamenalo prepsat
-   dukaz o tom, s cim klient souhlasil. Viz PREKLAD-EN-BACKEND.md. */
+   dukaz o tom, s cim klient souhlasil.
+   Viz aeternum-clinic/docs/preklad-en-marcel-ai.md. */
 const CONSENTS = [
   { k: 'ai', t: bi('Beru na vědomí, že jsem úvodní konzultaci absolvoval(a) s digitálním asistentem, nikoli s lékařem, a že poskytnuté informace nejsou lékařskou radou ani diagnózou.',
                    'I acknowledge that I went through the initial consultation with a digital assistant and not with a doctor, and that the information provided is neither medical advice nor a diagnosis.') },
