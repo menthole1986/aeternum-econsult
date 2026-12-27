@@ -959,13 +959,14 @@ const DEMO = {
               { dose: '5 mg', retail: 6890, plus: 6090 }],
   drugWhy: 'máte vyšší BMI a zároveň jste uvedla, že se potřebujete zbavit chutí mezi jídly',
   blocked: false, blockReason: '',
+  /* Premium se od 27. 12. 2026 neprodává, proto ho ukázka nenabízí.
+     Ostrá data posílá server podle NABIZENE_VARIANTY a ten ho taky vynechá;
+     popisky a tabulky výhod Premia níž zůstávají kvůli běžícím smlouvám. */
   variants: [
     { key: 'essential', name: 'Essential', months: 8, price: 3970, drugIncluded: false,
       desc: 'Pravidelné kontroly a profesionální odborné vedení. E-recept každý měsíc a kontrola u lékaře dle potřeby nebo jednou za tři měsíce. Krevní testy nejsou v ceně programu a hradí se jednou za kvartál (1 970 Kč).' },
     { key: 'standard', name: 'Standard', months: 8, price: 5970, drugIncluded: false,
       desc: 'Standardní péče, pravidelné lékařské kontroly, krevní testy a podpora odborného koordinátora 24/7 v ceně programu.', rec: true },
-    { key: 'premium', name: 'Premium', months: 8, price: 9970, drugIncluded: false,
-      desc: 'Prémiová péče pro náročné, plus extra služby jako je osobní výživový specialista, trenér nebo psychoterapeut.' },
     { key: 'praha', name: 'Meds-inclusive', months: 8, price: 13970, drugIncluded: true,
       desc: 'Program pro klientelu z Prahy, která chce mít full servis a léčivo v ceně programu.' }
   ]
