@@ -2737,7 +2737,7 @@ async function pickSlot(isoUtc) {
   await zapisHotov_();
   try {
     r = await api('hold', { kind: 'exam', slot: local, type: SLOTS.form || 'osobne',
-      id: S.id, name: D.fullName || D.name, email: D.email, phone: D.phone,
+      id: S.id, name: D.fullName || D.name, surname: D.surname || '', email: D.email, phone: D.phone,
       /* Pro žádanku a pro doklad. Míry si server bere ze screeningu, adresu
          ne — ta ve screeningu není, tak ji posíláme odsud. */
       birthDate: S.labDob || '', birthNumber: String(S.labRc || '').replace(/[\s\/]/g, ''), labConsent: S.labConsent === true,
