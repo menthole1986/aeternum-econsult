@@ -752,8 +752,8 @@ function U(k, ...a) { return tx(UI[k], ...a); }
    co klient videl na obrazovce. Prelozit ji zpetne by znamenalo prepsat
    dukaz. Od prepnuti dal mluvi Marcel novym jazykem. */
 function langToggleHTML() {
-  const b = l => `<button type="button" class="lang-btn${LANG === l ? ' active' : ''}" data-lang="${l}" aria-pressed="${LANG === l}" lang="${l}">${l.toUpperCase()}</button>`;
-  return b('cs') + b('en') + b('ru');
+  const b = (l, t) => `<button type="button" class="lang-btn${LANG === l ? ' active' : ''}" data-lang="${l}" aria-pressed="${LANG === l}" lang="${l}">${t}</button>`;
+  return b('cs', 'Čes') + b('en', 'Eng') + b('ru', 'Рус');
 }
 function renderLangToggle() {
   ['langTop', 'langVstup'].forEach(function (id) {
@@ -1901,9 +1901,9 @@ screening: [
   { t: bi('A ještě jedna <b>povinná věc</b>: <b>analýza složení těla</b> (měření na InBody nebo podobném přístroji). Potřebujeme ji od každého klienta, protože bez vstupních hodnot nejde po třech měsících dobře vyhodnotit Váš pokrok. Uvidíme poměr svalů a tuku, ne jen číslo na váze.',
           'And one more thing that is <b>required</b>: a <b>body composition analysis</b> (a measurement on an InBody or a similar device). We need it from every client, because without your starting values we cannot properly assess your progress after three months. We see the ratio of muscle to fat, not just the number on the scales.',
           'И ещё одна <b>обязательная вещь</b>: <b>анализ состава тела</b> (измерение на InBody или похожем приборе). Он нужен нам от каждого клиента: без исходных значений через три месяца трудно оценить ваш прогресс. Он показывает соотношение мышц и жира, а не только цифру на весах.') },
-  { t: bi('Když přijedete na vyšetření osobně, změříme Vás zdarma přímo v ordinaci. Když si zvolíte vyšetření online, zajistěte si ji prosím předem a report nám pošlete ještě před vyšetřením, bez něj bychom museli termín přesunout. Za poplatek kolem 200 až 250 Kč ji dělají například fitness centra nebo některé polikliniky.',
-          'If you come to the examination in person, we measure you free of charge at the surgery. If you choose an online examination, please arrange it beforehand and send us the report before the examination; without it we would have to move your appointment. Fitness centres and some polyclinics do it for a fee of around CZK 200 to 250.',
-          'Для осмотра онлайн сделайте его, пожалуйста, заранее и пришлите нам отчёт ещё до осмотра, иначе нам придётся перенести запись. Его делают, например, фитнес-центры или некоторые поликлиники, обычно за 200–250 Kč. А если вы придёте на осмотр лично, мы измерим вас бесплатно прямо в клинике.') },
+  { t: bi('Když přijedete na vyšetření osobně do Prahy, změříme Vás přímo v ordinaci a máte to v ceně. Když si zvolíte vyšetření online, zajistěte si ji prosím předem ve fitness centru, obvykle za poplatek kolem 200 Kč, a report nám pošlete ještě před vyšetřením. Bez něj bychom museli termín přesunout.',
+          'If you come to the examination in person in Prague, we measure you right at the surgery and it is included in the price. If you choose an online examination, please arrange it beforehand at a fitness centre, usually for a fee of around CZK 200, and send us the report before the examination. Without it we would have to move your appointment.',
+          'Для осмотра онлайн сделайте его, пожалуйста, заранее в фитнес-центре, обычно это стоит около 200 Kč, и пришлите нам отчёт ещё до осмотра, иначе нам придётся перенести запись. А если вы приедете на осмотр в Прагу лично, мы сделаем его прямо в клинике, он входит в цену.') },
   { chips: [{ label: bi('Rozumím, zajistím si to', 'Understood, I will arrange it', 'Понятно, я это сделаю'), go: 'faq' }] }
 ],
 
@@ -2040,7 +2040,7 @@ bookLater: [
 bookForm: [
   { t: bi('Výborně. Vyšetření můžete mít osobně u nás v Praze, nebo online přes video, lékař má v obou případech stejné podklady a rozhoduje stejně.',
           'Good. You can have the examination in person with us in Prague, or online over video; the doctor has the same material in both cases and decides the same way.',
-          'Отлично. Осмотр может пройти онлайн по видеосвязи или лично у нас в Праге. В обоих случаях у врача одни и те же материалы, и решение он принимает одинаково. Осмотр проходит на чешском или английском языке; можно взять с собой человека, который будет вам переводить.') },
+          'Отлично. Осмотр может пройти онлайн по видеосвязи или лично у нас в Праге. В обоих случаях у врача одни и те же материалы, и решение он принимает одинаково. Осмотр проходит на чешском или английском языке. Во время разговора мы используем переводчик Google в реальном времени, а ещё можно взять с собой человека, который будет вам переводить.') },
   /* Volba tady rozhoduje, kdy klient přijede na tu jednu povinnou osobní
      návštěvu. Říká se to i ve `care`, ale tady padá rozhodnutí — kdo to
      tam přeskočil nebo zapomněl, musí to vědět ve chvíli, kdy kliká. */
@@ -3165,7 +3165,10 @@ async function pickSlot(isoUtc) {
      nikoho nepřekvapí. Zadání Marcela 31. 12. 2026. */
   if (RU()) {
     await marcelSays('И ещё одно важное условие. <b>Осмотр врача проходит на чешском или английском языке.</b> ' +
-      'Вы можете взять с собой человека, который будет вам переводить, онлайн это тоже возможно.');
+      'Во время разговора мы используем переводчик Google в реальном времени: в клинике он уже хорошо помогает нам с клиентами, которые говорят по-русски или по-украински. ' +
+      'Вы можете взять с собой и человека, который будет вам переводить, онлайн это тоже возможно. ' +
+      'Если что-то останется неясным, вы получите всё в письменном виде. ' +
+      'А врач, который говорит по-русски, начнёт принимать у нас в первом квартале 2027 года, до этого времени будем благодарны вам за терпение.');
   }
   /* Tady stávala třetí replika: ať si klient po odběru otevře svoji rezervaci
      a klepne na „Byl jsem na odběru". Marcel ji 16. 11. 2026 stáhl, dokud
