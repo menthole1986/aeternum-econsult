@@ -1057,15 +1057,17 @@ const maPmos = () => !!(D && D.pmos && D.sex !== 'M');
    v aeternum-clinic/docs/preklad-en-marcel-ai.md. */
 /* Jak se doporučený lék jmenuje v jazyce konzultace. Screening ho posílá česky
    („Duální agonista GLP-1/GIP (tirzepatid)“), starší řádky nesou jen značku.
-   Rusky se název píše azbukou, zadání Marcela 31. 12. 2026. */
+   Tady je konzultace zaplacená, takže se lék jmenuje i značkou; výsledek
+   screeningu zdarma ho nejmenuje. Rusky se název píše azbukou. Zadání Marcela
+   31. 12. 2026. */
 const lek = nic => {
   const s = String(D && D.drug || '').trim();
   const sem = /wegovy|semaglutid/i.test(s), tir = /mounjaro|tirzepatid/i.test(s);
   if (RU()) return sem ? 'Вегови (семаглутид)' : tir ? 'Мунджаро (тирзепатид)' : (nic || 'препарат');
   if (!s) return nic || '';
   if (/wegovy|mounjaro/i.test(s) || !(sem || tir)) return s;
-  return EN() ? (sem ? 'a GLP-1 agonist (semaglutide)' : 'a dual GLP-1/GIP agonist (tirzepatide)')
-    : (sem ? 'Agonista GLP-1 (semaglutid)' : 'Duální agonista GLP-1/GIP (tirzepatid)');
+  return EN() ? (sem ? 'Wegovy (semaglutide)' : 'Mounjaro (tirzepatide)')
+    : (sem ? 'Wegovy (semaglutid)' : 'Mounjaro (tirzepatid)');
 };
 /* Kolik chce klient shodit podle svého vlastního cíle. `D.lose` je něco jiného:
    screening program počítá až do pásma zdravé váhy, a to bývá víc. Do
@@ -3227,6 +3229,7 @@ async function pickSlot(isoUtc) {
       'Во время разговора мы используем переводчик Google в реальном времени: в клинике он уже хорошо помогает нам с клиентами, которые говорят по-русски или по-украински. ' +
       'Вы можете взять с собой и человека, который будет вам переводить, онлайн это тоже возможно. ' +
       'Если что-то останется неясным, вы получите всё в письменном виде. ' +
+      'Полные материалы для чешского врача мы с вами подготовили онлайн. По ним, по анализам крови и остальным данным он оценит состояние вашего здоровья, а его заключение клиника пришлёт вам по электронной почте на русском или английском языке. Если врач одобрит лечение, ничто не помешает выписать электронный рецепт и начать терапию. ' +
       'Официальными языками нашей клиники сейчас являются только чешский и английский. Мы работаем над тем, чтобы в течение 2027 года у нас появились и врач, и координатор, которые говорят по-русски. До этого времени будем благодарны вам за терпение.');
   }
   /* Tady stávala třetí replika: ať si klient po odběru otevře svoji rezervaci
