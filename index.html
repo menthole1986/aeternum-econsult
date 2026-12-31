@@ -1084,7 +1084,7 @@ intro: [
      znění a mluvila o čtyřech; srovnáno 30. 11. 2026. */
   { t: bi('Nejdřív ať víte, kde zrovna jsme. Cesta k terapii má u nás <b>tři kroky</b>: <b>úvodní konzultace</b>, kterou máme právě teď, pak <b>vstupní screening</b>, tedy krevní testy, na které si musíte zajít, a nakonec <b>vyšetření lékařem</b>, osobně nebo online. Bez výsledků těch testů nemá lékař terapii z čeho posoudit, proto to celé děláme. Pak už začíná program péče, a to není krok k terapii, to je ta terapie. Nahoře to máte vidět po celou dobu.',
           'First, so you know where we are. The path to therapy has <b>three steps</b> here: the <b>initial consultation</b>, which is what we are doing now, then the <b>initial screening</b>, the blood tests you go for yourself, and finally the <b>examination by a doctor</b>, in person or online. Without the results of those tests the doctor has nothing to judge the therapy from, and that is why we do all of this. After that the care programme starts, and that is not a step towards the therapy, that is the therapy. You can see it at the top the whole time.',
-          'Сначала о том, где мы сейчас находимся. Путь к терапии у нас состоит из <b>трёх шагов</b>: <b>вводная консультация</b>, которая идёт прямо сейчас, затем <b>первичный скрининг</b>, то есть анализы крови, которые вам нужно сдать, и наконец <b>осмотр врача</b>, лично или онлайн. Без результатов этих анализов врачу не на чем основывать решение о терапии, поэтому мы всё это и делаем. Дальше начинается программа лечения, и это уже не шаг к терапии, а сама терапия. Наверху вы будете видеть эти шаги всё время.') },
+          'Сначала о том, где мы сейчас находимся. Путь к терапии у нас состоит из <b>трёх шагов</b>: <b>вводная консультация</b>, которая идёт прямо сейчас, затем <b>первичный скрининг</b>, то есть анализы крови, которые вам нужно сдать, и наконец <b>осмотр у врача</b>, лично или онлайн. Без результатов этих анализов врачу не на чем основывать решение о терапии, поэтому мы всё это и делаем. Дальше начинается программа лечения, и это уже не шаг к терапии, а сама терапия. Наверху вы будете видеть эти шаги всё время.') },
   { t: bi('Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Když se budete hodně ptát, bude to i delší, a to je v pořádku: čas nás netlačí a nikdo za dveřmi nečeká. Kdykoli mě můžete přerušit, pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.',
           'Allow roughly thirty minutes so we can go through everything. If you have a lot of questions it will take longer, and that is quite all right: there is no rush here and nobody is waiting at the door. You can interrupt me at any time; the question box stays at the bottom. And if you are in a hurry, tap the screen and I will skip ahead.',
           'Рассчитывайте примерно на тридцать минут, чтобы мы успели разобрать всё. Если у вас будет много вопросов, выйдет дольше, и это нормально: время нас не поджимает, и за дверью никто не ждёт. Прервать меня можно в любой момент, поле для вопроса всегда внизу. А если вы спешите, коснитесь экрана, и я перейду дальше.') },
@@ -1607,7 +1607,7 @@ price: [
      dál u ceny screeningu. */
   { t: bi('Ať si nakonec vyberete kterýkoli program, cesta k němu je stejná: nejdřív <b>vstupní screening</b>, tedy krevní testy a vyšetření lékařem. Teprve z výsledků lékař pozná, jestli je terapie vhodná, kterým lékem začít a jakou dávkou. Bez toho žádný program nezačíná.',
           'Whichever programme you end up choosing, the way to it is the same: first the <b>initial screening</b>, the blood tests and the examination by the doctor. Only from the results can the doctor tell whether the therapy is suitable, which medicine to start with and at what dose. No programme starts without that.',
-          'Какую бы программу вы в итоге ни выбрали, путь к ней одинаковый: сначала <b>первичный скрининг</b>, то есть анализы крови и осмотр врача. Только по результатам врач поймёт, подходит ли вам терапия, с какого препарата и с какой дозы начать. Без этого не начинается ни одна программа.') },
+          'Какую бы программу вы в итоге ни выбрали, путь к ней одинаковый: сначала <b>первичный скрининг</b>, то есть анализы крови и осмотр у врача. Только по результатам врач поймёт, подходит ли вам терапия, с какого препарата и с какой дозы начать. Без этого не начинается ни одна программа.') },
   { t: bi(() => S.variant
       ? `Vybral${ova()} jste si variantu <b>${esc(S.variant.name)}</b> na ${S.variant.months} ${mesice(S.variant.months)} za <span class="hl">${fmt(S.variant.price)} Kč</span> měsíčně.`
       : 'Ještě jste si variantu nevybral' + ova() + ', můžete se k ní kdykoli vrátit, ale pojďme si říct, jak placení funguje obecně.',
@@ -2191,7 +2191,7 @@ const PLAN_FEATS = {
      Do té doby tu byl vlastní, delší seznam a klient viděl na třech místech
      tři různé věci. Když se mění jedno, musí se změnit všechna tři. */
   essential: [
-    [1, bi('Lékařská kontrola 1× za tři měsíce', 'A doctor check-up once every three months', 'Контрольный осмотр врача раз в три месяца')],
+    [1, bi('Lékařská kontrola 1× za tři měsíce', 'A doctor check-up once every three months', 'Контрольный осмотр у врача раз в три месяца')],
     [1, bi('E-recept každý měsíc', 'An e-prescription every month', 'Электронный рецепт каждый месяц')],
     [1, bi('Odborný koordinátor péče', 'A care coordinator', 'Координатор лечения')],
     [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in', 'Гибкая программа без обязательств')],
@@ -2199,7 +2199,7 @@ const PLAN_FEATS = {
     [0, bi('Kontrolní krevní testy nejsou v ceně', 'Follow-up blood tests are not included', 'Контрольные анализы крови не входят в цену')]
   ],
   standard: [
-    [1, bi('Lékařská kontrola 1× za tři měsíce', 'A doctor check-up once every three months', 'Контрольный осмотр врача раз в три месяца')],
+    [1, bi('Lékařská kontrola 1× za tři měsíce', 'A doctor check-up once every three months', 'Контрольный осмотр у врача раз в три месяца')],
     [1, bi('E-recept každý měsíc', 'An e-prescription every month', 'Электронный рецепт каждый месяц')],
     [1, bi('Kontrolní krevní testy', 'Follow-up blood tests', 'Контрольные анализы крови')],
     [1, bi('Odborný koordinátor péče', 'A care coordinator', 'Координатор лечения')],
@@ -2211,7 +2211,7 @@ const PLAN_FEATS = {
   ],
   premium: [
     [1, bi('Všechno ze Standardu', 'Everything in Standard', 'Всё, что есть в Standard')],
-    [1, bi('Kontrola u lékaře každý měsíc', 'A check-up with the doctor every month', 'Контрольный осмотр врача каждый месяц')],
+    [1, bi('Kontrola u lékaře každý měsíc', 'A check-up with the doctor every month', 'Контрольный осмотр у врача каждый месяц')],
     [1, bi('Konzultace s výživovým specialistou', 'A consultation with a nutrition specialist', 'Консультация специалиста по питанию')],
     [1, bi('Konzultace s fitness trenérem', 'A consultation with a fitness trainer', 'Консультация фитнес-тренера')],
     [1, bi('Konzultace s psychoterapeutem', 'A consultation with a psychotherapist', 'Консультация психотерапевта')],
@@ -2224,7 +2224,7 @@ const PLAN_FEATS = {
   praha: [
     [1, bi('Individuální program', 'An individual programme', 'Индивидуальная программа')],
     [1, bi('Osobní a online konzultace', 'Consultations in person and online', 'Очные и онлайн-консультации')],
-    [1, bi('Pravidelné kontroly s lékařem', 'Regular check-ups with the doctor', 'Регулярные осмотры врача')],
+    [1, bi('Pravidelné kontroly s lékařem', 'Regular check-ups with the doctor', 'Регулярные осмотры у врача')],
     [1, bi('Flexibilní program bez vázanosti', 'A flexible programme with no tie-in', 'Гибкая программа без обязательств')],
     [1, bi('Léčivo je součástí ceny programu', 'The medicine is included in the price', 'Препарат входит в цену программы')]
   ]
@@ -2247,7 +2247,7 @@ const PLAN_KARTY = {
   essential: [
     SPOLECNE[0],
     SPOLECNE[1],
-    [bi('Kontrola u lékaře každé tři měsíce', 'A check-up with the doctor every three months', 'Контрольный осмотр врача каждые три месяца'),
+    [bi('Kontrola u lékaře každé tři měsíce', 'A check-up with the doctor every three months', 'Контрольный осмотр у врача каждые три месяца'),
      bi('Dvacet minut. Projdeme, jak Vám terapie jde, váhu a dávkování na další období. Když všechno běží dobře, dá se kontrola po domluvě posunout.',
         'Twenty minutes. We go through how the therapy is going for you, your weight and the dose for the next period. If everything is going well, the check-up can be moved by arrangement.',
         'Двадцать минут. Обсудим, как идёт терапия, ваш вес и дозировку на следующий период. Если всё идёт хорошо, осмотр можно по договорённости перенести.')],
@@ -2272,7 +2272,7 @@ const PLAN_KARTY = {
      bi('Lékařský dohled, kontrolní krevní testy, koordinátor péče, Lifestyle Protocol, jídelníček i tréninkový plán.',
         'Medical supervision, check-up blood tests, a care coordinator, the Lifestyle Protocol, the meal plan and the training plan.',
         'Врачебное наблюдение, контрольные анализы крови, координатор лечения, Lifestyle Protocol, план питания и план тренировок.')],
-    [bi('Kontrola u lékaře každý měsíc', 'A check-up with the doctor every month', 'Контрольный осмотр врача каждый месяц'),
+    [bi('Kontrola u lékaře každý měsíc', 'A check-up with the doctor every month', 'Контрольный осмотр у врача каждый месяц'),
      bi('Dvacet minut, úprava dávkování a e-recept na další období.',
         'Twenty minutes, a dose adjustment and an eRecept for the next period.',
         'Двадцать минут, корректировка дозы и электронный рецепт на следующий период.')],
@@ -2299,8 +2299,8 @@ const PLAN_KARTY = {
     [bi('Léčivo v ceně programu', 'The medicine included in the programme price', 'Препарат входит в цену программы'),
      bi('Objednáme ho s předstihem a čeká na Vás v lékárně BENU, Chlumčanského 497/5, Praha 8, v přízemí budovy Bulovka Medical and Business Centre, kde sídlí i Aeternum Clinic, dokud si ho osobně nevyzvednete. V lékárně už nic neplatíte. V ceně je léčivo v síle 2,5 až 5 mg. Vyšší dávky nabízíme od vstupního BMI 30. Když je lékař nasadí, změní se i cena programu: u Mounjara stojí program od 7,5 mg 17 970 Kč měsíčně a výš podle pásma BMI. Celá tabulka je v ceníku a vždycky Vám to řekneme, než se dávka zvedne.',
         'We order it in advance and it waits for you at the BENU pharmacy, Chlumčanského 497/5, Prague 8, on the ground floor of the Bulovka Medical and Business Centre, where Aeternum Clinic is based, until you collect it in person. You pay nothing further at the pharmacy. The price covers the medicine in strengths of 2.5 to 5 mg. Higher doses are offered from a starting BMI of 30. If the doctor puts you on one, the programme price changes too: with Mounjaro the programme from 7.5 mg costs CZK 17,970 a month, and more according to the BMI band. The full table is in the price list and we always tell you before the dose goes up.',
-        'Мы заказываем его заранее, и он ждёт вас в аптеке BENU, Chlumčanského 497/5, Praha 8, на первом этаже здания Bulovka Medical and Business Centre, где находится и Aeternum Clinic, пока вы не заберёте его лично. В аптеке вы уже ничего не платите. В цену входит препарат в начальных дозах. Более высокие дозы мы предлагаем при исходном ИМТ от 30. Если врач их назначит, изменится и цена программы: с Mounjaro она составит от 17 970 Kč в месяц в зависимости от диапазона ИМТ. Полная таблица есть в прайс-листе, и мы всегда скажем вам об этом до повышения дозы.')],
-    [bi('Lékař každé tři měsíce', 'The doctor every three months', 'Осмотр врача каждые три месяца'),
+        'Мы заказываем его заранее, и он ждёт вас в аптеке BENU, Chlumčanského 497/5, Praha 8, на первом этаже здания Bulovka Medical and Business Centre, где находится и Aeternum Clinic, пока вы не заберёте его лично. В аптеке вы уже ничего не платите. В цену входит препарат в начальных дозах. Более высокие дозы мы предлагаем при исходном ИМТ от 30. Если врач их назначит, изменится и цена программы: с Mounjaro она составит от 17 970 Kč в месяц в зависимости от диапазона ИМТ. Полная таблица есть в прейскуранте, и мы всегда скажем вам об этом до повышения дозы.')],
+    [bi('Lékař každé tři měsíce', 'The doctor every three months', 'Осмотр у врача каждые три месяца'),
      bi('Čtyřicet minut, osobně na klinice v Praze nebo online. Když všechno probíhá dobře, dá se kontrola po domluvě posunout.',
         'Forty minutes, in person at the clinic in Prague or online. If everything is going well, the check-up can be moved by arrangement.',
         'Сорок минут, онлайн или лично в клинике в Праге. Если всё идёт хорошо, осмотр можно по договорённости перенести.')],
@@ -3164,7 +3164,7 @@ async function pickSlot(isoUtc) {
      než zaplatí. V češtině ani v angličtině se o tom nemluví, protože tam to
      nikoho nepřekvapí. Zadání Marcela 31. 12. 2026. */
   if (RU()) {
-    await marcelSays('И ещё одно важное условие. <b>Осмотр врача проходит на чешском или английском языке.</b> ' +
+    await marcelSays('И ещё одно важное условие. <b>Осмотр у врача проходит на чешском или английском языке.</b> ' +
       'Во время разговора мы используем переводчик Google в реальном времени: в клинике он уже хорошо помогает нам с клиентами, которые говорят по-русски или по-украински. ' +
       'Вы можете взять с собой и человека, который будет вам переводить, онлайн это тоже возможно. ' +
       'Если что-то останется неясным, вы получите всё в письменном виде. ' +
@@ -3923,7 +3923,7 @@ function lockedPanel(expired) {
       'Book a consultation ›</a></div>'
     : RU()
     ? 'Если главное вы уже узнали, следующим шагом будет <b>первичный скрининг</b>. ' +
-      `Это забор крови в Synlab и осмотр врача, <b>${money(CFG.screeningPrice)}</b> одним платежом. ` +
+      `Это забор крови в Synlab и осмотр у врача, <b>${money(CFG.screeningPrice)}</b> одним платежом. ` +
       'Время можно выбрать прямо здесь.' +
       `<a class="pay" href="${esc(vysetreni)}">Выбрать время осмотра</a>` +
       `<div class="paynote">Хотите ещё поговорить? Следующая консультация стоит ${money(CFG.advisorPrice)}. ` +
