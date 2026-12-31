@@ -583,7 +583,7 @@ const UI = {
                 'Вводная консультация · Marcel AI · Aeternum Clinic'),
   pageDesc: bi('Vstupní e-konzultace Aeternum Clinic. Projdeme spolu, jak terapie GLP-1 funguje, jaký program Vám vychází a co obnáší vstupní screening.',
                'Initial e-consultation at Aeternum Clinic. We will go through how GLP-1 therapy works, which care programme comes out for you and what the initial screening involves.',
-               'Вводная e‑консультация Aeternum Clinic. Мы вместе разберём, как работает терапия GLP‑1, какая программа вам подходит и что включает первичный скрининг.'),
+               'Вводная e-консультация Aeternum Clinic. Мы вместе разберём, как работает терапия GLP-1, какая программа вам подходит и что включает первичный скрининг.'),
   langGroup: bi('Jazyk', 'Language', 'Язык'),
 
   /* uvitaci clona */
@@ -730,8 +730,8 @@ const UI = {
   vybratZaplatit: bi('Vybrat termín a zaplatit', 'Choose an appointment and pay', 'Выбрать время и оплатить'),
 
   /* chybove a stavove obrazovky */
-  dataChyba: bi('Nepodařilo se načíst Vaše údaje z e-screeningu.', 'Your details from the e-screening could not be loaded.', 'Не удалось загрузить ваши данные из e‑скрининга.'),
-  dataChybaNote: bi(p => `Zkuste prosím otevřít odkaz z e‑mailu znovu, nebo nám zavolejte na ${p}.`,
+  dataChyba: bi('Nepodařilo se načíst Vaše údaje z e-screeningu.', 'Your details from the e-screening could not be loaded.', 'Не удалось загрузить ваши данные из e-скрининга.'),
+  dataChybaNote: bi(p => `Zkuste prosím otevřít odkaz z e-mailu znovu, nebo nám zavolejte na ${p}.`,
                     p => `Please try opening the link from the e-mail again, or call us on ${p}.`,
                     p => `Попробуйте, пожалуйста, ещё раз открыть ссылку из письма или позвоните нам: ${p}.`),
   dataNenalezeno: bi('E-screening s tímto odkazem jsme nenašli.', 'We could not find an e-screening for this link.', 'E-скрининг по этой ссылке мы не нашли.'),
@@ -920,7 +920,7 @@ const blank = () => ({ sid: newSid(), id: URLP.get('id') || '', lang: LANG, chap
      jinam, takže to musí přežít i návrat na jiném zařízení. */
   varsNext: '' });
 let S = blank();
-let D = null;                       // data z e‑screeningu
+let D = null;                       // data z e-screeningu
 let busy = false;
 
 /* Kde se rozhovor drží. Dřív to byla sessionStorage, která žije jen dokud
@@ -1088,9 +1088,9 @@ intro: [
   { t: bi('Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Když se budete hodně ptát, bude to i delší, a to je v pořádku: čas nás netlačí a nikdo za dveřmi nečeká. Kdykoli mě můžete přerušit, pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.',
           'Allow roughly thirty minutes so we can go through everything. If you have a lot of questions it will take longer, and that is quite all right: there is no rush here and nobody is waiting at the door. You can interrupt me at any time; the question box stays at the bottom. And if you are in a hurry, tap the screen and I will skip ahead.',
           'Рассчитывайте примерно на тридцать минут, чтобы мы успели разобрать всё. Если у вас будет много вопросов, выйдет дольше, и это нормально: время нас не поджимает, и за дверью никто не ждёт. Прервать меня можно в любой момент, поле для вопроса всегда внизу. А если вы спешите, коснитесь экрана, и я перейду дальше.') },
-  { t: bi(() => `Z Vašeho předešlého e‑screeningu už vím to podstatné: výška ${D.height} cm, váha ${D.weight} kg, BMI <span class="hl">${String(D.bmi).replace('.', ',')}</span>. Chcete se dostat na ${D.target} kg, tedy shodit zhruba ${D.lose} kg.`,
+  { t: bi(() => `Z Vašeho předešlého e-screeningu už vím to podstatné: výška ${D.height} cm, váha ${D.weight} kg, BMI <span class="hl">${String(D.bmi).replace('.', ',')}</span>. Chcete se dostat na ${D.target} kg, tedy shodit zhruba ${D.lose} kg.`,
           () => `From your earlier e-screening I already know the essentials: height ${D.height} cm, weight ${D.weight} kg, BMI <span class="hl">${decL(D.bmi)}</span>. You want to get to ${D.target} kg, so to lose roughly ${D.lose} kg.`,
-          () => `Из вашего e‑скрининга я уже знаю главное: рост ${D.height} см, вес ${D.weight} кг, ИМТ <span class="hl">${decL(D.bmi)}</span>. Вы хотите прийти к весу ${D.target} кг, то есть сбросить примерно ${D.lose} кг.`) },
+          () => `Из вашего e-скрининга я уже знаю главное: рост ${D.height} см, вес ${D.weight} кг, ИМТ <span class="hl">${decL(D.bmi)}</span>. Вы хотите прийти к весу ${D.target} кг, то есть сбросить примерно ${D.lose} кг.`) },
   /* Otázka, kterou si lidi stejně kladou od první věty. Nabídnout ji až
      mezi dotazy na konci znamená nechat je půl hodiny přemýšlet nad něčím
      jiným než nad terapií. Odpověď je tatáž jako v dotazech; kdo si ji
@@ -1371,9 +1371,9 @@ lifeEnd: [
 
 /* 3 · Jak terapie funguje — dvě tlačítka, výklad je stejný */
 howAsk: [
-  { t: bi('Teď k samotné terapii. Víte, jak léky ze skupiny GLP‑1 v těle fungují?',
-          'Now to the therapy itself. Do you know how GLP‑1 medicines work in the body?',
-          'Теперь о самой терапии. Знаете ли вы, как препараты группы GLP‑1 действуют в организме?') },
+  { t: bi('Teď k samotné terapii. Víte, jak léky ze skupiny GLP-1 v těle fungují?',
+          'Now to the therapy itself. Do you know how GLP-1 medicines work in the body?',
+          'Теперь о самой терапии. Знаете ли вы, как препараты группы GLP-1 действуют в организме?') },
   { chips: [
       { label: bi('Vím to zhruba', 'Roughly, yes', 'В общих чертах знаю'), store: ['glp', 'zhruba ví'], go: 'how' },
       { label: bi('Nevím, vysvětlete mi to', 'No, please explain it to me', 'Не знаю, объясните мне'), store: ['glp', 'neví'], go: 'how' }
@@ -1390,9 +1390,9 @@ how: [
     () => S.answers.glp === 'zhruba ví'
       ? 'Я всё равно расскажу всё по порядку, чтобы мы точно ничего не упустили, а главное, чтобы вы услышали и то, о чём обычно не говорят.'
       : 'Объясню с самого начала и понятно. Это несложно, просто об этом часто рассказывают неправильно.') },
-  { t: bi('Vaše tělo po každém jídle vyplavuje <b>střevní hormony</b>, které mozku oznámí, že je najedeno. U části lidí ten signál funguje slabě, proto mají hlad i chvíli po jídle. Léky jako <b>Wegovy</b> (účinná látka semaglutid, působí na receptory GLP‑1) nebo <b>Mounjaro</b> (účinná látka tirzepatid, působí na GLP‑1 a současně na GIP) tyhle hormony napodobují.',
-          'After every meal your body releases <b>gut hormones</b> that tell the brain it has eaten. In some people that signal works weakly, which is why they are hungry again shortly after a meal. Medicines such as <b>Wegovy</b> (the active substance is semaglutide, acting on GLP‑1 receptors) or <b>Mounjaro</b> (the active substance is tirzepatide, acting on GLP‑1 and GIP at the same time) imitate those hormones.',
-          'После каждого приёма пищи организм выделяет <b>гормоны кишечника</b>, которые сообщают мозгу, что вы поели. У части людей этот сигнал слабый, поэтому они чувствуют голод вскоре после еды. Такие препараты, как <b>Wegovy</b> (действующее вещество семаглутид, действует на рецепторы GLP‑1) или <b>Mounjaro</b> (действующее вещество тирзепатид, действует одновременно на GLP‑1 и GIP), имитируют эти гормоны.') },
+  { t: bi('Vaše tělo po každém jídle vyplavuje <b>střevní hormony</b>, které mozku oznámí, že je najedeno. U části lidí ten signál funguje slabě, proto mají hlad i chvíli po jídle. Léky jako <b>Wegovy</b> (účinná látka semaglutid, působí na receptory GLP-1) nebo <b>Mounjaro</b> (účinná látka tirzepatid, působí na GLP-1 a současně na GIP) tyhle hormony napodobují.',
+          'After every meal your body releases <b>gut hormones</b> that tell the brain it has eaten. In some people that signal works weakly, which is why they are hungry again shortly after a meal. Medicines such as <b>Wegovy</b> (the active substance is semaglutide, acting on GLP-1 receptors) or <b>Mounjaro</b> (the active substance is tirzepatide, acting on GLP-1 and GIP at the same time) imitate those hormones.',
+          'После каждого приёма пищи организм выделяет <b>гормоны кишечника</b>, которые сообщают мозгу, что вы поели. У части людей этот сигнал слабый, поэтому они чувствуют голод вскоре после еды. Такие препараты, как <b>Wegovy</b> (действующее вещество семаглутид, действует на рецепторы GLP-1) или <b>Mounjaro</b> (действующее вещество тирзепатид, действует одновременно на GLP-1 и GIP), имитируют эти гормоны.') },
   { t: bi('Působí třemi způsoby najednou:', 'They work in three ways at once:', 'Они действуют сразу тремя способами:'),
     card: bi(() => `<div class="cards">
       <div class="card"><b>Vypínají pocit hladu v mozku</b><span>Působí na centra, která řídí chuť k jídlu. Výrazně snižují hlad, potlačují chutě na sladké a tučné a odstraňují takzvaný food noise, tedy neustálé přemýšlení o jídle.</span></div>
@@ -1430,9 +1430,9 @@ how: [
 
 /* Rozdíl mezi preparáty a co vychází klientovi */
 drug: [
-  { t: bi('Obvykle se mě klienti ptají i na rozdíl mezi těmi dvěma léky. A ten je jednoduchý. <b>Wegovy</b> působí na jeden hormonální receptor (GLP‑1). <b>Mounjaro</b> působí současně na dva (GLP‑1 a GIP).',
-          'Clients usually ask me about the difference between the two medicines as well. And it is a simple one. <b>Wegovy</b> acts on one hormone receptor (GLP‑1). <b>Mounjaro</b> acts on two at the same time (GLP‑1 and GIP).',
-          'Клиенты обычно спрашивают меня и о разнице между этими двумя препаратами. Она простая. <b>Wegovy</b> действует на один гормональный рецептор (GLP‑1). <b>Mounjaro</b> действует сразу на два (GLP‑1 и GIP).') },
+  { t: bi('Obvykle se mě klienti ptají i na rozdíl mezi těmi dvěma léky. A ten je jednoduchý. <b>Wegovy</b> působí na jeden hormonální receptor (GLP-1). <b>Mounjaro</b> působí současně na dva (GLP-1 a GIP).',
+          'Clients usually ask me about the difference between the two medicines as well. And it is a simple one. <b>Wegovy</b> acts on one hormone receptor (GLP-1). <b>Mounjaro</b> acts on two at the same time (GLP-1 and GIP).',
+          'Клиенты обычно спрашивают меня и о разнице между этими двумя препаратами. Она простая. <b>Wegovy</b> действует на один гормональный рецептор (GLP-1). <b>Mounjaro</b> действует сразу на два (GLP-1 и GIP).') },
   { t: bi('V klinických studiích dosáhlo Wegovy průměrného úbytku váhy kolem <b>15 %</b> počáteční hmotnosti, u Mounjara se díky duálnímu mechanismu dosahovalo zhruba <b>20 %</b>. Výsledky jsou samozřejmě individuální.',
           'In clinical trials Wegovy reached an average weight loss of around <b>15 %</b> of starting weight; with Mounjaro, thanks to the dual mechanism, around <b>20 %</b> was reached. Results are of course individual.',
           'В клинических исследованиях среднее снижение веса с Wegovy составило около <b>15 %</b> исходной массы тела, а с Mounjaro благодаря двойному механизму примерно <b>20 %</b>. Результаты, разумеется, индивидуальны.') },
@@ -1468,7 +1468,7 @@ pmos: [
           'Хочу, чтобы вы услышали это первым делом: если раньше похудеть не получалось, <b>дело было не в слабой воле.</b> При СПКЯ за лишним весом чаще всего стоит <b>инсулинорезистентность</b>: для той же работы организму приходится выделять больше инсулина, а высокий инсулин мешает ему расходовать запасы. Поэтому при СПКЯ обычные диеты не дают результата заметно чаще, чем у других, даже если соблюдать их неукоснительно.') },
   { t: bi(() => `A právě tady má terapie u PMOS smysl navíc: nejde jen o kila, ale o to <b>srovnat práci těla s inzulinem</b>. Proto Vám z e-screeningu vyšel <span class="hl">${esc(D.drug)}</span>: ze dvou preparátů působí na inzulinovou rezistenci nejsilněji, protože míří na dva receptory místo jednoho.`,
           () => `And this is exactly where the therapy makes added sense with PCOS: it is not only about the kilos, but about <b>settling how the body works with insulin</b>. That is why the e-screening came out as <span class="hl">${esc(D.drug)}</span> for you: of the two medicines it acts most strongly on insulin resistance, because it targets two receptors instead of one.`,
-          () => `И именно здесь терапия при СПКЯ имеет дополнительный смысл: дело не только в килограммах, но и в том, чтобы <b>наладить работу организма с инсулином</b>. Поэтому по результатам e‑скрининга вам подошёл <span class="hl">${esc(D.drug)}</span>: из двух препаратов он сильнее действует на инсулинорезистентность, потому что нацелен на два рецептора вместо одного.`) },
+          () => `И именно здесь терапия при СПКЯ имеет дополнительный смысл: дело не только в килограммах, но и в том, чтобы <b>наладить работу организма с инсулином</b>. Поэтому по результатам e-скрининга вам подошёл <span class="hl">${esc(D.drug)}</span>: из двух препаратов он сильнее действует на инсулинорезистентность, потому что нацелен на два рецептора вместо одного.`) },
   { t: bi('Co Vám k tomu můžu a nemůžu říct:', 'What I can and cannot tell you about it:', 'Что я могу и чего не могу вам об этом сказать:'),
     card: bi(() => `<div class="cards">
       <div class="card"><b>Váha a inzulin</b><span>To je to, na co terapie míří přímo a co u PMOS zabírá obvykle lépe než u kohokoli jiného.</span></div>
@@ -1567,8 +1567,8 @@ expect: [
       <div class="kv"><span>Ваша цель по снижению</span><b>≈ ${D.lose} кг</b></div>
       <div class="kv"><span>Расчётная длительность</span><b>${delka()} ${mesice(delka())}</b></div>
     </div>`) },
-  { t: bi('A ještě jedna věc, která zní nelogicky, ale je zásadní: <b>vždycky doporučujeme pomalejší redukci než drastickou a rychlou.</b> U rychlého hubnutí hrozí povislá kůže a výrazně vyšší riziko jo‑jo efektu. Pomaleji znamená trvaleji.',
-          'And one more thing that sounds illogical but matters a great deal: <b>we always recommend slower reduction over drastic and fast.</b> Fast weight loss risks loose skin and a considerably higher chance of the yo‑yo effect. Slower means more lasting.',
+  { t: bi('A ještě jedna věc, která zní nelogicky, ale je zásadní: <b>vždycky doporučujeme pomalejší redukci než drastickou a rychlou.</b> U rychlého hubnutí hrozí povislá kůže a výrazně vyšší riziko jo-jo efektu. Pomaleji znamená trvaleji.',
+          'And one more thing that sounds illogical but matters a great deal: <b>we always recommend slower reduction over drastic and fast.</b> Fast weight loss risks loose skin and a considerably higher chance of the yo-yo effect. Slower means more lasting.',
           'И ещё одно, что звучит нелогично, но очень важно: <b>мы всегда рекомендуем постепенное снижение веса, а не резкое и быстрое.</b> Быстрое похудение грозит обвисшей кожей и заметно повышает риск эффекта йо-йо. Медленнее значит надёжнее.') },
   { chips: [{ label: bi('Dobře, dává smysl. Kolik to stojí?', 'Good, that makes sense. How much does it cost?', 'Хорошо, логично. Сколько это стоит?'), go: 'plan', primary: true },
            { label: bi('Říkáte, že když nebudu cvičit, přijdu o svaly?', 'Are you saying that if I do not exercise, I will lose muscle?', 'То есть без тренировок я потеряю мышцы?'), faq: 'muscle' }] }
@@ -1636,7 +1636,7 @@ price: [
   { t: bi(() => 'Faktura na další období Vám přijde <b>s několikadenním předstihem</b> a je zároveň Vaším daňovým dokladem. ' +
       (S.variant && S.variant.drugIncluded
         ? 'Na základě její úhrady pak objednáváme léčivo na další měsíc, aby na Vás v lékárně čekalo včas a v terapii nevznikla pauza. Čekat na Vás bude v lékárně BENU Chlumčanského, v přízemí budovy. Prokážete se totožností, zmíníte, že jste náš klient, a lékárnice Vám léčivo vydá.'
-        : 'Na základě její úhrady Vám pak vystavíme <b>e‑recept</b> na další měsíc, abyste si léčivo mohl' + ova() + ' v kterékoli lékárně vyzvednout včas a v terapii nevznikla pauza.'),
+        : 'Na základě její úhrady Vám pak vystavíme <b>e-recept</b> na další měsíc, abyste si léčivo mohl' + ova() + ' v kterékoli lékárně vyzvednout včas a v terapii nevznikla pauza.'),
     () => 'The invoice for the next period reaches you <b>several days in advance</b> and is also your receipt for tax purposes. ' +
       (S.variant && S.variant.drugIncluded
         ? 'Once it is paid we order the medicine for the following month, so that it is waiting for you at the pharmacy in time and there is no pause in the therapy. It will be waiting at the BENU pharmacy on Chlumčanského, on the ground floor of the building. You show your ID, mention that you are our client, and the pharmacist hands the medicine over.'
@@ -1670,15 +1670,15 @@ pharmacy: [
   { t: bi('Postup je každý měsíc stejný:', 'The steps are the same every month:', 'Порядок каждый месяц одинаковый:'),
     card: bi(() => S.variant && S.variant.drugIncluded
       ? `<div class="plan">
-          <div class="kv"><span>1. Faktura na další měsíc</span><b>e‑mailem, s předstihem</b></div>
+          <div class="kv"><span>1. Faktura na další měsíc</span><b>e-mailem, s předstihem</b></div>
           <div class="kv"><span>2. Úhrada faktury</span><b>převodem</b></div>
           <div class="kv"><span>3. Objednáme léčivo</span><b>my, za Vás</b></div>
           <div class="kv"><span>4. Vyzvednutí</span><b>lékárna BENU Chlumčanského</b></div>
         </div>`
       : `<div class="plan">
-          <div class="kv"><span>1. Faktura na další měsíc</span><b>e‑mailem, s předstihem</b></div>
+          <div class="kv"><span>1. Faktura na další měsíc</span><b>e-mailem, s předstihem</b></div>
           <div class="kv"><span>2. Úhrada faktury</span><b>převodem</b></div>
-          <div class="kv"><span>3. Vystavíme e‑recept</span><b>my, za Vás</b></div>
+          <div class="kv"><span>3. Vystavíme e-recept</span><b>my, za Vás</b></div>
           <div class="kv"><span>4. Vyzvednutí a úhrada</span><b>kterákoli lékárna</b></div>
         </div>`,
     () => S.variant && S.variant.drugIncluded
@@ -1789,7 +1789,7 @@ benefits: [
           'And one thing that does not fit into the cards. With the medicine, every client of ours gets a <b>guide to going through the therapy safely and keeping the results</b>. It is not the leaflet from the box; that one is terse and does not deal with practical situations. This is our own booklet, written together by our doctor, our nutrition specialist and our fitness trainer.',
           'И одна вещь, которая не поместилась в карточки. Вместе с препаратом каждый наш клиент получает <b>руководство по безопасному прохождению терапии и сохранению результатов</b>. Это не листок-вкладыш из коробки: тот написан сухо и о практических ситуациях не рассказывает. Это наша собственная брошюра, которую вместе написали наш врач, специалист по питанию и фитнес-тренер.') },
   { t: bi('Najdete v ní kromě základních doporučení i to, co dělat při akutních potížích, jak si poradit na cestách a ve společenském životě, na co myslet před plánovaným operačním zákrokem, a hlavně tipy pro finální fázi terapie a předcházení jo-jo efektu. Tedy přesně na ty situace, kvůli kterým by si člověk jinak volal, nebo hledal odpověď na internetu.',
-          'Besides the basic recommendations it covers what to do if something acute comes up, how to manage while travelling and in social life, what to keep in mind before planned surgery, and above all tips for the final phase of therapy and for avoiding the yo‑yo effect. Exactly the situations that would otherwise have you ringing us or searching the internet.',
+          'Besides the basic recommendations it covers what to do if something acute comes up, how to manage while travelling and in social life, what to keep in mind before planned surgery, and above all tips for the final phase of therapy and for avoiding the yo-yo effect. Exactly the situations that would otherwise have you ringing us or searching the internet.',
           'Кроме основных рекомендаций, в ней есть и то, что делать при остром недомогании, как справляться в поездках и на праздниках, о чём помнить перед плановой операцией, а главное, советы для завершающей фазы терапии и предотвращения эффекта йо-йо. То есть именно те ситуации, из-за которых иначе пришлось бы звонить или искать ответ в интернете.') },
   { t: bi(() => `Na flexibilitě chci zdůraznit jednu věc, protože je to u nás zásadní: <b>program můžete kdykoli ukončit</b>, třeba když cílové váhy dosáhnete dřív. Stejně tak ho jde prodloužit, když potřebujete dohubnout nebo delší udržovací fázi. Žádná výpovědní lhůta, žádná pokuta, žádné doplácení. Všechno individuálně podle toho, jak se váha vyvíjí. Jen Vás poprosím, abyste to vždycky probral${ova()} s námi a s lékařem, ať se to udělá rozumně a ne ze dne na den.`,
           'On flexibility I want to underline one thing, because it matters a lot here: <b>you can end the programme at any time</b>, for instance when you reach your target weight sooner. It can equally be extended if you need to lose a little more or want a longer maintenance phase. No notice period, no penalty, nothing to pay on top. All of it individually, according to how the weight develops. I will only ask you to always talk it through with us and with the doctor, so that it is done sensibly and not overnight.',
@@ -1797,9 +1797,9 @@ benefits: [
   /* Infuze v ceně žádného programu není a terapie na ní nestojí. Říkáme to
      jako doplněk, ne jako součást — a rovnou s tím, komu ji vůbec nabízíme,
      ať si na ni člověk z druhého konce republiky nezvykne nadarmo. */
-  { t: bi(() => `A ještě jedna věc, která v ceně programu <b>není</b>, ale dá se k němu přikoupit: <b>Aeternum GLP‑1 infuze</b>. Je to měsíční infuzní podpora složená přímo na období redukce. Podává se u nás na klinice v Praze a nabízíme ji <b>klientům z Prahy a okolí do ${CFG.infusionRadiusKm} km</b>, na každou infuzi se totiž musí přijet.`,
-          () => `And one more thing that is <b>not</b> included in the programme price but can be bought alongside it: the <b>Aeternum GLP‑1 infusion</b>. It is monthly infusion support composed specifically for the reduction period. It is given at our clinic in Prague and we offer it to <b>clients in Prague and up to ${CFG.infusionRadiusKm} km around it</b>, because you have to come in for each infusion.`,
-          () => `И ещё одна вещь, которая в цену программы <b>не входит</b>, но её можно докупить: <b>Aeternum GLP‑1 Infusion</b>. Это ежемесячная инфузия (капельница), состав которой подобран специально для периода снижения веса. Её ставят у нас в клинике в Праге, и мы предлагаем её <b>клиентам из Праги и окрестностей до ${CFG.infusionRadiusKm} км</b>, потому что на каждую инфузию нужно приезжать.`) },
+  { t: bi(() => `A ještě jedna věc, která v ceně programu <b>není</b>, ale dá se k němu přikoupit: <b>Aeternum GLP-1 infuze</b>. Je to měsíční infuzní podpora složená přímo na období redukce. Podává se u nás na klinice v Praze a nabízíme ji <b>klientům z Prahy a okolí do ${CFG.infusionRadiusKm} km</b>, na každou infuzi se totiž musí přijet.`,
+          () => `And one more thing that is <b>not</b> included in the programme price but can be bought alongside it: the <b>Aeternum GLP-1 infusion</b>. It is monthly infusion support composed specifically for the reduction period. It is given at our clinic in Prague and we offer it to <b>clients in Prague and up to ${CFG.infusionRadiusKm} km around it</b>, because you have to come in for each infusion.`,
+          () => `И ещё одна вещь, которая в цену программы <b>не входит</b>, но её можно докупить: <b>Aeternum GLP-1 Infusion</b>. Это ежемесячная инфузия (капельница), состав которой подобран специально для периода снижения веса. Её ставят у нас в клинике в Праге, и мы предлагаем её <b>клиентам из Праги и окрестностей до ${CFG.infusionRadiusKm} км</b>, потому что на каждую инфузию нужно приезжать.`) },
   { chips: [{ label: bi('Jak to probíhá dál?', 'What happens next?', 'Что происходит дальше?'), go: 'care', primary: true },
            { label: bi('Co ta infuze obsahuje?', 'What is in the infusion?', 'Что входит в эту инфузию?'), faq: 'infuze' },
            { label: bi('Musím k tomu držet dietu?', 'Do I have to follow a diet as well?', 'Нужно ли при этом соблюдать диету?'), faq: 'diet' }] }
@@ -1847,7 +1847,7 @@ care: [
   /* „Ozveme se“, ne „přijde připomenutí“: automatickou výzvu na zpětnou
      vazbu nikdo neposílá. V denním přehledu kliniky visí, kdo nenapsal, a
      ozve se mu člověk — tak to taky slibujeme. */
-  { t: bi(() => `Než bude hotová, chodí zpětná vazba e‑mailem: ozveme se Vám vždycky před koncem balení, abyste na to nemusel${ova()} myslet. Napíšete nám ji odkazem z toho e‑mailu, do schránky odpovídat nemusíte. Lékař si to přečte před rozhodnutím o dalším měsíci.`,
+  { t: bi(() => `Než bude hotová, chodí zpětná vazba e-mailem: ozveme se Vám vždycky před koncem balení, abyste na to nemusel${ova()} myslet. Napíšete nám ji odkazem z toho e-mailu, do schránky odpovídat nemusíte. Lékař si to přečte před rozhodnutím o dalším měsíci.`,
           'Until it is ready, the feedback goes by e-mail: we always get in touch before your pack runs out, so that you do not have to keep it in mind. You write it through the link in that e-mail, there is no need to reply to the mailbox. The doctor reads it before deciding on the next month.',
           'Пока он не готов, обратная связь идёт по электронной почте: мы всегда напишем вам до того, как закончится упаковка, чтобы вам не пришлось об этом помнить. Ответ вы оставите по ссылке из этого письма, отвечать на само письмо не нужно. Врач прочитает его перед решением о следующем месяце.') },
   { chips: [{ label: bi('Rozumím, co je třeba udělat teď?', 'I understand. What needs to happen now?', 'Понятно. Что нужно сделать сейчас?'), go: 'screening', primary: true },
@@ -1862,9 +1862,9 @@ screening: [
   { t: bi('Je to posouzení, jestli je pro Vás terapie vhodná. Jeho cílem je vyloučit nebezpečné kontraindikace, tedy věci, které z dotazníku nevyčtu a které by Vám mohly ublížit.',
           'It is an assessment of whether the therapy is suitable for you. Its purpose is to rule out dangerous contraindications, the things I cannot read out of a questionnaire and that could harm you.',
           'Это оценка того, подходит ли вам терапия. Она нужна, чтобы исключить опасные противопоказания, то есть то, чего я не увижу в анкете и что могло бы вам навредить.') },
-  { t: bi(() => `Je to zároveň bezpečnostní krok navazující na e‑screening: ověříme, že všechno, co jste v sekci kontraindikací uvedl${ova()}, opravdu sedí, že je tělo v pořádku a že jste pro tenhle lék vhodn${D && D.sex === 'M' ? 'ý adept' : 'á adeptka'}.`,
+  { t: bi(() => `Je to zároveň bezpečnostní krok navazující na e-screening: ověříme, že všechno, co jste v sekci kontraindikací uvedl${ova()}, opravdu sedí, že je tělo v pořádku a že jste pro tenhle lék vhodn${D && D.sex === 'M' ? 'ý adept' : 'á adeptka'}.`,
           'It is also the safety step that follows on from the e-screening: we verify that everything you gave in the contraindications section really holds, that the body is in order and that this medicine is suitable for you.',
-          'Это ещё и проверка безопасности после e‑скрининга: мы убедимся, что всё указанное вами в разделе противопоказаний действительно так, что с организмом всё в порядке и что этот препарат вам подходит.') },
+          'Это ещё и проверка безопасности после e-скрининга: мы убедимся, что всё указанное вами в разделе противопоказаний действительно так, что с организмом всё в порядке и что этот препарат вам подходит.') },
   /* Podmíněná stopka. Klient ji zná z výsledků e-screeningu i z e-mailu,
      ale tady stojí těsně před tím, než uvidí cenu, a to je jediné místo,
      kde ji vážně čte. Replika se ukáže jen jemu, ostatní ji nevidí. */
@@ -1886,8 +1886,8 @@ screening: [
           'One important point: the <b>initial screening is not part of the treatment</b> and is paid before the therapy starts, today at the end of this conversation. It is the entry to an assessment, not the first payment for the programme.',
           'Важно: <b>первичный скрининг не является частью лечения</b> и оплачивается до начала терапии, сегодня в конце этого разговора. Вы платите за то, чтобы врач оценил, подходит ли вам терапия, это ещё не первый платёж за программу.'),
     dal: bi('Dobře, rozumím, můžeme dál', 'Right, I understand, we can go on', 'Хорошо, всё понятно, можем продолжать') },
-  { t: bi('Jak to proběhne: po úhradě vstupního screeningu Vám e‑mailem přijde <b>žádanka na odběr krve</b>, a jsou dvě možnosti. Buď v e‑mailu najdete <b>objednací kód</b> ve tvaru AEC‑2026‑XXXX; ten tisknout nemusíte, na recepci ho jen nahlásíte. Nebo Vám žádanka přijde jako <b>PDF v příloze</b>, a tu je potřeba vytisknout a vzít s sebou na odběr. Co z toho Vám přišlo, poznáte z toho e‑mailu. Zajdete s tím na kterékoli odběrové pracoviště Synlabu a prokážete se občanským průkazem.',
-          'How it goes: once the initial screening is paid, a <b>lab request form for the blood draw</b> arrives by e-mail, and there are two possibilities. Either the e-mail carries a <b>booking code</b> in the form AEC‑2026‑XXXX; you need not print anything, you simply give the code at reception. Or the request form comes as a <b>PDF attachment</b>, and that one has to be printed and brought with you to the draw. The e-mail tells you which of the two you have. You take it to any Synlab collection point and show your ID.',
+  { t: bi('Jak to proběhne: po úhradě vstupního screeningu Vám e-mailem přijde <b>žádanka na odběr krve</b>, a jsou dvě možnosti. Buď v e-mailu najdete <b>objednací kód</b> ve tvaru AEC-2026-XXXX; ten tisknout nemusíte, na recepci ho jen nahlásíte. Nebo Vám žádanka přijde jako <b>PDF v příloze</b>, a tu je potřeba vytisknout a vzít s sebou na odběr. Co z toho Vám přišlo, poznáte z toho e-mailu. Zajdete s tím na kterékoli odběrové pracoviště Synlabu a prokážete se občanským průkazem.',
+          'How it goes: once the initial screening is paid, a <b>lab request form for the blood draw</b> arrives by e-mail, and there are two possibilities. Either the e-mail carries a <b>booking code</b> in the form AEC-2026-XXXX; you need not print anything, you simply give the code at reception. Or the request form comes as a <b>PDF attachment</b>, and that one has to be printed and brought with you to the draw. The e-mail tells you which of the two you have. You take it to any Synlab collection point and show your ID.',
           'Как это проходит: после оплаты первичного скрининга вам по электронной почте придёт <b>направление на анализы</b>, и есть два варианта. Либо в письме будет <b>код записи</b> вида AEC-2026-XXXX: печатать его не нужно, просто назовите его на стойке регистрации. Либо направление придёт <b>в приложении в формате PDF</b>, и его нужно распечатать и взять с собой на забор крови. Какой вариант у вас, будет видно из письма. С кодом или распечаткой приходите в любой пункт забора крови Synlab и возьмите с собой удостоверение личности.') },
   { t: bi('Výsledky posílá laboratoř rovnou nám, takže se o ně nemusíte starat. Lékař je bude mít při vyšetření k dispozici společně s Vaším vstupním dotazníkem.',
           'The laboratory sends the results straight to us, so you do not have to chase them. The doctor will have them at the examination, together with your initial questionnaire.',
@@ -1945,7 +1945,7 @@ included: [
           'Отлично. Прежде чем выбрать время, давайте подтвердим программу.') },
   /* Smlouvu pojmenujeme programem, který si klient vybral — ví pak, na co
      se v ní dívat. Kdo si vybrat nechce, jde dál a dostane obecný návrh. */
-  { t: bi('Pořád je to nezávazné, cenu i rozsah s Vámi projde lékař a program jde kdykoli změnit. Podle toho, co tu vyberete, Vám ale e‑mailem přijde návrh smlouvy, tak ať v něm stojí ten správný.',
+  { t: bi('Pořád je to nezávazné, cenu i rozsah s Vámi projde lékař a program jde kdykoli změnit. Podle toho, co tu vyberete, Vám ale e-mailem přijde návrh smlouvy, tak ať v něm stojí ten správný.',
           'It is still without obligation; the doctor will go through the price and the scope with you and the programme can be changed at any time. The draft contract that reaches you by e-mail is named after what you pick here, though, so let us have the right one in it.',
           'Это по-прежнему ни к чему вас не обязывает: цену и содержание с вами обсудит врач, а программу можно изменить в любой момент. Но проект договора, который придёт вам по электронной почте, составляется по вашему выбору здесь, поэтому важно выбрать нужную программу.') },
   { vars: true, go: 'book' }
@@ -1956,11 +1956,11 @@ book: [
           () => `Thank you. One last step remains, arranging the examination. Once more, what you get for <b>${czk(CFG.screeningPrice)}</b>:`,
           () => `Спасибо. Остался последний шаг: записаться на осмотр. Ещё раз, что вы получите за <b>${money(CFG.screeningPrice)}</b>:`),
     card: bi(() => `<div class="plan">
-      <div class="kv"><span>Žádanka na odběr krve</span><b>e‑mailem po konzultaci</b></div>
+      <div class="kv"><span>Žádanka na odběr krve</span><b>e-mailem po konzultaci</b></div>
       <div class="kv"><span>Odběr a rozbor v laboratoři Synlab</span><b>v ceně</b></div>
       <div class="kv"><span>Lékařské vyšetření</span><b>${D.examMinutes || 40} minut</b></div>
       <div class="kv"><span>Vyhodnocení výsledků lékařem</span><b>v ceně</b></div>
-      <div class="kv"><span>Doklad o platbě</span><b>e‑mailem</b></div>
+      <div class="kv"><span>Doklad o platbě</span><b>e-mailem</b></div>
     </div>`, () => `<div class="plan">
       <div class="kv"><span>Lab request form for the blood draw</span><b>by e-mail after the consultation</b></div>
       <div class="kv"><span>Blood draw and analysis at Synlab</span><b>included</b></div>
@@ -2026,7 +2026,7 @@ bookLater: [
      a k rezervaci se vůbec nedostane. Říkáme to tedy nahlas. */
   { t: bi(() => `A jestli Vás brzdí obava, že nakonec nebudete vhodn${D && D.sex === 'M' ? 'ým adeptem' : 'ou adeptkou'}: z Vašeho e-screeningu nic takového nevyplývá. Spíš naopak. Kdyby v odpovědích byla překážka, zastavil bych Vás hned na začátku a o termínu bychom se tu vůbec nebavili.`,
           'And if what is holding you back is the worry that you will turn out not to be suitable: nothing in your e-screening points that way. Rather the opposite. If there were an obstacle in your answers, I would have stopped you right at the start and we would not be talking about an appointment at all.',
-          'А если вас останавливает опасение, что терапия вам в итоге не подойдёт: из вашего e‑скрининга ничего такого не следует. Скорее наоборот. Если бы в ответах было препятствие, я остановил бы вас в самом начале, и о записи мы бы здесь вообще не говорили.') },
+          'А если вас останавливает опасение, что терапия вам в итоге не подойдёт: из вашего e-скрининга ничего такого не следует. Скорее наоборот. Если бы в ответах было препятствие, я остановил бы вас в самом начале, и о записи мы бы здесь вообще не говорили.') },
   { t: bi('Vstupní screening to jen potvrdí v číslech. A není to razítko navíc: <b>z krevních výsledků lékař určuje, jakou dávkou začnete</b> a jak rychle se dá zvyšovat. Bez nich by to byl odhad, a to u léku na předpis dělat nechceme.',
           'The initial screening only confirms it in numbers. And it is not an extra rubber stamp: <b>the doctor uses the blood results to determine which dose you start on</b> and how quickly it can be raised. Without them it would be guesswork, and we do not want to do that with a prescription medicine.',
           'Первичный скрининг лишь подтвердит это в цифрах. И это не пустая формальность: <b>по результатам анализов крови врач определяет, с какой дозы вы начнёте</b> и как быстро её можно повышать. Без них это было бы гадание, а с рецептурным препаратом мы так поступать не хотим.') },
@@ -2098,7 +2098,7 @@ blocked: [
      nedorazí, zůstane obecná formulace, nikdy české slovo v anglické větě. */
   { t: bi(() => `Z Vašich odpovědí v e-screeningu vyplývá ${esc(D.blockReason || 'okolnost, která může být pro tuto terapii překážkou')}. To není něco, co bych mohl posoudit já ani co by se dalo obejít zaplacením vstupního screeningu.`,
           () => `Your answers in the e-screening point to ${esc(srv('blockReason') || 'a circumstance that may be an obstacle to this therapy')}. That is not something I can assess, nor something that paying for the initial screening would get around.`,
-          () => `В ваших ответах в e‑скрининге есть обстоятельство, которое может быть препятствием для этой терапии${srv('blockReason') ? ': <b>' + esc(srv('blockReason')) + '</b>' : ''}. Оценить это сам я не могу, и обойти это оплатой первичного скрининга тоже нельзя.`), cls: 'stop' },
+          () => `В ваших ответах в e-скрининге есть обстоятельство, которое может быть препятствием для этой терапии${srv('blockReason') ? ': <b>' + esc(srv('blockReason')) + '</b>' : ''}. Оценить это сам я не могу, и обойти это оплатой первичного скрининга тоже нельзя.`), cls: 'stop' },
   { t: bi('Nejlepší další krok je probrat to s Vaším ošetřujícím lékařem, který Vás zná. Pokud Vám terapii doporučí, ozvěte se nám a vrátíme se k tomu společně.',
           'The best next step is to talk it through with your own doctor, who knows you. If they recommend the therapy, get in touch with us and we will come back to it together.',
           'Лучше всего сейчас обсудить это с вашим лечащим врачом, который вас знает. Если он порекомендует терапию, напишите нам, и мы вернёмся к этому вместе.'), cls: 'stop' },
@@ -2344,9 +2344,9 @@ const FAQ = {
   side: bi(() => `Nejčastěji jde o zažívací potíže v prvních týdnech: pocit plnosti, nevolnost, občas zácpa nebo naopak. U většiny lidí to odezní, jak si tělo zvykne, a dá se tomu předcházet menšími porcemi a tím, že nebudete jíst do přeplnění. Právě proto začínáme na nejnižší dávce a zvyšujeme ji pomalu. Vážnější reakce jsou vzácné a vstupní screening děláme mimo jiné proto, abychom je uměli vyloučit předem. Po celou dobu jste pod dohledem lékaře, takže na to nejste ${sam()}.`,
     'Most often it is digestive trouble in the first weeks: a feeling of fullness, nausea, sometimes constipation or the opposite. In most people it passes as the body gets used to it, and it can be headed off with smaller portions and by not eating until you are overfull. That is precisely why we start on the lowest dose and raise it slowly. More serious reactions are rare, and one reason we do the initial screening is so that we can rule them out in advance. You are under a doctor\'s supervision the whole time, so you are not on your own with it.',
     'Чаще всего это проблемы с пищеварением в первые недели: чувство переполненного желудка, тошнота, иногда запор или, наоборот, диарея. У большинства людей это проходит, когда организм привыкает. Предупредить это помогают меньшие порции и привычка не переедать. Именно поэтому мы начинаем с самой низкой дозы и повышаем её медленно. Более серьёзные реакции редки, и первичный скрининг мы делаем в том числе для того, чтобы исключить их риск заранее. Всё это время вы под наблюдением врача, так что вы не останетесь с этим один на один.'),
-  yoyo: bi('Budu upřímný: když se váha shodí rychle a drasticky, riziko návratu je vysoké, a to platí u jakékoli metody, nejen u GLP‑1. Proto u nás jedeme změnu dlouhodobou místo rychlé. Program počítá s udržovací fází a s tím, že si za tu dobu přenastavíte návyky kolem jídla, pohybu a spánku. Cílem není číslo na váze za tři měsíce, ale to, aby Vám výsledek zůstal.',
-           'I will be straight with you: when weight comes off fast and drastically, the risk of it returning is high, and that holds for any method, not just GLP‑1. That is why we go for long-term change rather than fast change. The programme allows for a maintenance phase and for you to reset your habits around food, movement and sleep in that time. The aim is not a number on the scales in three months, it is that the result stays with you.',
-           'Скажу честно: если вес сброшен быстро и резко, риск его возврата высок, и это касается любого метода, не только GLP‑1. Поэтому мы делаем ставку на долгосрочные изменения, а не на быстрые. В программе есть поддерживающая фаза, и за это время вы перестроите привычки в еде, движении и сне. Цель не в цифре на весах через три месяца, а в том, чтобы результат остался с вами.'),
+  yoyo: bi('Budu upřímný: když se váha shodí rychle a drasticky, riziko návratu je vysoké, a to platí u jakékoli metody, nejen u GLP-1. Proto u nás jedeme změnu dlouhodobou místo rychlé. Program počítá s udržovací fází a s tím, že si za tu dobu přenastavíte návyky kolem jídla, pohybu a spánku. Cílem není číslo na váze za tři měsíce, ale to, aby Vám výsledek zůstal.',
+           'I will be straight with you: when weight comes off fast and drastically, the risk of it returning is high, and that holds for any method, not just GLP-1. That is why we go for long-term change rather than fast change. The programme allows for a maintenance phase and for you to reset your habits around food, movement and sleep in that time. The aim is not a number on the scales in three months, it is that the result stays with you.',
+           'Скажу честно: если вес сброшен быстро и резко, риск его возврата высок, и это касается любого метода, не только GLP-1. Поэтому мы делаем ставку на долгосрочные изменения, а не на быстрые. В программе есть поддерживающая фаза, и за это время вы перестроите привычки в еде, движении и сне. Цель не в цифре на весах через три месяца, а в том, чтобы результат остался с вами.'),
   /* Jedna z nejčastějších otázek a do 30. 11. 2026 ve scénáři nebyla vůbec.
      Odpověď nesmí slibovat, že se lék vysadí a nic se nestane: nadváha je
      chronická a u části lidí se chutě vracejí. */
@@ -2386,7 +2386,7 @@ const FAQ = {
     + 'nelze získat na pojišťovnu a nic z péče se nedá nechat proplatit ani zpětně. Vstupní screening i program '
     + 'si hradíte ' + sam() + ', v režimu samoplátce. ' + (S.variant && S.variant.drugIncluded
       ? 'U Vámi vybraného programu je léčivo v ceně, takže v lékárně už nic nedoplácíte.'
-      : 'U programů na dálku navíc není v ceně ani léčivo. To si kupujete na náš e‑recept v lékárně, v režimu samoplátce. '
+      : 'U programů na dálku navíc není v ceně ani léčivo. To si kupujete na náš e-recept v lékárně, v režimu samoplátce. '
         + (bezTestu() ? 'A u Essentialu ani průběžné krevní testy: každé ' + TESTY_PO + '. období se k faktuře připočítá '
           + fmt(TESTY_CENA) + ' Kč za odběr a rozbor krve. ' : '')
         + 'Říkám to radši dopředu, ať víte, co Vás to celé bude stát.'),
@@ -2415,15 +2415,15 @@ const FAQ = {
   /* Jediná placená věc mimo program, o které Marcel AI mluví. Popisujeme
      složení a k čemu to je, ne co to udělá — účinek nikdo negarantuje
      a slib „bez vedlejších účinků" z letáku se sem nepřenáší. */
-  infuze: bi(() => `Ano. Jmenuje se <b>Aeternum GLP‑1 Infusion</b> a je to volitelný doplněk k programu, ne jeho součást: terapie na něm nestojí a bez něj funguje stejně. Je to podpora navíc, pro průběh terapie i pro celkovou vitalitu. `
+  infuze: bi(() => `Ano. Jmenuje se <b>Aeternum GLP-1 Infusion</b> a je to volitelný doplněk k programu, ne jeho součást: terapie na něm nestojí a bez něj funguje stejně. Je to podpora navíc, pro průběh terapie i pro celkovou vitalitu. `
     + `Jde o šest infuzí v šesti měsících, jednu každý měsíc, a každá v sobě spojuje hloubkovou hydrataci, jaterní detox, podporu mitochondriální energie, ochranu svalů a podporu samotné redukce. `
     + `Stojí <b>${fmt(CFG.infusionPrice)} Kč měsíčně</b>. `
     + `Podává se na klinice v Praze a na každou infuzi se musí přijet, takže ji nabízíme jen klientům z <b>Prahy a okolí do ${CFG.infusionRadiusKm} km</b>. Jestli je pro Vás vhodná, řekne lékař při vyšetření.`,
-    () => `Yes. It is called <b>Aeternum GLP‑1 Infusion</b> and it is an optional addition to the programme, not part of it: the therapy does not rest on it and works the same without it. It is extra support, both for how the therapy goes and for your vitality in general. `
+    () => `Yes. It is called <b>Aeternum GLP-1 Infusion</b> and it is an optional addition to the programme, not part of it: the therapy does not rest on it and works the same without it. It is extra support, both for how the therapy goes and for your vitality in general. `
     + `It is six infusions over six months, one a month, and each of them combines deep hydration, liver detoxification, support for mitochondrial energy, protection of muscle and support for the weight loss itself. `
     + `It costs <b>${czk(CFG.infusionPrice)}</b> a month. `
     + `It is given at the clinic in Prague and you have to come in for each infusion, so we offer it only to clients in <b>Prague and up to ${CFG.infusionRadiusKm} km around it</b>. Whether it is suitable for you is for the doctor to say at the examination.`,
-    () => `Да. Она называется <b>Aeternum GLP‑1 Infusion</b>, и это дополнение к программе по желанию, а не её часть: терапия от неё не зависит и без неё работает так же. Это дополнительная поддержка и для хода терапии, и для общего тонуса. `
+    () => `Да. Она называется <b>Aeternum GLP-1 Infusion</b>, и это дополнение к программе по желанию, а не её часть: терапия от неё не зависит и без неё работает так же. Это дополнительная поддержка и для хода терапии, и для общего тонуса. `
     + `Это шесть инфузий за шесть месяцев, по одной в месяц, и каждая сочетает глубокую гидратацию, детоксикацию печени, поддержку энергии митохондрий, защиту мышц и поддержку самого снижения веса. `
     + `Стоит <b>${money(CFG.infusionPrice)} в месяц</b>. `
     + `Её делают в клинике в Праге, и на каждую инфузию нужно приезжать, поэтому мы предлагаем её только клиентам из <b>Праги и окрестностей до ${CFG.infusionRadiusKm} км</b>. Подходит ли она вам, скажет врач на осмотре.`),
@@ -2464,17 +2464,6 @@ function mesice(n) {
 }
 
 /* ---------- vykreslení ---------- */
-/* „e-mail" se na konci řádku láme na spojovníku a zbyde „e-" a pod tím
-   „mail". Totéž u e-receptu a e-screeningu. Pevný spojovník vypadá stejně
-   a nezlomí se; za spojovníkem musí stát písmeno, takže GLP-1 ani
-   česko-slovenský tím neprojdou. Sahá se jen na text mezi tagy — v odkazu
-   nebo v atributu by pevný spojovník nadělal škodu. */
-const SPOJOVNIK = /\b([a-zA-Zá-žÁ-Ž])-(?=[a-zá-ž])/g;
-function typo(html) {
-  return String(html).split(/(<[^>]*>)/).map((kus, i) =>
-    i % 2 ? kus : kus.replace(SPOJOVNIK, '$1\u2011')).join('');
-}
-
 function bubble(html, opts = {}) {
   const row = document.createElement('div');
   row.className = 'row' + (opts.me ? ' me' : '');
@@ -2486,7 +2475,7 @@ function bubble(html, opts = {}) {
   }
   const b = document.createElement('div');
   b.className = 'bub' + (opts.cls ? ' ' + opts.cls : '');
-  b.innerHTML = typo(html);
+  b.innerHTML = html;
   row.appendChild(b);
   $('#inner').appendChild(row);
   /* Překreslení po návratu je dvacet bublin naráz. Zabzučet u každé z nich
@@ -3044,7 +3033,7 @@ async function pickSlot(isoUtc) {
         'In a live consultation a QR code and card payment would appear at this point.'
       : RU()
       ? 'Здесь демонстрация заканчивается. Время <b>' + lidsky + '</b> на самом деле за вами не закреплено, ' +
-        'и оплата не запустится: для этого нужен заполненный e‑скрининг. ' +
+        'и оплата не запустится: для этого нужен заполненный e-скрининг. ' +
         'В настоящей консультации на этом месте появились бы QR-код и оплата картой.'
       : 'Tady ukázka končí. Termín <b>' + lidsky + '</b> doopravdy nedržím ' +
         'a platba se nespustí, na to je potřeba dokončený e-screening. ' +
@@ -4432,10 +4421,50 @@ function fixOrphans(root) {
   for (let n = walk.nextNode(); n; n = walk.nextNode()) out.push(n);
   out.forEach(fixTextNode);
 }
+/* Slovo se spojovníkem se nesmí na konci řádku rozdělit: „GLP-“ a pod tím
+   „1“ vypadá jako chyba. Znak je obyčejný spojovník, pohromadě ho drží
+   značka <nobr>. Pevný spojovník U+2011 se nepoužívá, špatně se hledá
+   a kopíruje. Zadání Marcela 31. 12. 2026.
+   Bez lookbehindu, starší Safari by na něm shodilo celý skript. */
+const SPOJENE_RE = /(^|[^\p{L}\d@./-])(GLP-1(?:\/GIP)?|(?:\p{L}-\p{Ll}+|[Jj]o-jo|[Yy]o-yo|Meds-inclusive)(?![\p{L}\d@-]))/gu;
+const SPOJENE_SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, OPTION: 1, TITLE: 1, CODE: 1, NOBR: 1 };
+function drzSpojene(root) {
+  if (!root) return;
+  const uzly = [];
+  if (root.nodeType === 3) uzly.push(root);
+  else if (root.nodeType === 1) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) uzly.push(n);
+  }
+  uzly.forEach(n => {
+    const p = n.parentElement;
+    if (!p || SPOJENE_SKIP[p.nodeName] || p.closest('svg,nobr') || n.data.indexOf('-') < 0) return;
+    const frag = document.createDocumentFragment();
+    let od = 0;
+    for (const m of n.data.matchAll(SPOJENE_RE)) {
+      const zac = m.index + m[1].length;
+      frag.append(n.data.slice(od, zac));
+      const x = document.createElement('nobr');
+      x.textContent = m[2];
+      frag.append(x);
+      od = m.index + m[0].length;
+    }
+    if (!od) return;
+    frag.append(n.data.slice(od));
+    /* Ve flexu a gridu by se z každého kusu textu stala samostatná položka
+       s mezerou okolo, tak se tam text drží v jednom obalu. */
+    if (/flex|grid/.test(getComputedStyle(p).display)) {
+      const obal = document.createElement('ae-text');
+      obal.append(frag);
+      n.replaceWith(obal);
+    } else n.replaceWith(frag);
+  });
+}
 try {
   fixOrphans(document.body);
+  drzSpojene(document.body);
   new MutationObserver(ms => {
-    ms.forEach(m => m.addedNodes.forEach(fixOrphans));
+    ms.forEach(m => m.addedNodes.forEach(n => { fixOrphans(n); drzSpojene(n); }));
   }).observe(document.body, { childList: true, subtree: true });
 } catch (e) { /* bez tohohle stránka funguje dál, jen se hůř láme */ }
 </script>
