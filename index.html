@@ -245,6 +245,9 @@ p{margin:0}
 .hint{margin-top:8px;font-size:clamp(10.5px,calc(.7*var(--u)),calc(13px*var(--k)));color:var(--dim);text-align:center}
 .hint a{color:var(--muted)}
 
+/* Na telefonu sedí tlačítko hudby v pravém dolním rohu přes tenhle řádek. */
+@media (max-width:940px){.hint{padding:0 50px;min-height:46px}}
+
 /* ---------- cesta 1-2-3 ---------- */
 .way{flex:none;padding:clamp(10px,calc(1.1*var(--u)),calc(20px*var(--k))) var(--gut) 0;display:flex;gap:clamp(8px,calc(.8*var(--u)),calc(16px*var(--k)));max-width:calc(820px*var(--k));margin:0 auto;width:100%}
 /* Kroky, které klienta teprve čekají, mají být tišší, ne neviditelné.
@@ -733,7 +736,7 @@ const UI = {
   dataChyba: bi('Nepodařilo se načíst Vaše údaje z e-screeningu.', 'Your details from the e-screening could not be loaded.', 'Не удалось загрузить ваши данные из e-скрининга.'),
   dataChybaNote: bi(p => `Zkuste prosím otevřít odkaz z e-mailu znovu, nebo nám zavolejte na ${p}.`,
                     p => `Please try opening the link from the e-mail again, or call us on ${p}.`,
-                    p => `Попробуйте, пожалуйста, ещё раз открыть ссылку из письма или позвоните нам: ${p}.`),
+                    p => `Попробуйте, пожалуйста, ещё раз открыть ссылку из письма или напишите нам на info@aeternumclinic.cz.`),
   dataNenalezeno: bi('E-screening s tímto odkazem jsme nenašli.', 'We could not find an e-screening for this link.', 'E-скрининг по этой ссылке мы не нашли.'),
   neodpovedel: bi('Na tohle Vám radši odpoví lékař, poznamenám si to.',
                   'I would rather have a doctor answer that one; I am making a note of it.',
@@ -1044,7 +1047,7 @@ const CHAPTERS = [
 /* Mounjaro se titruje od 2,5 mg, Wegovy od 0,25 mg — dávku bereme podle
    preparátu, který klientovi vychází, ne natvrdo. Dávky ověřila lékařka
    6. 11. 2026. */
-const startDose = () => /wegovy/i.test(String(D && D.drug || ''))
+const startDose = () => /wegovy|semaglutid/i.test(String(D && D.drug || ''))
   ? (EN() ? '0.25 mg' : '0,25 mg')
   : (EN() ? '2.5 mg' : '2,5 mg');
 /* PMOS je zenska diagnoza; kdyby ji omylem zaskrtl muz, kapitolu
@@ -1055,6 +1058,24 @@ const maPmos = () => !!(D && D.pmos && D.sex !== 'M');
    neposílá, vrátí se prázdno a replika se bez něj obejde: vynechat ho je lepší než vysázet české slovo
    doprostřed anglické věty. Seznam těch polí je
    v aeternum-clinic/docs/preklad-en-marcel-ai.md. */
+/* Jak se doporučený lék jmenuje v jazyce konzultace. Screening ho posílá česky
+   („Duální agonista GLP-1/GIP (tirzepatid)“), starší řádky nesou jen značku.
+   Rusky se název píše azbukou, zadání Marcela 31. 12. 2026. */
+const lek = nic => {
+  const s = String(D && D.drug || '').trim();
+  const sem = /wegovy|semaglutid/i.test(s), tir = /mounjaro|tirzepatid/i.test(s);
+  if (RU()) return sem ? 'Вегови (семаглутид)' : tir ? 'Мунджаро (тирзепатид)' : (nic || 'препарат');
+  if (!s) return nic || '';
+  if (/wegovy|mounjaro/i.test(s) || !(sem || tir)) return s;
+  return EN() ? (sem ? 'a GLP-1 agonist (semaglutide)' : 'a dual GLP-1/GIP agonist (tirzepatide)')
+    : (sem ? 'Agonista GLP-1 (semaglutid)' : 'Duální agonista GLP-1/GIP (tirzepatid)');
+};
+/* Kolik chce klient shodit podle svého vlastního cíle. `D.lose` je něco jiného:
+   screening program počítá až do pásma zdravé váhy, a to bývá víc. Do
+   31. 12. 2026 se obojí psalo do jedné věty a 92 − 74 v ní dávalo 24. */
+const maCil = () => !!(D && D.target > 0 && D.target < D.weight);
+const ubytek = () => Math.round(D.weight - D.target);
+const doZdrave = () => maCil() && D.lose > ubytek();
 const srv = k => String((D && (EN() ? D[k + 'En'] : RU() ? D[k + 'Ru'] : D[k])) || '').trim();
 const ova = () => D && D.sex === 'M' ? '' : 'a';
 /* „sám/sama" se příponou ohnout nedá, je to jiné slovo. */
@@ -1068,7 +1089,7 @@ const SCRIPT = {
 intro: [
   { t: bi(() => `Dobrý den, ${esc(D.name)}. Vítám Vás na vstupní konzultaci v Aeternum Clinic. Jsem Marcel AI, digitální dvojče Marcela, odborného koordinátora na redukci hmotnosti a zdravý životní styl. Vyškolil mě sám podle svých zkušeností a konzultací s klienty, takže Vám program vysvětlím stejně jako on. Provedu Vás úvodem do programu redukce hmotnosti s moderní medikací, s léky <b>Wegovy</b> nebo <b>Mounjaro</b>.`,
           () => `Hello ${esc(D.name)}. Welcome to your initial consultation at Aeternum Clinic. I am Marcel AI, the digital twin of Marcel, our specialist coordinator for weight reduction and a healthy lifestyle. He trained me himself on his own experience and on his consultations with clients, so I will explain the programme the same way he does. I will take you through an introduction to weight reduction with modern medication, with <b>Wegovy</b> or <b>Mounjaro</b>.`,
-          () => `Здравствуйте, ${esc(D.name)}. Рад приветствовать вас на вводной консультации в Aeternum Clinic. Я Marcel AI, цифровой двойник консультанта по имени Marcel, координатора программ снижения веса и здорового образа жизни. Он сам обучил меня на своём опыте и консультациях с клиентами, поэтому программу я объясню вам так же, как он. Я расскажу вам о программе снижения веса с современными препаратами <b>Wegovy</b> или <b>Mounjaro</b>.`) },
+          () => `Здравствуйте, ${esc(D.name)}. Рад приветствовать вас на вводной консультации в Aeternum Clinic. Я Marcel AI, цифровой двойник консультанта по имени Marcel, координатора программ снижения веса и здорового образа жизни. Он сам обучил меня на своём опыте и консультациях с клиентами, поэтому программу я объясню вам так же, как он. Эта консультация <b>полноценно заменяет настоящую</b>, и спросить меня можно обо всём. Я расскажу вам о программе снижения веса с современными препаратами <b>Вегови</b> или <b>Мунджаро</b>.`) },
   /* Kde klinika sídlí. Adresa stála jen v kartě programu s léčivem v ceně,
      takže ji viděl zlomek klientů. Zadání z commitu 5c7ba83, které se do
      souboru nikdy nedostalo; doplněno 30. 11. 2026. */
@@ -1088,9 +1109,12 @@ intro: [
   { t: bi('Počítejte zhruba s třiceti minutami, abychom si prošli všechno. Když se budete hodně ptát, bude to i delší, a to je v pořádku: čas nás netlačí a nikdo za dveřmi nečeká. Kdykoli mě můžete přerušit, pole na dotaz máte pořád dole. A pokud spěcháte, klepnutím do obrazovky mě přeskočíte dopředu.',
           'Allow roughly thirty minutes so we can go through everything. If you have a lot of questions it will take longer, and that is quite all right: there is no rush here and nobody is waiting at the door. You can interrupt me at any time; the question box stays at the bottom. And if you are in a hurry, tap the screen and I will skip ahead.',
           'Рассчитывайте примерно на тридцать минут, чтобы мы успели разобрать всё. Если у вас будет много вопросов, выйдет дольше, и это нормально: время нас не поджимает, и за дверью никто не ждёт. Прервать меня можно в любой момент, поле для вопроса всегда внизу. А если вы спешите, коснитесь экрана, и я перейду дальше.') },
-  { t: bi(() => `Z Vašeho předešlého e-screeningu už vím to podstatné: výška ${D.height} cm, váha ${D.weight} kg, BMI <span class="hl">${String(D.bmi).replace('.', ',')}</span>. Chcete se dostat na ${D.target} kg, tedy shodit zhruba ${D.lose} kg.`,
-          () => `From your earlier e-screening I already know the essentials: height ${D.height} cm, weight ${D.weight} kg, BMI <span class="hl">${decL(D.bmi)}</span>. You want to get to ${D.target} kg, so to lose roughly ${D.lose} kg.`,
-          () => `Из вашего e-скрининга я уже знаю главное: рост ${D.height} см, вес ${D.weight} кг, ИМТ <span class="hl">${decL(D.bmi)}</span>. Вы хотите прийти к весу ${D.target} кг, то есть сбросить примерно ${D.lose} кг.`) },
+  { t: bi(() => `Z Vašeho předešlého e-screeningu už vím to podstatné: výška ${D.height} cm, váha ${D.weight} kg, BMI <span class="hl">${String(D.bmi).replace('.', ',')}</span>. ` + (!maCil() ? 'Váhu si chcete udržet.' : `Chcete se dostat na ${D.target} kg, tedy shodit zhruba ${ubytek()} kg.` +
+            (doZdrave() ? ` Program počítáme až do pásma zdravé váhy, to je zhruba ${D.lose} kg. Konečný cíl si upřesníte s lékařem.` : '')),
+          () => `From your earlier e-screening I already know the essentials: height ${D.height} cm, weight ${D.weight} kg, BMI <span class="hl">${decL(D.bmi)}</span>. ` + (!maCil() ? 'You want to hold your weight.' : `You want to get to ${D.target} kg, so to lose roughly ${ubytek()} kg.` +
+            (doZdrave() ? ` We calculate the programme down to the healthy weight range, which is roughly ${D.lose} kg. You settle the final target with the doctor.` : '')),
+          () => `Из вашего e-скрининга я уже знаю главное: рост ${D.height} см, вес ${D.weight} кг, ИМТ <span class="hl">${decL(D.bmi)}</span>. ` + (!maCil() ? 'Вы хотите удержать вес.' : `Вы хотите прийти к весу ${D.target} кг, то есть сбросить примерно ${ubytek()} кг.` +
+            (doZdrave() ? ` Программу мы рассчитываем до здорового веса, это примерно ${D.lose} кг. Окончательную цель вы уточните с врачом.` : ''))) },
   /* Otázka, kterou si lidi stejně kladou od první věty. Nabídnout ji až
      mezi dotazy na konci znamená nechat je půl hodiny přemýšlet nad něčím
      jiným než nad terapií. Odpověď je tatáž jako v dotazech; kdo si ji
@@ -1392,7 +1416,7 @@ how: [
       : 'Объясню с самого начала и понятно. Это несложно, просто об этом часто рассказывают неправильно.') },
   { t: bi('Vaše tělo po každém jídle vyplavuje <b>střevní hormony</b>, které mozku oznámí, že je najedeno. U části lidí ten signál funguje slabě, proto mají hlad i chvíli po jídle. Léky jako <b>Wegovy</b> (účinná látka semaglutid, působí na receptory GLP-1) nebo <b>Mounjaro</b> (účinná látka tirzepatid, působí na GLP-1 a současně na GIP) tyhle hormony napodobují.',
           'After every meal your body releases <b>gut hormones</b> that tell the brain it has eaten. In some people that signal works weakly, which is why they are hungry again shortly after a meal. Medicines such as <b>Wegovy</b> (the active substance is semaglutide, acting on GLP-1 receptors) or <b>Mounjaro</b> (the active substance is tirzepatide, acting on GLP-1 and GIP at the same time) imitate those hormones.',
-          'После каждого приёма пищи организм выделяет <b>гормоны кишечника</b>, которые сообщают мозгу, что вы поели. У части людей этот сигнал слабый, поэтому они чувствуют голод вскоре после еды. Такие препараты, как <b>Wegovy</b> (действующее вещество семаглутид, действует на рецепторы GLP-1) или <b>Mounjaro</b> (действующее вещество тирзепатид, действует одновременно на GLP-1 и GIP), имитируют эти гормоны.') },
+          'После каждого приёма пищи организм выделяет <b>гормоны кишечника</b>, которые сообщают мозгу, что вы поели. У части людей этот сигнал слабый, поэтому они чувствуют голод вскоре после еды. Такие препараты, как <b>Вегови</b> (действующее вещество семаглутид, действует на рецепторы GLP-1) или <b>Мунджаро</b> (действующее вещество тирзепатид, действует одновременно на GLP-1 и GIP), имитируют эти гормоны.') },
   { t: bi('Působí třemi způsoby najednou:', 'They work in three ways at once:', 'Они действуют сразу тремя способами:'),
     card: bi(() => `<div class="cards">
       <div class="card"><b>Vypínají pocit hladu v mozku</b><span>Působí na centra, která řídí chuť k jídlu. Výrazně snižují hlad, potlačují chutě na sladké a tučné a odstraňují takzvaný food noise, tedy neustálé přemýšlení o jídle.</span></div>
@@ -1412,7 +1436,7 @@ how: [
      u porovnání preparátů a dvakrát po sobě by zněla jako přemlouvání. */
   { t: bi('Tyhle tři mechanismy mají oba léky společné. U <b>Mounjara</b> se k nim díky receptoru GIP přidává ještě čtvrtý rozměr: přímější vliv na zpracování tuků a souhra obou hormonů, kvůli které bývá výsledek o kousek vyšší. Za chvíli si ty dva preparáty porovnáme.',
           'Both medicines share those three mechanisms. With <b>Mounjaro</b> the GIP receptor adds a fourth dimension: a more direct effect on how fats are processed, and the interplay of the two hormones, which tends to make the result somewhat higher. We will compare the two medicines in a moment.',
-          'Эти три механизма у обоих препаратов общие. У <b>Mounjaro</b> благодаря рецептору GIP добавляется ещё четвёртый: более прямое влияние на обмен жиров и совместное действие двух гормонов, из-за которого результат обычно немного выше. Скоро мы сравним эти два препарата.') },
+          'Эти три механизма у обоих препаратов общие. У <b>Мунджаро</b> благодаря рецептору GIP добавляется ещё четвёртый: более прямое влияние на обмен жиров и совместное действие двух гормонов, из-за которого результат обычно немного выше. Скоро мы сравним эти два препарата.') },
   { t: bi(() => `A teď to nejdůležitější, co Vám málokdo řekne: <b>lék sám o sobě tuky nepálí a váhu neredukuje.</b> Nedělá za Vás práci. Co dělá je, že ve Vašem těle vytváří prostředí, ve kterém redukce <i>může</i> proběhnout: ztiší hlad, srovná cukr a umožní Vám jíst míň, aniž byste trpěl${ova()} hlady. O samotné spalování tuku se pak postará tělo.<span class="note">Léky jsou vázané na lékařský předpis a terapii vede lékař.</span>`,
           'And now the most important thing, which few people will tell you: <b>the medicine does not burn fat or reduce weight on its own.</b> It does not do the work for you. What it does is create conditions in your body in which reduction <i>can</i> happen: it quiets the hunger, settles blood sugar and lets you eat less without going hungry. The burning of the fat itself is then down to your body.<span class="note">These medicines are available on prescription only and the therapy is led by a doctor.</span>',
           'А теперь самое важное, о чём мало кто скажет: <b>сам по себе препарат не сжигает жир и не снижает вес.</b> Он не сделает работу за вас. Он создаёт в организме условия, при которых снижение веса <i>может</i> произойти: приглушает голод, стабилизирует уровень сахара и позволяет есть меньше, не мучаясь от голода. А само сжигание жира берёт на себя организм.<span class="note">Препараты отпускаются только по рецепту, терапию ведёт врач.</span>') },
@@ -1424,7 +1448,7 @@ how: [
           'И ещё одно, из-за чего это не очередная диета. Любая диета держится на <b>дефиците калорий</b>, и именно он даётся труднее всего: дефицит ощущается как голод, а голод невозможно долго подавлять силой воли. Поэтому диеты и не работают.') },
   { t: bi(() => `S Wegovy nebo Mounjarem je kalorický deficit najednou ta nejjednodušší část, přijde skoro ${sam()}, protože hlad zmizí. Objeví se ale opačný problém, se kterým nikdo nepočítá: <b>dojíst</b>. Hlavně bílkoviny, ať tělo nesahá po svalech. K tomu se ještě dostaneme.`,
           'With Wegovy or Mounjaro the calorie deficit is suddenly the easiest part; it comes almost by itself, because the hunger is gone. But the opposite problem appears, the one nobody expects: <b>eating enough</b>. Protein above all, so that the body does not reach for muscle. We will come to that as well.',
-          'С Wegovy или Mounjaro дефицит калорий вдруг становится самой лёгкой частью: он возникает почти сам собой, потому что голод уходит. Но появляется обратная проблема, о которой заранее никто не думает: <b>съедать достаточно</b>. Прежде всего белка, чтобы организм не расходовал мышцы. К этому мы ещё вернёмся.') },
+          'С Вегови или Мунджаро дефицит калорий вдруг становится самой лёгкой частью: он возникает почти сам собой, потому что голод уходит. Но появляется обратная проблема, о которой заранее никто не думает: <b>съедать достаточно</b>. Прежде всего белка, чтобы организм не расходовал мышцы. К этому мы ещё вернёмся.') },
   { chips: [{ label: bi('Rozumím, pokračujme', 'I understand, let us carry on', 'Понятно, продолжим'), go: 'drug', primary: true }, { label: bi('Mají tyhle léky vedlejší účinky?', 'Do these medicines have side effects?', 'Есть ли у этих препаратов побочные эффекты?'), faq: 'side' }] }
 ],
 
@@ -1432,21 +1456,21 @@ how: [
 drug: [
   { t: bi('Obvykle se mě klienti ptají i na rozdíl mezi těmi dvěma léky. A ten je jednoduchý. <b>Wegovy</b> působí na jeden hormonální receptor (GLP-1). <b>Mounjaro</b> působí současně na dva (GLP-1 a GIP).',
           'Clients usually ask me about the difference between the two medicines as well. And it is a simple one. <b>Wegovy</b> acts on one hormone receptor (GLP-1). <b>Mounjaro</b> acts on two at the same time (GLP-1 and GIP).',
-          'Клиенты обычно спрашивают меня и о разнице между этими двумя препаратами. Она простая. <b>Wegovy</b> действует на один гормональный рецептор (GLP-1). <b>Mounjaro</b> действует сразу на два (GLP-1 и GIP).') },
+          'Клиенты обычно спрашивают меня и о разнице между этими двумя препаратами. Она простая. <b>Вегови</b> действует на один гормональный рецептор (GLP-1). <b>Мунджаро</b> действует сразу на два (GLP-1 и GIP).') },
   { t: bi('V klinických studiích dosáhlo Wegovy průměrného úbytku váhy kolem <b>15 %</b> počáteční hmotnosti, u Mounjara se díky duálnímu mechanismu dosahovalo zhruba <b>20 %</b>. Výsledky jsou samozřejmě individuální.',
           'In clinical trials Wegovy reached an average weight loss of around <b>15 %</b> of starting weight; with Mounjaro, thanks to the dual mechanism, around <b>20 %</b> was reached. Results are of course individual.',
-          'В клинических исследованиях среднее снижение веса с Wegovy составило около <b>15 %</b> исходной массы тела, а с Mounjaro благодаря двойному механизму примерно <b>20 %</b>. Результаты, разумеется, индивидуальны.') },
+          'В клинических исследованиях среднее снижение веса с Вегови составило около <b>15 %</b> исходной массы тела, а с Мунджаро благодаря двойному механизму примерно <b>20 %</b>. Результаты, разумеется, индивидуальны.') },
   /* Zdůvodnění skládá server. Anglicky ho posílá v `drugWhyEn`; dokud
      nedorazí, řekne se jen to, co vychází, bez důvodu. */
-  { t: bi(() => `Podle Vašich odpovědí Vám dle našich zkušeností vychází <span class="hl">${esc(D.drug)}</span>, ${esc(D.drugWhy)}.`,
+  { t: bi(() => `Podle Vašich odpovědí Vám dle našich zkušeností vychází <span class="hl">${esc(lek())}</span>, ${esc(D.drugWhy)}.`,
           () => {
             const proc = srv('drugWhy');
-            return `From your answers and our experience, what comes out for you is <span class="hl">${esc(D.drug)}</span>` +
+            return `From your answers and our experience, what comes out for you is <span class="hl">${esc(lek())}</span>` +
               (proc ? `, ${esc(proc)}.` : '.');
           },
           () => {
             const proc = srv('drugWhy');
-            return `Судя по вашим ответам и нашему опыту, вам, скорее всего, подойдёт <span class="hl">${esc(D.drug)}</span>.` +
+            return `Судя по вашим ответам и нашему опыту, вам, скорее всего, подойдёт <span class="hl">${esc(lek())}</span>.` +
               (proc ? ` ${esc(proc)}` : '');
           }) },
   { t: bi('Konečné slovo má ale vždycky lékař. Může doporučení změnit podle krevních testů a podle toho, co u Vás uvidí při vyšetření. Já Vám jenom říkám, co vychází z dotazníku, ne co Vám bude předepsáno.',
@@ -1466,9 +1490,9 @@ pmos: [
   { t: bi('Tohle chci, abyste slyšela jako první: pokud u Vás dřív hubnutí nefungovalo, <b>nebyla to slabá vůle.</b> U PMOS stojí za váhou nejčastěji <b>inzulinová rezistence</b>: tělo musí na stejnou práci vyplavit víc inzulinu, a vysoký inzulin brání tělu sahat do zásob. Proto u PMOS běžné diety selhávají výrazně častěji než u ostatních, i když se jich člověk drží do písmene.',
           'This is what I want you to hear first: if losing weight has not worked for you before, <b>that was not weak willpower.</b> With PCOS the weight is most often driven by <b>insulin resistance</b>: the body has to release more insulin for the same work, and high insulin keeps it from drawing on its reserves. That is why ordinary diets fail considerably more often with PCOS than with anyone else, even when they are followed to the letter.',
           'Хочу, чтобы вы услышали это первым делом: если раньше похудеть не получалось, <b>дело было не в слабой воле.</b> При СПКЯ за лишним весом чаще всего стоит <b>инсулинорезистентность</b>: для той же работы организму приходится выделять больше инсулина, а высокий инсулин мешает ему расходовать запасы. Поэтому при СПКЯ обычные диеты не дают результата заметно чаще, чем у других, даже если соблюдать их неукоснительно.') },
-  { t: bi(() => `A právě tady má terapie u PMOS smysl navíc: nejde jen o kila, ale o to <b>srovnat práci těla s inzulinem</b>. Proto Vám z e-screeningu vyšel <span class="hl">${esc(D.drug)}</span>: ze dvou preparátů působí na inzulinovou rezistenci nejsilněji, protože míří na dva receptory místo jednoho.`,
-          () => `And this is exactly where the therapy makes added sense with PCOS: it is not only about the kilos, but about <b>settling how the body works with insulin</b>. That is why the e-screening came out as <span class="hl">${esc(D.drug)}</span> for you: of the two medicines it acts most strongly on insulin resistance, because it targets two receptors instead of one.`,
-          () => `И именно здесь терапия при СПКЯ имеет дополнительный смысл: дело не только в килограммах, но и в том, чтобы <b>наладить работу организма с инсулином</b>. Поэтому по результатам e-скрининга вам подошёл <span class="hl">${esc(D.drug)}</span>: из двух препаратов он сильнее действует на инсулинорезистентность, потому что нацелен на два рецептора вместо одного.`) },
+  { t: bi(() => `A právě tady má terapie u PMOS smysl navíc: nejde jen o kila, ale o to <b>srovnat práci těla s inzulinem</b>. Proto Vám z e-screeningu vyšel <span class="hl">${esc(lek())}</span>: ze dvou preparátů působí na inzulinovou rezistenci nejsilněji, protože míří na dva receptory místo jednoho.`,
+          () => `And this is exactly where the therapy makes added sense with PCOS: it is not only about the kilos, but about <b>settling how the body works with insulin</b>. That is why the e-screening came out as <span class="hl">${esc(lek())}</span> for you: of the two medicines it acts most strongly on insulin resistance, because it targets two receptors instead of one.`,
+          () => `И именно здесь терапия при СПКЯ имеет дополнительный смысл: дело не только в килограммах, но и в том, чтобы <b>наладить работу организма с инсулином</b>. Поэтому по результатам e-скрининга вам подошёл препарат <span class="hl">${esc(lek(' '))}</span>: из двух препаратов он сильнее действует на инсулинорезистентность, потому что нацелен на два рецептора вместо одного.`) },
   { t: bi('Co Vám k tomu můžu a nemůžu říct:', 'What I can and cannot tell you about it:', 'Что я могу и чего не могу вам об этом сказать:'),
     card: bi(() => `<div class="cards">
       <div class="card"><b>Váha a inzulin</b><span>To je to, na co terapie míří přímo a co u PMOS zabírá obvykle lépe než u kohokoli jiného.</span></div>
@@ -1555,16 +1579,16 @@ expect: [
       : `Что касается темпа снижения веса: мы рассчитываем на <span class="hl">2,5 кг в месяц</span>. Это оптимистичная оценка при хорошем режиме, а не среднее значение: кто-то сбрасывает за месяц три килограмма, кто-то четыре, а кто-то один или два. Быстрее всего вес обычно уходит с четвёртого по девятый месяц, в начале и в конце медленнее. Это нормально и не означает, что что-то перестало работать.`),
     card: bi(() => `<div class="plan">
       <div class="kv"><span>Očekávané tempo</span><b>${D.bmi && D.bmi < 25 ? '1' : '2,5'} kg / měsíc</b></div>
-      <div class="kv"><span>Váš cílový úbytek</span><b>≈ ${D.lose} kg</b></div>
+      <div class="kv"><span>Úbytek, se kterým program počítá</span><b>≈ ${D.lose} kg</b></div>
       <div class="kv"><span>Odhadovaná délka</span><b>${delka()} ${mesice(delka())}</b></div>
     </div>`, () => `<div class="plan">
       <div class="kv"><span>Expected rate</span><b>${D.bmi && D.bmi < 25 ? '1' : '2.5'} kg / month</b></div>
-      <div class="kv"><span>Your target loss</span><b>≈ ${D.lose} kg</b></div>
+      <div class="kv"><span>Loss the programme is based on</span><b>≈ ${D.lose} kg</b></div>
       <div class="kv"><span>Estimated length</span><b>${delka()} ${mesice(delka())}</b></div>
     </div>`,
     () => `<div class="plan">
       <div class="kv"><span>Ожидаемый темп</span><b>${D.bmi && D.bmi < 25 ? '1' : '2,5'} кг / месяц</b></div>
-      <div class="kv"><span>Ваша цель по снижению</span><b>≈ ${D.lose} кг</b></div>
+      <div class="kv"><span>Снижение веса, на которое рассчитана программа</span><b>≈ ${D.lose} кг</b></div>
       <div class="kv"><span>Расчётная длительность</span><b>${delka()} ${mesice(delka())}</b></div>
     </div>`) },
   { t: bi('A ještě jedna věc, která zní nelogicky, ale je zásadní: <b>vždycky doporučujeme pomalejší redukci než drastickou a rychlou.</b> U rychlého hubnutí hrozí povislá kůže a výrazně vyšší riziko jo-jo efektu. Pomaleji znamená trvaleji.',
@@ -1722,16 +1746,16 @@ pharmacy: [
   { t: bi(() => {
       const b = (D.drugPacks || []).filter(x => x && x.dose);
       if (!b.length || (S.variant && S.variant.drugIncluded)) return '';
-      return `Ať víte, s čím počítat. Takhle vychází ${esc(D.drug || 'léčivo')} v lékárně na začátku terapie, jedno balení je jeden měsíc:`;
+      return `Ať víte, s čím počítat. Takhle vychází ${esc(lek('léčivo'))} v lékárně na začátku terapie, jedno balení je jeden měsíc:`;
     }, () => {
       const b = (D.drugPacks || []).filter(x => x && x.dose);
       if (!b.length || (S.variant && S.variant.drugIncluded)) return '';
-      return `So that you know what to expect. This is what ${esc(D.drug || 'the medicine')} costs at the pharmacy at the start of therapy; one pack is one month:`;
+      return `So that you know what to expect. This is what ${esc(lek('the medicine'))} costs at the pharmacy at the start of therapy; one pack is one month:`;
     },
     () => {
       const b = (D.drugPacks || []).filter(x => x && x.dose);
       if (!b.length || (S.variant && S.variant.drugIncluded)) return '';
-      return `Чтобы вы знали, на что рассчитывать. Вот сколько ${esc(D.drug || 'препарат')} стоит в аптеке в начале терапии, одна упаковка рассчитана на один месяц:`;
+      return `Чтобы вы знали, на что рассчитывать. Вот сколько ${esc(lek())} стоит в аптеке в начале терапии, одна упаковка рассчитана на один месяц:`;
     }),
     card: bi(() => {
       const b = (D.drugPacks || []).filter(x => x && x.dose);
@@ -1921,7 +1945,7 @@ faq: [
       { label: bi('Budu ty léky muset brát doživotně?', 'Will I have to take the medicine for life?', 'Придётся ли принимать препарат всю жизнь?'), faq: 'lifelong' },
       { label: bi('Jak rychle budu hubnout?', 'How fast will I lose weight?', 'Как быстро я буду худеть?'), faq: 'speed' },
       { label: bi('Jak se lék podává? Bolí to?', 'How is the medicine given? Does it hurt?', 'Как вводится препарат? Это больно?'), faq: 'needle' },
-      { label: bi('Jaký je rozdíl mezi Mounjaro a Wegovy?', 'What is the difference between Mounjaro and Wegovy?', 'Чем отличаются Mounjaro и Wegovy?'), faq: 'diff' },
+      { label: bi('Jaký je rozdíl mezi Mounjaro a Wegovy?', 'What is the difference between Mounjaro and Wegovy?', 'Чем отличаются Мунджаро и Вегови?'), faq: 'diff' },
       { label: bi('Můžu program kdykoli ukončit?', 'Can I end the programme at any time?', 'Можно ли завершить программу в любой момент?'), faq: 'quit' },
       { label: bi('Hradí to pojišťovna?', 'Is it covered by health insurance?', 'Покрывает ли это страховка?'), faq: 'insurance' },
       { label: bi('Musím k tomu držet dietu?', 'Do I have to follow a diet as well?', 'Нужно ли при этом соблюдать диету?'), faq: 'diet' },
@@ -2104,7 +2128,7 @@ blocked: [
           'Лучше всего сейчас обсудить это с вашим лечащим врачом, который вас знает. Если он порекомендует терапию, напишите нам, и мы вернёмся к этому вместе.'), cls: 'stop' },
   { t: bi(() => `Kdybyste se chtěl${ova()} na cokoli zeptat, napište na ${esc(CFG.email)} nebo zavolejte na ${esc(CFG.phone)}.`,
           () => `If you would like to ask anything, write to ${esc(CFG.email)} or call ${esc(CFG.phone)}.`,
-          () => `Если захотите о чём-то спросить, напишите на ${esc(CFG.email)} или позвоните: ${esc(CFG.phone)}.`), final: true, cls: 'stop' }
+          () => `Если захотите о чём-то спросить, напишите на ${esc(CFG.email)}.`), final: true, cls: 'stop' }
 ]
 };
 
@@ -2299,7 +2323,7 @@ const PLAN_KARTY = {
     [bi('Léčivo v ceně programu', 'The medicine included in the programme price', 'Препарат входит в цену программы'),
      bi('Objednáme ho s předstihem a čeká na Vás v lékárně BENU, Chlumčanského 497/5, Praha 8, v přízemí budovy Bulovka Medical and Business Centre, kde sídlí i Aeternum Clinic, dokud si ho osobně nevyzvednete. V lékárně už nic neplatíte. V ceně je léčivo v síle 2,5 až 5 mg. Vyšší dávky nabízíme od vstupního BMI 30. Když je lékař nasadí, změní se i cena programu: u Mounjara stojí program od 7,5 mg 17 970 Kč měsíčně a výš podle pásma BMI. Celá tabulka je v ceníku a vždycky Vám to řekneme, než se dávka zvedne.',
         'We order it in advance and it waits for you at the BENU pharmacy, Chlumčanského 497/5, Prague 8, on the ground floor of the Bulovka Medical and Business Centre, where Aeternum Clinic is based, until you collect it in person. You pay nothing further at the pharmacy. The price covers the medicine in strengths of 2.5 to 5 mg. Higher doses are offered from a starting BMI of 30. If the doctor puts you on one, the programme price changes too: with Mounjaro the programme from 7.5 mg costs CZK 17,970 a month, and more according to the BMI band. The full table is in the price list and we always tell you before the dose goes up.',
-        'Мы заказываем его заранее, и он ждёт вас в аптеке BENU, Chlumčanského 497/5, Praha 8, на первом этаже здания Bulovka Medical and Business Centre, где находится и Aeternum Clinic, пока вы не заберёте его лично. В аптеке вы уже ничего не платите. В цену входит препарат в начальных дозах. Более высокие дозы мы предлагаем при исходном ИМТ от 30. Если врач их назначит, изменится и цена программы: с Mounjaro она составит от 17 970 Kč в месяц в зависимости от диапазона ИМТ. Полная таблица есть в прейскуранте, и мы всегда скажем вам об этом до повышения дозы.')],
+        'Мы заказываем его заранее, и он ждёт вас в аптеке BENU, Chlumčanského 497/5, Praha 8, на первом этаже здания Bulovka Medical and Business Centre, где находится и Aeternum Clinic, пока вы не заберёте его лично. В аптеке вы уже ничего не платите. В цену входит препарат в начальных дозах. Более высокие дозы мы предлагаем при исходном ИМТ от 30. Если врач их назначит, изменится и цена программы: с Мунджаро она составит от 17 970 Kč в месяц в зависимости от диапазона ИМТ. Полная таблица есть в прейскуранте, и мы всегда скажем вам об этом до повышения дозы.')],
     [bi('Lékař každé tři měsíce', 'The doctor every three months', 'Осмотр у врача каждые три месяца'),
      bi('Čtyřicet minut, osobně na klinice v Praze nebo online. Když všechno probíhá dobře, dá se kontrola po domluvě posunout.',
         'Forty minutes, in person at the clinic in Prague or online. If everything is going well, the check-up can be moved by arrangement.',
@@ -2358,7 +2382,7 @@ const FAQ = {
             'Это зависит от исходного веса, дозы и реакции организма, поэтому конкретной цифры я не обещаю. В целом здоровый темп постепенный, а первые недели скорее уходят на привыкание, чем на снижение веса. Более точную оценку даст врач, когда увидит анализы крови и состав тела.'),
   diff: bi('Oba léky působí na stejném principu, Mounjaro ale cílí ještě na druhý receptor navíc, takže u části lidí bývá účinek silnější. Neznamená to, že je automaticky lepší. Co bude vhodné pro Vás, rozhodne lékař podle vyšetření a Vašich výsledků.',
            'Both medicines work on the same principle, but Mounjaro targets a second receptor as well, so in some people the effect is stronger. That does not make it automatically better. What is suitable for you is decided by the doctor on the basis of the examination and your results.',
-           'Оба препарата работают по одному принципу, но Mounjaro действует ещё и на второй рецептор, поэтому у части людей эффект сильнее. Это не значит, что он автоматически лучше. Что подойдёт вам, решит врач по осмотру и вашим результатам.'),
+           'Оба препарата работают по одному принципу, но Мунджаро действует ещё и на второй рецептор, поэтому у части людей эффект сильнее. Это не значит, что он автоматически лучше. Что подойдёт вам, решит врач по осмотру и вашим результатам.'),
   /* Marcelovo znění ze scénáře, srovnané do věty. Podstatné je přirovnání
      k jehle z odběru: tu klient zná a bojí se právě jí. */
   needle: bi('Bát se toho nemusíte, aplikace je prakticky bezbolestná. Podává se podkožně jednou týdně, perem s velmi tenkou jehlou, do břicha, stehna nebo paže. Není to ta velká jehla, kterou znáte z odběru krve: tahle je kratší i tenčí a většina lidí popisuje, že to prakticky necítí. Pero je navržené tak, aby to zvládl kdokoli: jehlu ani nevidíte, přiložíte a zmáčknete. Aplikaci si uděláte doma a při zahájení programu Vám ji ukážeme a projdeme s Vámi, dokud si nebudete jistí.',
@@ -2439,7 +2463,7 @@ const FAQ = {
      takže se napíše po částech jako replika člověka. */
   human: bi(() => `Ne, nejsem. Jsem Marcel AI, digitální dvojče konzultanta Marcela, který tyhle vstupní konzultace na klinice reálně vede. Vyškolil mě on sám podle svých skutečných zkušeností a konzultací s klienty, takže Vás celým procesem umím provést stejně dobře jako on a můžete se mě ptát na všechno.\n\nA když na něco neodpovím, neznamená to, že odpověď neznám. Spíš na některé věci odpovídat nesmím, protože by to byla lékařská rada, a tu z pozice konzultanta dávat nemohu. Takže narovinu: rozhodnout o vhodnosti terapie a určit dávku nemůžu já, to dělá lékař.\n\nA kdybyste si radši popovídal${ova()} s Marcelem naživo, zavolejte na ${esc(CFG.phone)} a termín si společně domluvíme. \uD83D\uDE42`,
     () => `No, I am not. I am Marcel AI, the digital twin of Marcel, the consultant who actually leads these initial consultations at the clinic. He trained me himself on his real experience and his consultations with clients, so I can take you through the whole process as well as he does, and you can ask me about anything.\n\nAnd if I do not answer something, it does not mean I do not know the answer. It is more that there are things I am not allowed to answer, because it would be medical advice, and as a consultant I cannot give that. So, plainly: deciding whether the therapy is suitable and setting the dose is not for me, that is the doctor.\n\nAnd if you would rather talk to Marcel in person, call ${esc(CFG.phone)} and we will arrange a time together. \uD83D\uDE42`,
-    () => `Нет. Я Marcel AI, цифровой двойник консультанта по имени Marcel, который действительно проводит эти вводные консультации в клинике. Он сам обучил меня на своём реальном опыте и консультациях с клиентами, поэтому я могу провести вас через весь процесс так же хорошо, как он, и спрашивать меня можно обо всём.\n\nА если я на что-то не отвечу, это не значит, что я не знаю ответа. Просто на некоторые вопросы мне отвечать нельзя, потому что это была бы медицинская рекомендация, а давать её в роли консультанта я не могу. Говорю прямо: решать, подходит ли вам терапия, и назначать дозу могу не я, это делает врач.\n\nА если вам хочется поговорить с Marcel лично, позвоните: ${esc(CFG.phone)}, и мы вместе договоримся о времени. \uD83D\uDE42`),
+    () => `Нет. Я Marcel AI, цифровой двойник консультанта по имени Marcel, который действительно проводит эти вводные консультации в клинике. Он сам обучил меня на своём реальном опыте и консультациях с клиентами, поэтому я могу провести вас через весь процесс так же хорошо, как он, и спрашивать меня можно обо всём.\n\nА если я на что-то не отвечу, это не значит, что я не знаю ответа. Просто на некоторые вопросы мне отвечать нельзя, потому что это была бы медицинская рекомендация, а давать её в роли консультанта я не могу. Говорю прямо: решать, подходит ли вам терапия, и назначать дозу могу не я, это делает врач.\n\nНаш координатор говорит только по-чешски и по-английски, поэтому на русском языке вводную консультацию веду я. Она полноценно заменяет настоящую, так что спрашивайте обо всём, что вас интересует. \uD83D\uDE42`),
   tablets: bi(() => `U téhle skupiny léčiv zatím ne, podávají se výhradně podkožní injekcí perem, jednou týdně, a platí to pro oba přípravky, se kterými pracujeme. Chápu, proč se ptáte, a řeknu rovnou to podstatné: většina lidí, kteří se jehly předem báli, po první aplikaci říká, že to prakticky necítili. Jehla je kratší a tenčí než při odběru krve a z pera ji ani nevidíte. První aplikaci s Vámi projdeme při zahájení programu. A až se tabletová forma na trhu objeví (což čekáme) a lékař ji bude považovat za vhodnou, dáme Vám vědět.`,
     'With this group of medicines, not yet. They are given exclusively as an injection under the skin with a pen, once a week, and that holds for both of the products we work with. I understand why you ask, and let me say the important part straight away: most people who were afraid of the needle beforehand say after the first injection that they barely felt it. The needle is shorter and finer than the one used for a blood draw, and you do not even see it on the pen. We go through the first injection with you when the programme starts. And once a tablet form appears on the market, which we do expect, and the doctor considers it suitable, we will let you know.',
     'У этой группы препаратов пока нет: их вводят только под кожу с помощью шприц-ручки, раз в неделю, и это касается обоих препаратов, с которыми мы работаем. Понимаю, почему вы спрашиваете, и сразу скажу главное: большинство людей, которые заранее боялись иглы, после первого укола говорят, что почти ничего не почувствовали. Игла короче и тоньше, чем при заборе крови, и вы её даже не видите. С первым уколом мы вам поможем в начале программы. А когда на рынке появится форма в таблетках (мы этого ждём) и врач сочтёт её подходящей, мы вам сообщим.'),
@@ -3100,7 +3124,7 @@ async function pickSlot(isoUtc) {
                     'Это время только что заняли. Выберите, пожалуйста, другое.' ],
       too_many:   [ 'Další rezervaci teď založit nemůžu. Pokud už máte termín, který čeká na platbu, dokončete prosím ten, nebo nám zavolejte na ' + CFG.phone + '.',
                     'I cannot open another booking right now. If you already have an appointment waiting for payment, please finish that one, or call us on ' + CFG.phone + '.',
-                    'Сейчас я не могу оформить ещё одну запись. Если у вас уже есть запись, которая ждёт оплаты, завершите, пожалуйста, её или позвоните нам: ' + CFG.phone + '.' ],
+                    'Сейчас я не могу оформить ещё одну запись. Если у вас уже есть запись, которая ждёт оплаты, завершите, пожалуйста, её или напишите нам на info@aeternumclinic.cz.' ],
       slot_past:  [ 'Na tenhle termín už je pozdě. Vyberte si prosím jiný.',
                     'That appointment is too soon for us now. Please choose another one.',
                     'На это время записаться уже нельзя. Выберите, пожалуйста, другое.' ],
@@ -3115,12 +3139,12 @@ async function pickSlot(isoUtc) {
                     'Мне ещё нужен ваш адрес, без него лаборатория не оформит направление. Укажите его, пожалуйста, здесь и выберите время ещё раз.' ],
       contra_block: [ 'Tohle za mě rozhodnout nemůžu, podle Vašich odpovědí to musí posoudit lékař. Zavolejte nám prosím na ' + CFG.phone + '.',
                       'This is not mine to decide; by your answers the doctor has to assess it. Please call us on ' + CFG.phone + '.',
-                    'Это решаю не я: судя по вашим ответам, случай должен оценить врач. Позвоните нам, пожалуйста: ' + CFG.phone + '.' ]
+                    'Это решаю не я: судя по вашим ответам, случай должен оценить врач. Напишите нам, пожалуйста, на info@aeternumclinic.cz.' ]
     };
     const h = hlasky[chyba];
     bubble(h ? esc(EN() ? h[1] : RU() ? h[2] : h[0])
       : (EN() ? 'I was not able to hold the appointment. Please try once more, or call us on ' + esc(CFG.phone) + '.'
-              : RU() ? 'Мне не удалось закрепить это время. Попробуйте, пожалуйста, ещё раз или позвоните нам: ' + esc(CFG.phone) + '.'
+              : RU() ? 'Мне не удалось закрепить это время. Попробуйте, пожалуйста, ещё раз или напишите нам на info@aeternumclinic.cz.'
               : 'Termín se mi nepodařilo zabrat. Zkuste to prosím ještě jednou, nebo nám zavolejte na ' + esc(CFG.phone) + '.'));
     /* Chyba v údajích pro laboratoř se nedá spravit výběrem jiného termínu.
        Formulář se proto ukáže znovu rovnou tady: posílat klienta „o krok zpět“
@@ -3649,15 +3673,15 @@ const HIST_ZNAKU = 50000;
       `You can call right now, during the consultation; if we are at the desk, we will attend to you.`
     : RU()
     ? `Консультация доступна вам ещё ${hodin(D && D.hoursLeft || CFG.advisorHours || 72)}, так что время есть: ` +
-      `напишите на ${esc(CFG.email)} (обычно мы отвечаем в течение 24 часов) или сразу позвоните: ${esc(CFG.phone)}, так быстрее. ` +
-      `Позвонить можно прямо сейчас, во время консультации; если мы на месте, сразу займёмся вашим вопросом.`
+      `напишите на ${esc(CFG.email)}, обычно мы отвечаем в течение 24 часов. ` +
+      `По телефону ${esc(CFG.phone)} мы говорим по-чешски и по-английски.`
     : `Konzultace Vám běží ještě ${hodin(D && D.hoursLeft || CFG.advisorHours || 72)}, takže na to máte čas: ` +
       `napište na ${esc(CFG.email)} (obvykle odpovídáme do 24 hodin), nebo rovnou zavolejte na ${esc(CFG.phone)}, to je rychlejší. ` +
       `Zavolat můžete klidně hned teď, během konzultace; když budeme na příjmu, budeme se Vám věnovat.`;
   const kontaktKratce = () => EN()
     ? `call ${esc(CFG.phone)}; the phone tends to be quickest and you can call during the consultation too.`
     : RU()
-    ? `позвоните: ${esc(CFG.phone)}, по телефону обычно быстрее всего, и звонить можно даже сейчас, во время консультации.`
+    ? `позвоните: ${esc(CFG.phone)}. По телефону мы говорим по-чешски и по-английски.`
     : `zavolejte na ${esc(CFG.phone)}, telefonem to bývá nejrychlejší a volat můžete i teď během konzultace.`;
   try {
     if (CFG.apiUrl && S.id && !DEMO_MODE) { await api('question', { id: S.id, text }, 15000); sent = true; }
@@ -3872,11 +3896,12 @@ function offPanel() {
       `<div class="paynote">If you have paid for a consultation with me, get in touch at ` +
       `${esc(CFG.email)} or on ${esc(CFG.phone)} and we will sort it out.</div>`
     : RU()
-    ? 'Ждать из-за этого не нужно. Вводную консультацию с вами проведёт и <b>живой координатор лечения</b>, ' +
-      'а если вам уже всё ясно, можно сразу перейти к <b>первичному скринингу</b>.' +
-      `<a class="pay" href="${esc(url)}">Выбрать время консультации</a>` +
-      `<div class="paynote">Если вы уже оплатили консультацию со мной, напишите на ` +
-      `${esc(CFG.email)} или позвоните: ${esc(CFG.phone)}, и мы всё решим.</div>`
+    /* Rusky jen Marcel AI: koordinátor mluví česky a anglicky a k lékaři se
+       chodí až po téhle konzultaci. */
+    ? 'Напишите нам, и мы сообщим, когда консультация снова будет доступна.' +
+      `<a class="pay" href="mailto:${esc(CFG.email)}">Написать нам</a>` +
+      `<div class="paynote">Если вы уже оплатили консультацию со мной, напишите на ` +
+      `${esc(CFG.email)}, и мы всё решим.</div>`
     : 'Nemusíte kvůli tomu čekat. Vstupní konzultaci s Vámi projde i <b>živý koordinátor péče</b>, ' +
       'a jestli už máte jasno, můžete rovnou na <b>vstupní screening</b>.' +
       `<a class="pay" href="${esc(url)}">Vybrat termín konzultace</a>` +
