@@ -662,6 +662,11 @@ const UI = {
   formaOsobne: bi('osobně v Praze', 'in person in Prague', 'лично в Праге'),
   minut: bi(n => n + ' minut', n => n + ' minutes', n => n + ' минут'),
   slotVic: bi('Chci pozdější termín', 'I would like a later appointment', 'Хочу более позднее время'),
+  /* Od 31. 12. 2026 si klient smí vzít i vyšetření už za 72 hodin, ale jen
+     když ví, že musí na odběr hned ráno. Zadání Marcela. */
+  slotDriv: bi('Chci dřívější termín', 'I would like an earlier appointment', 'Хочу более раннее время'),
+  slotDrivNote: bi('na odběr pak musíte hned ráno', 'you then have to go for the draw first thing in the morning',
+                   'тогда кровь нужно сдать сразу утром'),
   slotVicNote: bi('když na odběr nestíháte, vyberte si dál',
                   'if the blood draw is too tight, pick a later one',
                   'если не успеваете сдать кровь, выберите дату позже'),
@@ -1895,9 +1900,9 @@ screening: [
           'One important point: the <b>initial screening is not part of the treatment</b> and is paid before the therapy starts, today at the end of this conversation. It is the entry to an assessment, not the first payment for the programme.',
           'Важно: <b>первичный скрининг не является частью лечения</b> и оплачивается до начала терапии, сегодня в конце этого разговора. Вы платите за то, чтобы врач оценил, подходит ли вам терапия, это ещё не первый платёж за программу.'),
     dal: bi('Dobře, rozumím, můžeme dál', 'Right, I understand, we can go on', 'Хорошо, всё понятно, можем продолжать') },
-  { t: bi('Jak to proběhne: po úhradě vstupního screeningu Vám e-mailem přijde <b>žádanka na odběr krve</b>, a jsou dvě možnosti. Buď v e-mailu najdete <b>objednací kód</b> ve tvaru AEC-2026-XXXX; ten tisknout nemusíte, na recepci ho jen nahlásíte. Nebo Vám žádanka přijde jako <b>PDF v příloze</b>, a tu je potřeba vytisknout a vzít s sebou na odběr. Co z toho Vám přišlo, poznáte z toho e-mailu. Zajdete s tím na kterékoli odběrové pracoviště Synlabu a prokážete se občanským průkazem.',
-          'How it goes: once the initial screening is paid, a <b>lab request form for the blood draw</b> arrives by e-mail, and there are two possibilities. Either the e-mail carries a <b>booking code</b> in the form AEC-2026-XXXX; you need not print anything, you simply give the code at reception. Or the request form comes as a <b>PDF attachment</b>, and that one has to be printed and brought with you to the draw. The e-mail tells you which of the two you have. You take it to any Synlab collection point and show your ID.',
-          'Как это проходит: после оплаты первичного скрининга вам по электронной почте придёт <b>направление на анализы</b>, и есть два варианта. Либо в письме будет <b>код записи</b> вида AEC-2026-XXXX: печатать его не нужно, просто назовите его на стойке регистрации. Либо направление придёт <b>в приложении в формате PDF</b>, и его нужно распечатать и взять с собой на забор крови. Какой вариант у вас, будет видно из письма. С кодом или распечаткой приходите в любой пункт забора крови Synlab и возьмите с собой удостоверение личности.') },
+  { t: bi('Jak to proběhne: po úhradě vstupního screeningu Vám e-mailem přijde <b>žádanka na odběr krve</b>, a jsou dvě možnosti. Buď v e-mailu najdete <b>objednací kód</b> ve tvaru AEC-2026-XXXX; ten tisknout nemusíte, na recepci ho jen nahlásíte. Nebo Vám žádanka přijde jako <b>PDF v příloze</b>, a tu je potřeba vytisknout a vzít s sebou na odběr. Co z toho Vám přišlo, poznáte z toho e-mailu. Klinika ji posílá obvykle do 24 hodin od platby. Zajdete s tím na kterékoli odběrové pracoviště Synlabu a prokážete se občanským průkazem.',
+          'How it goes: once the initial screening is paid, a <b>lab request form for the blood draw</b> arrives by e-mail, and there are two possibilities. Either the e-mail carries a <b>booking code</b> in the form AEC-2026-XXXX; you need not print anything, you simply give the code at reception. Or the request form comes as a <b>PDF attachment</b>, and that one has to be printed and brought with you to the draw. The e-mail tells you which of the two you have. The clinic usually sends it within 24 hours of the payment. You take it to any Synlab collection point and show your ID.',
+          'Как это проходит: после оплаты первичного скрининга вам по электронной почте придёт <b>направление на анализы</b>, и есть два варианта. Либо в письме будет <b>код записи</b> вида AEC-2026-XXXX: печатать его не нужно, просто назовите его на стойке регистрации. Либо направление придёт <b>в приложении в формате PDF</b>, и его нужно распечатать и взять с собой на забор крови. Какой вариант у вас, будет видно из письма. Обычно клиника отправляет его в течение 24 часов после оплаты. С кодом или распечаткой приходите в любой пункт забора крови Synlab и возьмите с собой удостоверение личности.') },
   { t: bi('Výsledky posílá laboratoř rovnou nám, takže se o ně nemusíte starat. Lékař je bude mít při vyšetření k dispozici společně s Vaším vstupním dotazníkem.',
           'The laboratory sends the results straight to us, so you do not have to chase them. The doctor will have them at the examination, together with your initial questionnaire.',
           'Результаты лаборатория отправляет прямо нам, так что беспокоиться о них не нужно. На осмотре они будут у врача вместе с вашей первичной анкетой.') },
@@ -2432,7 +2437,7 @@ const FAQ = {
      takže se napíše po částech jako replika člověka. */
   human: bi(() => `Ne, nejsem. Jsem Marcel AI, digitální dvojče konzultanta Marcela, který tyhle vstupní konzultace na klinice reálně vede. Vyškolil mě on sám podle svých skutečných zkušeností a konzultací s klienty, takže Vás celým procesem umím provést stejně dobře jako on a můžete se mě ptát na všechno.\n\nA když na něco neodpovím, neznamená to, že odpověď neznám. Spíš na některé věci odpovídat nesmím, protože by to byla lékařská rada, a tu z pozice konzultanta dávat nemohu. Takže narovinu: rozhodnout o vhodnosti terapie a určit dávku nemůžu já, to dělá lékař.\n\nA kdybyste si radši popovídal${ova()} s Marcelem naživo, zavolejte na ${esc(CFG.phone)} a termín si společně domluvíme. \uD83D\uDE42`,
     () => `No, I am not. I am Marcel AI, the digital twin of Marcel, the consultant who actually leads these initial consultations at the clinic. He trained me himself on his real experience and his consultations with clients, so I can take you through the whole process as well as he does, and you can ask me about anything.\n\nAnd if I do not answer something, it does not mean I do not know the answer. It is more that there are things I am not allowed to answer, because it would be medical advice, and as a consultant I cannot give that. So, plainly: deciding whether the therapy is suitable and setting the dose is not for me, that is the doctor.\n\nAnd if you would rather talk to Marcel in person, call ${esc(CFG.phone)} and we will arrange a time together. \uD83D\uDE42`,
-    () => `Нет. Я Marcel AI, цифровой двойник консультанта по имени Marcel, который действительно проводит эти вводные консультации в клинике. Он сам обучил меня на своём реальном опыте и консультациях с клиентами, поэтому я могу провести вас через весь процесс так же хорошо, как он, и спрашивать меня можно обо всём.\n\nА если я на что-то не отвечу, это не значит, что я не знаю ответа. Просто на некоторые вопросы мне отвечать нельзя, потому что это была бы медицинская рекомендация, а давать её в роли консультанта я не могу. Говорю прямо: решать, подходит ли вам терапия, и назначать дозу могу не я, это делает врач.\n\nНаш координатор говорит только по-чешски и по-английски, поэтому на русском языке вводную консультацию веду я. Она полноценно заменяет настоящую, так что спрашивайте обо всём, что вас интересует. \uD83D\uDE42`),
+    () => `Нет. Я Marcel AI, цифровой двойник консультанта по имени Marcel, который действительно проводит эти вводные консультации в клинике. Он сам обучил меня на своём реальном опыте и консультациях с клиентами, поэтому я могу провести вас через весь процесс так же хорошо, как он, и спрашивать меня можно обо всём.\n\nА если я на что-то не отвечу, это не значит, что я не знаю ответа. Просто на некоторые вопросы мне отвечать нельзя, потому что это была бы медицинская рекомендация, а давать её в роли консультанта я не могу. Говорю прямо: решать, подходит ли вам терапия, и назначать дозу могу не я, это делает врач.\n\nОфициальными языками нашей клиники сейчас являются только чешский и английский. Мы работаем над тем, чтобы в течение 2027 года у нас появились и врач, и координатор, которые говорят по-русски. Поэтому на русском языке вводную консультацию веду я. Она полноценно заменяет настоящую, так что спрашивайте обо всём, что вас интересует. \uD83D\uDE42`),
   tablets: bi(() => `U téhle skupiny léčiv zatím ne, podávají se výhradně podkožní injekcí perem, jednou týdně, a platí to pro oba přípravky, se kterými pracujeme. Chápu, proč se ptáte, a řeknu rovnou to podstatné: většina lidí, kteří se jehly předem báli, po první aplikaci říká, že to prakticky necítili. Jehla je kratší a tenčí než při odběru krve a z pera ji ani nevidíte. První aplikaci s Vámi projdeme při zahájení programu. A až se tabletová forma na trhu objeví (což čekáme) a lékař ji bude považovat za vhodnou, dáme Vám vědět.`,
     'With this group of medicines, not yet. They are given exclusively as an injection under the skin with a pen, once a week, and that holds for both of the products we work with. I understand why you ask, and let me say the important part straight away: most people who were afraid of the needle beforehand say after the first injection that they barely felt it. The needle is shorter and finer than the one used for a blood draw, and you do not even see it on the pen. We go through the first injection with you when the programme starts. And once a tablet form appears on the market, which we do expect, and the doctor considers it suitable, we will let you know.',
     'У этой группы препаратов пока нет: их вводят только под кожу с помощью шприц-ручки, раз в неделю, и это касается обоих препаратов, с которыми мы работаем. Понимаю, почему вы спрашиваете, и сразу скажу главное: большинство людей, которые заранее боялись иглы, после первого укола говорят, что почти ничего не почувствовали. Игла короче и тоньше, чем при заборе крови, и вы её даже не видите. С первым уколом мы вам поможем в начале программы. А когда на рынке появится форма в таблетках (мы этого ждём) и врач сочтёт её подходящей, мы вам сообщим.'),
@@ -2837,6 +2842,8 @@ const slotTileHTML = d => '<span><span class="sd">' + slotDay(d) + ' ' + slotDat
   '</span></span><span class="st">' + slotTime(d) + '</span>';
 const slotMoreHTML = () => '<span class="sd">' + esc(U('slotVic')) + '</span>' +
   '<span class="sw">' + esc(U('slotVicNote')) + '</span>';
+const slotDrivHTML = () => '<span class="sd">' + esc(U('slotDriv')) + '</span>' +
+  '<span class="sw">' + esc(U('slotDrivNote')) + '</span>';
 /* Přepnutí jazyka uprostřed výběru termínu. Dlaždice se přepíšou na místě:
    vykreslit je znovu přes renderSlots() by znamenalo i druhou repliku, která
    už v přepisu je. */
@@ -2845,27 +2852,45 @@ function prelozitSloty() {
   if (!host) return;
   host.querySelectorAll('.slot').forEach(function (el) {
     if (el.dataset.more) { el.innerHTML = slotMoreHTML(); return; }
+    if (el.dataset.driv) { el.innerHTML = slotDrivHTML(); return; }
     if (el.dataset.iso) el.innerHTML = slotTileHTML(new Date(el.dataset.iso));
   });
 }
 
-/* Nejbližší termíny, přednostně do sedmi dnů: do té doby klient stihne odběr
-   a delší odstup znamená, že si to rozmyslí. Když do týdne nic volného není,
-   nabídneme nejbližší pozdější — poslat rozhodnutého člověka telefonovat je
-   to nejhorší, co se v tuhle chvíli dá udělat. */
-/* Mezi konzultací a vyšetřením musí klient stihnout odběr krve a laboratoř
-   potřebuje zhruba 48 hodin na výsledky. Nabízíme proto termíny nejdřív za
-   týden; dřívější existují, ale lékař by u nich seděl bez výsledků.
+/* Mezi konzultací a vyšetřením musí klient stihnout žádanku, odběr krve
+   a výsledky. Sami od sebe proto nabízíme termíny nejdřív za týden. Bližší,
+   od 72 hodin, pošle server taky a klient k nim má tlačítko „Chci dřívější
+   termín“: před výběrem mu Marcel řekne, že musí na odběr hned ráno. Hranici
+   72 hodin drží server (KINDS.exam.minHours), tady se nepočítá.
 
-   Dřív tohle filtrovalo obráceně — jen termíny DO týdne — takže „Chci jiný
-   termín" ukázalo přesně tytéž tři a vypadalo to jako zaseknuté tlačítko. */
+   Když od týdne dál nic volného není, nabídnou se rovnou ty bližší: poslat
+   rozhodnutého člověka telefonovat je to nejhorší, co se tu dá udělat. */
 const ODSTUP_DNI = 7;
+const jeBrzy = d => d.getTime() < Date.now() + ODSTUP_DNI * 86400000;
+const vsechnySloty = all => all.map(parseSlot).sort((a, b) => a - b);
 function nextSlots(all, limit) {
-  const dny = all.map(parseSlot).sort((a, b) => a - b);
-  const sOdstupem = dny.filter(d => d.getTime() >= Date.now() + ODSTUP_DNI * 86400000);
+  const dny = vsechnySloty(all);
+  const sOdstupem = dny.filter(d => !jeBrzy(d));
   return (sOdstupem.length ? sOdstupem : dny).slice(0, limit);
 }
+const brzkeSloty = all => vsechnySloty(all).filter(jeBrzy);
 
+/* Pravidla odběru pro toho, kdo chce termín dřív. Lhůta 1 až 2 pracovní dny je
+   z e-shopu Synlabu, 24 hodin je zkušenost, ne slib laboratoře. */
+const pravidlaBrzy = () => EN()
+  ? 'An earlier appointment is possible, the soonest one is 72 hours ahead. You need to know one thing, though: <b>you have to go for the blood draw first thing in the morning on the next working day</b> after the request form arrives. ' +
+    'The clinic usually sends it within 24 hours of the payment.<br><br>' +
+    'When you go for the draw in the morning from Monday to Thursday, routine results are often back within 24 hours. The laboratory does not guarantee that, it states 1 to 2 working days. After a Friday draw, count on the results only the following week. ' +
+    'At smaller branches come before the courier leaves, they will tell you the time there.<br><br>If you cannot go straight in the morning, choose a later appointment instead.'
+  : RU()
+  ? 'Более раннее время возможно, самое близкое через 72 часа. Но важно знать одно: <b>кровь нужно сдать утром в ближайший рабочий день</b>, как только придёт направление. ' +
+    'Клиника обычно присылает его в течение 24 часов после оплаты.<br><br>' +
+    'Если сдать кровь утром с понедельника по четверг, результаты обычных анализов часто готовы в течение 24 часов. Лаборатория этого не гарантирует, она указывает срок 1–2 рабочих дня. Если сдать кровь в пятницу, рассчитывайте на результаты только на следующей неделе. ' +
+    'В небольших пунктах приходите до отъезда курьера, время вам подскажут на месте.<br><br>Если вы не можете пойти сразу утром, выберите лучше более позднее время.'
+  : 'Dřívější termín jde, nejbližší je za 72 hodin. Musíte ale počítat s jednou věcí: <b>na odběr je potřeba jít hned nejbližší pracovní den ráno</b>, jakmile Vám přijde žádanka. ' +
+    'Klinika ji posílá obvykle do 24 hodin od platby.<br><br>' +
+    'Když jdete na odběr ráno od pondělí do čtvrtka, bývají rutinní výsledky často do 24 hodin. Laboratoř to negarantuje, uvádí 1 až 2 pracovní dny. Po pátečním odběru počítejte s výsledky až v dalším týdnu. ' +
+    'Na menších pobočkách přijďte dřív, než odjede kurýr, čas Vám řeknou na místě.<br><br>Když hned ráno jít nemůžete, vyberte si radši pozdější termín.';
 
 let SLOTS = { all: [], form: '', picked: null, vs: null };
 /* Rozepsaný zápis přepisu, viz persist() a zapisHotov_() níž. Deklarace stojí
@@ -2898,7 +2923,7 @@ async function nactiSloty_() {
   }
 }
 
-async function renderSlots(expand) {
+async function renderSlots(expand, brzke) {
   /* Nejdřív data, teprve pak mluvíme. Uvedení záleží na tom, co vyšlo —
      kdyby se skládalo dřív, tvrdilo by něco o termínech, které ještě nejsou
      načtené. Tečky zatím drží pozornost, načítání trvá vteřiny. */
@@ -2911,7 +2936,7 @@ async function renderSlots(expand) {
     if (t) t.remove();
   }
 
-  const blizke = nextSlots(SLOTS.all, expand ? 20 : 4);
+  const blizke = brzke ? brzkeSloty(SLOTS.all).slice(0, 12) : nextSlots(SLOTS.all, expand ? 20 : 4);
 
   if (!blizke.length) {
     /* Dva různé konce a dřív o nich klient slyšel jednu větu. Tvrdit někomu,
@@ -2941,29 +2966,33 @@ async function renderSlots(expand) {
      pokaždé, když se termín nepodaří zabrat nebo když se klient vrátí, a do
      30. 11. 2026 se s ním vypisovalo i tohle: v přepisu pak stál šestkrát
      za sebou tentýž odstavec o odběru krve. */
-  if (!expand && !S.slotUvod) {
+  if (!expand && !brzke && !S.slotUvod) {
     S.slotUvod = true; save();
     await marcelSays(EN()
       ? 'Here are the free appointments. I deliberately do not start tomorrow: you have to go ' +
         'to a collection point in person for the <b>blood draw</b> and the results usually take ' +
         '<b>up to 48 hours</b>. The doctor needs them in front of them at the examination, ' +
-        'so I recommend going for the blood draw <b>at least 3 to 4 days beforehand</b>. I will send you ' +
-        'the request form by e-mail as soon as the payment goes through. And if the blood draw would be too tight, ' +
+        'so I recommend going for the blood draw <b>at least 3 to 4 days beforehand</b>. The clinic usually sends you ' +
+        'the request form by e-mail within 24 hours of the payment. And if the blood draw would be too tight, ' +
         'choose a later examination instead. Coming later with results is better than on time without them.'
       : RU()
       ? 'Вот свободное время. Я намеренно не предлагаю завтрашний день: ' +
         'на <b>забор крови</b> нужно лично прийти в пункт забора, а результаты ' +
         'обычно готовы <b>в течение 48 часов</b>. Они нужны врачу уже на осмотре, ' +
-        'поэтому советую сдать кровь <b>минимум за 3–4 дня до него</b>. Направление на анализы я пришлю ' +
-        'по электронной почте сразу после оплаты. А если вы не успеваете сдать кровь, выберите лучше ' +
+        'поэтому советую сдать кровь <b>минимум за 3–4 дня до него</b>. Направление на анализы клиника ' +
+        'обычно присылает по электронной почте в течение 24 часов после оплаты. А если вы не успеваете сдать кровь, выберите лучше ' +
         'более поздний осмотр. Прийти позже с результатами лучше, чем вовремя без них.'
       : 'Tady jsou volné termíny. Záměrně nezačínám hned zítra: ' +
         'na <b>odběr krve</b> si musíte osobně zajít na odběrové místo a výsledky ' +
         'bývají obvykle <b>do 48 hodin</b>. Lékař je má mít před sebou už na vyšetření, ' +
-        'takže doporučuju jít na odběr <b>alespoň 3–4 dny předem</b>. Žádanku Vám pošlu ' +
-        'e-mailem hned po platbě. A kdybyste na odběr nestíhal' + ova() + ', vyberte si radši ' +
+        'takže doporučuju jít na odběr <b>alespoň 3–4 dny předem</b>. Žádanku Vám klinika pošle ' +
+        'e-mailem obvykle do 24 hodin od platby. A kdybyste na odběr nestíhal' + ova() + ', vyberte si radši ' +
         'pozdější termín vyšetření. Přijít později s výsledky je lepší než včas bez nich.');
   }
+
+  /* Pravidla musí klient slyšet, než na brzký termín klepne, i když na ně
+     přišel jen proto, že jiný volný není. */
+  if (blizke.some(jeBrzy) && !expand) await marcelSays(pravidlaBrzy());
 
   const row = expand ? null : bubble('<div class="slots" id="slotbox"></div>');
   const host = expand || (row && row.querySelector('#slotbox'));
@@ -2983,7 +3012,16 @@ async function renderSlots(expand) {
      které kvůli odstupu na odběr schválně nenabízíme — klient pak klikl
      a nic nepřibylo. */
   const vsechnyPozdeji = nextSlots(SLOTS.all, 1000);
-  if (!expand && vsechnyPozdeji.length > blizke.length) {
+  if (!expand && !brzke && blizke.length && !jeBrzy(blizke[0]) && brzkeSloty(SLOTS.all).length) {
+    const driv = document.createElement('button');
+    driv.type = 'button';
+    driv.className = 'slot more';
+    driv.dataset.driv = '1';
+    driv.innerHTML = slotDrivHTML();
+    host.appendChild(driv);
+    scroll();
+  }
+  if (!expand && (brzke ? vsechnyPozdeji.some(d => !jeBrzy(d)) : vsechnyPozdeji.length > blizke.length)) {
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'slot more';
@@ -2993,10 +3031,22 @@ async function renderSlots(expand) {
     scroll();
   }
 
+  /* Doplněný seznam už posluchač má. Do 31. 12. 2026 tu po „Chci pozdější
+     termín“ zůstal zámek a na žádný termín nešlo klepnout. */
+  if (expand) { host._done = false; return; }
+
   host.addEventListener('click', async e => {
     const el = e.target.closest('.slot');
     if (!el || host._done) return;
     if (el.dataset.more) { host._done = true; await renderSlots(host); return; }
+    if (el.dataset.driv) {
+      /* Nová bublina s bližšími termíny, starý výběr zmizí i s ní. */
+      host._done = true;
+      logLine('klient', U('slotDriv'), null, { jenPrepis: true });
+      (host.closest('.row') || host).remove();
+      await renderSlots(null, true);
+      return;
+    }
     host._done = true;
     host.querySelectorAll('.slot').forEach(x => x.classList.remove('sel'));
     el.classList.add('sel');
@@ -3142,18 +3192,31 @@ async function pickSlot(isoUtc) {
     : RU()
     ? 'Я держу для вас время: <b>' + lidsky + '</b>. Запись будет подтверждена, как только поступит оплата.'
     : 'Termín <b>' + lidsky + '</b> Vám držím. Potvrdí se v okamžiku, kdy dorazí platba.');
-  await marcelSays(EN()
-    ? 'Before you pay, one thing that matters. I will send you the <b>lab request form for the blood draw</b> ' +
-      'by e-mail as soon as the payment goes through. You have to go to a collection point in person ' +
+  /* U termínu už za pár dní se rada „3–4 dny předem“ splnit nedá. */
+  await marcelSays(jeBrzy(d) && d.getTime() < Date.now() + 5 * 86400000
+    ? (EN()
+      ? 'Before you pay, one thing that matters. You have chosen an early appointment, so you have to go for the <b>blood draw first thing in the morning on the next working day</b> ' +
+        'after the request form arrives. The clinic usually sends it by e-mail within 24 hours of the payment. ' +
+        'Without results the doctor will not approve the therapy. If that does not work out, let me know and we will move the appointment.'
+      : RU()
+      ? 'Прежде чем вы оплатите, одна важная вещь. Вы выбрали близкое время, поэтому <b>кровь нужно сдать утром в ближайший рабочий день</b>, ' +
+        'как только придёт направление. Клиника обычно присылает его по электронной почте в течение 24 часов после оплаты. ' +
+        'Без результатов врач не одобрит терапию. Если не получится, сообщите нам, и мы перенесём запись.'
+      : 'Než zaplatíte, jedna věc, na které záleží. Vybral' + ova() + ' jste si brzký termín, takže na <b>odběr krve musíte hned nejbližší pracovní den ráno</b>, ' +
+        'jakmile Vám přijde žádanka. Klinika ji posílá e-mailem obvykle do 24 hodin od platby. ' +
+        'Bez výsledků Vám lékař terapii neschválí. Kdyby to nevycházelo, dejte vědět a termín posuneme.')
+    : EN()
+    ? 'Before you pay, one thing that matters. The clinic usually sends you the <b>lab request form for the blood draw</b> ' +
+      'by e-mail within 24 hours of the payment. You have to go to a collection point in person ' +
       'and the results usually take up to 48 hours, so go <b>at least 3 to 4 days before the examination</b>; ' +
       'without results the doctor will not approve the therapy. If that does not work out, let me know and we will move the appointment.'
     : RU()
-    ? 'Прежде чем вы оплатите, одна важная вещь. <b>Направление на анализы крови</b> ' +
-      'я пришлю вам по электронной почте сразу после оплаты. На забор крови нужно лично прийти в пункт забора, ' +
+    ? 'Прежде чем вы оплатите, одна важная вещь. <b>Направление на анализы крови</b> ' +
+      'клиника обычно присылает по электронной почте в течение 24 часов после оплаты. На забор крови нужно лично прийти в пункт забора, ' +
       'а результаты обычно готовы в течение 48 часов, поэтому сходите туда <b>минимум за 3–4 дня до осмотра</b>: ' +
       'без результатов врач не одобрит терапию. Если не получится, сообщите нам, и мы перенесём запись.'
     : 'Než zaplatíte, jedna věc, na které záleží. <b>Žádanku na odběr krve</b> ' +
-      'Vám pošlu e-mailem hned po platbě. Na odběr si musíte osobně zajít na odběrové místo ' +
+      'Vám klinika pošle e-mailem obvykle do 24 hodin od platby. Na odběr si musíte osobně zajít na odběrové místo ' +
       'a výsledky bývají do 48 hodin, takže tam zajděte <b>alespoň 3–4 dny před vyšetřením</b>, ' +
       'bez výsledků Vám lékař terapii neschválí. Kdyby to nevycházelo, dejte vědět a termín posuneme.');
   /* Jen rusky: v jakém jazyce vyšetření proběhne. Klient to musí vědět dřív,
@@ -3164,7 +3227,7 @@ async function pickSlot(isoUtc) {
       'Во время разговора мы используем переводчик Google в реальном времени: в клинике он уже хорошо помогает нам с клиентами, которые говорят по-русски или по-украински. ' +
       'Вы можете взять с собой и человека, который будет вам переводить, онлайн это тоже возможно. ' +
       'Если что-то останется неясным, вы получите всё в письменном виде. ' +
-      'А врач, который говорит по-русски, начнёт принимать у нас в первом квартале 2027 года. Мы уже работаем над этим. До этого времени будем благодарны вам за терпение.');
+      'Официальными языками нашей клиники сейчас являются только чешский и английский. Мы работаем над тем, чтобы в течение 2027 года у нас появились и врач, и координатор, которые говорят по-русски. До этого времени будем благодарны вам за терпение.');
   }
   /* Tady stávala třetí replika: ať si klient po odběru otevře svoji rezervaci
      a klepne na „Byl jsem na odběru". Marcel ji 16. 11. 2026 stáhl, dokud
