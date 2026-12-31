@@ -481,14 +481,6 @@ const CFG = {
   screeningPrice: 2970,                         // od 3. 12. 2026, předtím 4 970; stejné číslo jako CONFIG.ENTRY_SCREENING_PRICE na serveru
   consultPrice: 570,                            // konzultace se živým koordinátorem
   advisorPrice: 127,                            // včetně DPH 21 %, od 2. 12. 2026 (předtím 121), hradí se samostatně (zápočet zrušen 30. 11. 2026)
-  /* Volitelný doplněk Aeternum GLP-1 infuze. Není součástí žádného programu
-     a server ho neposílá — je to samostatná služba na klinice v Praze.
-     Nabízíme ji jen klientům z Prahy a okolí do 20 km: na každou ze šesti
-     infuzí se musí přijet, takže dál po republice to nemá smysl slibovat. */
-  /* Za jednu infuzi, tedy za měsíc; kúra je šest infuzí. 30. 11. 2026 se
-     cena opravila ze 4 790 na 4 970 podle webové grafiky. */
-  infusionPrice: 4970,
-  infusionRadiusKm: 20,
   /* Concierge vyšetření pro východ republiky — lékař přijede za klientem.
      Základní poplatek platí do 60 km od Brna nebo Olomouce, dál se
      připočítává kilometrovné z nejbližšího z těch dvou center. */
@@ -1818,14 +1810,7 @@ benefits: [
   { t: bi(() => `Na flexibilitě chci zdůraznit jednu věc, protože je to u nás zásadní: <b>program můžete kdykoli ukončit</b>, třeba když cílové váhy dosáhnete dřív. Stejně tak ho jde prodloužit, když potřebujete dohubnout nebo delší udržovací fázi. Žádná výpovědní lhůta, žádná pokuta, žádné doplácení. Všechno individuálně podle toho, jak se váha vyvíjí. Jen Vás poprosím, abyste to vždycky probral${ova()} s námi a s lékařem, ať se to udělá rozumně a ne ze dne na den.`,
           'On flexibility I want to underline one thing, because it matters a lot here: <b>you can end the programme at any time</b>, for instance when you reach your target weight sooner. It can equally be extended if you need to lose a little more or want a longer maintenance phase. No notice period, no penalty, nothing to pay on top. All of it individually, according to how the weight develops. I will only ask you to always talk it through with us and with the doctor, so that it is done sensibly and not overnight.',
           'О гибкости хочу сказать отдельно, для нас это принципиально: <b>программу можно завершить в любой момент</b>, например, если вы достигнете целевого веса раньше. Точно так же её можно продлить, если нужно ещё немного похудеть или нужна более долгая поддерживающая фаза. Никаких сроков расторжения, никаких штрафов, никаких доплат. Всё индивидуально, в зависимости от того, как меняется вес. Прошу только всегда обсуждать это с нами и с врачом, чтобы всё было сделано разумно, а не резко, в один день.') },
-  /* Infuze v ceně žádného programu není a terapie na ní nestojí. Říkáme to
-     jako doplněk, ne jako součást — a rovnou s tím, komu ji vůbec nabízíme,
-     ať si na ni člověk z druhého konce republiky nezvykne nadarmo. */
-  { t: bi(() => `A ještě jedna věc, která v ceně programu <b>není</b>, ale dá se k němu přikoupit: <b>Aeternum GLP-1 infuze</b>. Je to měsíční infuzní podpora složená přímo na období redukce. Podává se u nás na klinice v Praze a nabízíme ji <b>klientům z Prahy a okolí do ${CFG.infusionRadiusKm} km</b>, na každou infuzi se totiž musí přijet.`,
-          () => `And one more thing that is <b>not</b> included in the programme price but can be bought alongside it: the <b>Aeternum GLP-1 infusion</b>. It is monthly infusion support composed specifically for the reduction period. It is given at our clinic in Prague and we offer it to <b>clients in Prague and up to ${CFG.infusionRadiusKm} km around it</b>, because you have to come in for each infusion.`,
-          () => `И ещё одна вещь, которая в цену программы <b>не входит</b>, но её можно докупить: <b>Aeternum GLP-1 Infusion</b>. Это ежемесячная инфузия (капельница), состав которой подобран специально для периода снижения веса. Её ставят у нас в клинике в Праге, и мы предлагаем её <b>клиентам из Праги и окрестностей до ${CFG.infusionRadiusKm} км</b>, потому что на каждую инфузию нужно приезжать.`) },
   { chips: [{ label: bi('Jak to probíhá dál?', 'What happens next?', 'Что происходит дальше?'), go: 'care', primary: true },
-           { label: bi('Co ta infuze obsahuje?', 'What is in the infusion?', 'Что входит в эту инфузию?'), faq: 'infuze' },
            { label: bi('Musím k tomu držet dietu?', 'Do I have to follow a diet as well?', 'Нужно ли при этом соблюдать диету?'), faq: 'diet' }] }
 ],
 
@@ -1847,9 +1832,9 @@ care: [
      proto, aby to člověka z druhého konce republiky neodradilo hned na
      začátku; datum ani otevření ordinace slibovat nesmíme, proto „možnost
      vyšetření". Města zazní jen tady, o kus výš se o nich mlčí. */
-  { t: bi(() => `A jestli je pro Vás Praha z ruky: <b>v novém roce chystáme možnost vyšetření v Brně nebo v Olomouci</b>, abyste za tou jednou návštěvou nemusel${ova()} přes půl republiky. Zatím je to plán, ne hotová věc. Jakmile budeme vědět víc, dáme Vám vědět a termín si vyberete podle toho, co Vám bude nejblíž.`,
-          'And if Prague is out of your way: <b>in the new year we are preparing the option of an examination in Brno or Olomouc</b>, so that the one visit does not mean crossing half the country. For now it is a plan, not a settled thing. As soon as we know more we will let you know, and you will pick an appointment wherever is closest to you.',
-          'А если Прага вам не по пути: <b>в новом году мы готовим возможность осмотра в Брно или Оломоуце</b>, чтобы ради одного визита вам не приходилось ехать через полстраны. Пока это план, а не готовое решение. Как только узнаем больше, мы вам сообщим, и вы выберете место, которое вам ближе.') },
+  { t: bi(() => `A jestli je pro Vás Praha z ruky: <b>v průběhu roku 2027 chystáme možnost vyšetření v Brně nebo v Olomouci</b>, abyste za tou jednou návštěvou nemusel${ova()} přes půl republiky. Zatím je to plán, ne hotová věc. Jakmile budeme vědět víc, dáme Vám vědět a termín si vyberete podle toho, co Vám bude nejblíž.`,
+          'And if Prague is out of your way: <b>during 2027 we are preparing the option of an examination in Brno or Olomouc</b>, so that the one visit does not mean crossing half the country. For now it is a plan, not a settled thing. As soon as we know more we will let you know, and you will pick an appointment wherever is closest to you.',
+          'А если Прага вам не по пути: <b>в течение 2027 года мы готовим возможность осмотра в Брно или Оломоуце</b>, чтобы ради одного визита вам не приходилось ехать через полстраны. Пока это план, а не готовое решение. Как только узнаем больше, мы вам сообщим, и вы выберете место, которое вам ближе.') },
   /* Placená služba navíc, ne součást programu. Píšeme ji hned za plán na
      Brno a Olomouc, protože řeší totéž — vzdálenost — jen dostupně hned. */
   { t: bi(() => `A pro východ republiky nabízíme i <b>concierge vyšetření</b>: lékař přijede přímo za Vámi domů nebo do kanceláře. Do ${CFG.conciergeRadiusKm} km od Brna nebo Olomouce stojí <b>${fmt(CFG.conciergePrice)} Kč</b>, při výjezdu jinam po republice se k té částce připočítává <b>${CFG.conciergePerKm} Kč za kilometr</b> z nejbližšího z těch dvou center.`,
@@ -1952,7 +1937,6 @@ faq: [
       { label: bi('Co když mi to nezabere?', 'What if it does not work for me?', 'А если на меня это не подействует?'), faq: 'nowork' },
       { label: bi('Přijdu o svaly?', 'Will I lose muscle?', 'Потеряю ли я мышцы?'), faq: 'muscle' },
       { label: bi('Co když se mi vrátí chutě?', 'What if the cravings come back?', 'А если тяга к еде вернётся?'), faq: 'cravings' },
-      { label: bi('Máte něco navíc na podporu terapie?', 'Do you have anything extra to support the therapy?', 'Есть ли у вас что-то дополнительно для поддержки терапии?'), faq: 'infuze' },
       { label: bi('Existují místo injekce tablety?', 'Are there tablets instead of an injection?', 'Есть ли таблетки вместо инъекций?'), faq: 'tablets' },
       { label: bi('Jste vlastně člověk?', 'Are you actually a person?', 'А вы настоящий человек?'), faq: 'human' },
       { label: bi('Všemu rozumím, pojďme k rezervaci', 'I understand everything, let us get to the booking', 'Всё понятно, перейдём к записи'), go: 'included', primary: true }
@@ -2436,21 +2420,6 @@ const FAQ = {
     + 'variedly and in balance, with enough protein, so that muscle is not lost. ' + protokolVeta(),
     () => 'Никакой диеты соблюдать не нужно. Препарат сам снижает аппетит. Важно этим воспользоваться и питаться '
     + 'разнообразно и сбалансированно, с достаточным количеством белка, чтобы не терять мышцы. ' + protokolVeta()),
-  /* Jediná placená věc mimo program, o které Marcel AI mluví. Popisujeme
-     složení a k čemu to je, ne co to udělá — účinek nikdo negarantuje
-     a slib „bez vedlejších účinků" z letáku se sem nepřenáší. */
-  infuze: bi(() => `Ano. Jmenuje se <b>Aeternum GLP-1 Infusion</b> a je to volitelný doplněk k programu, ne jeho součást: terapie na něm nestojí a bez něj funguje stejně. Je to podpora navíc, pro průběh terapie i pro celkovou vitalitu. `
-    + `Jde o šest infuzí v šesti měsících, jednu každý měsíc, a každá v sobě spojuje hloubkovou hydrataci, jaterní detox, podporu mitochondriální energie, ochranu svalů a podporu samotné redukce. `
-    + `Stojí <b>${fmt(CFG.infusionPrice)} Kč měsíčně</b>. `
-    + `Podává se na klinice v Praze a na každou infuzi se musí přijet, takže ji nabízíme jen klientům z <b>Prahy a okolí do ${CFG.infusionRadiusKm} km</b>. Jestli je pro Vás vhodná, řekne lékař při vyšetření.`,
-    () => `Yes. It is called <b>Aeternum GLP-1 Infusion</b> and it is an optional addition to the programme, not part of it: the therapy does not rest on it and works the same without it. It is extra support, both for how the therapy goes and for your vitality in general. `
-    + `It is six infusions over six months, one a month, and each of them combines deep hydration, liver detoxification, support for mitochondrial energy, protection of muscle and support for the weight loss itself. `
-    + `It costs <b>${czk(CFG.infusionPrice)}</b> a month. `
-    + `It is given at the clinic in Prague and you have to come in for each infusion, so we offer it only to clients in <b>Prague and up to ${CFG.infusionRadiusKm} km around it</b>. Whether it is suitable for you is for the doctor to say at the examination.`,
-    () => `Да. Она называется <b>Aeternum GLP-1 Infusion</b>, и это дополнение к программе по желанию, а не её часть: терапия от неё не зависит и без неё работает так же. Это дополнительная поддержка и для хода терапии, и для общего тонуса. `
-    + `Это шесть инфузий за шесть месяцев, по одной в месяц, и каждая сочетает глубокую гидратацию, детоксикацию печени, поддержку энергии митохондрий, защиту мышц и поддержку самого снижения веса. `
-    + `Стоит <b>${money(CFG.infusionPrice)} в месяц</b>. `
-    + `Её делают в клинике в Праге, и на каждую инфузию нужно приезжать, поэтому мы предлагаем её только клиентам из <b>Праги и окрестностей до ${CFG.infusionRadiusKm} км</b>. Подходит ли она вам, скажет врач на осмотре.`),
   /* Nejčastější námitka těsně před placením. Odpovídá se na ni na rovinu:
      screening se nevrací, protože proběhl — ale k lékaři se klient dostane
      vždycky a terapie se někdy jen odkládá, nezamítá. */
@@ -3460,18 +3429,8 @@ async function answerFaq(key) {
   }
   busy = false;
   await wait(200);
-  /* Infuze je jediná věc, kterou klientovi v konzultaci nabízíme k přikoupení.
-     Bez tlačítka mu nezbývalo než nabídku mlčky minout; takhle ji může slušně
-     odmítnout a v přepisu je černé na bílém, že ji slyšel. */
-  if (FAQ_PO[key]) { setChips(FAQ_PO[key]); return; }
   backToFlow();
 }
-
-const FAQ_PO = {
-  infuze: [{ label: bi('Děkuji za nabídku, v případě zájmu dám vědět',
-                       'Thank you for the offer, I will let you know if I am interested',
-                       'Спасибо за предложение, если заинтересует, я сообщу'), flow: true }]
-};
 
 function backToFlow() {
   const k = S.chapter;
